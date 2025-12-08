@@ -1,45 +1,43 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/data/task_entry.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tasky/data/models/task_entry_model.dart';
+import 'package:tasky/data/providers/task_entry_provider.dart';
 
-class TaskEntryWidget extends StatefulWidget {
+class TaskEntryWidget extends ConsumerWidget {
   final TaskEntry taskEntry;
+  final int index;
+  
   const TaskEntryWidget({
     super.key,
     required this.taskEntry,
+    required this.index,
   });
 
   @override
-  State<TaskEntryWidget> createState() => _TaskEntryWidgetState();
-}
-
-class _TaskEntryWidgetState extends State<TaskEntryWidget> {
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
         child: Row(
           children: [
             Checkbox(
-              value: widget.taskEntry.isCompleted,
+              value: taskEntry.isCompleted,
               onChanged: (value) {
-                setState(() {
-                  widget.taskEntry.isCompleted = value!;
-                });
+                ref.read(tasksProvider.notifier).toggleTask(index);
               },
               shape: CircleBorder(),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                widget.taskEntry.task.title,
+                taskEntry.task.title,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  decoration: widget.taskEntry.isCompleted
+                  decoration: taskEntry.isCompleted
                       ? TextDecoration.lineThrough
                       : TextDecoration.none,
-                  color: widget.taskEntry.isCompleted
+                  color: taskEntry.isCompleted
                       ? Colors.grey
                       : Colors.black87,
                 ),
