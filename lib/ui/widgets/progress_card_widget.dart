@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/providers/task_entry_provider.dart';
+import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 
 class ProgressCardWidget extends ConsumerWidget {
   const ProgressCardWidget({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tasksState = ref.watch(tasksProvider);
+    final tasksState = ref.watch(calendarProvider);
     final completedCount = tasksState.completedCount;
     final totalCount = tasksState.totalCount;
     final progress = tasksState.progress;

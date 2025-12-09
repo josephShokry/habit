@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/providers/task_entry_provider.dart';
+import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/ui/widgets/task_widget.dart';
 
 class TaskListWidget extends ConsumerWidget {
@@ -8,8 +8,7 @@ class TaskListWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, ref) {
-    final tasksState = ref.watch(tasksProvider);
-    final todayTasks = tasksState.taskEntries;
+    final todayTasks = ref.watch(todaysTasksProvider);
     
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),

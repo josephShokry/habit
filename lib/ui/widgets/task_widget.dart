@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/task_entry_model.dart';
-import 'package:tasky/data/providers/task_entry_provider.dart';
+import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 
 class TaskEntryWidget extends ConsumerWidget {
   final TaskEntry taskEntry;
@@ -23,7 +23,7 @@ class TaskEntryWidget extends ConsumerWidget {
             Checkbox(
               value: taskEntry.isCompleted,
               onChanged: (value) {
-                ref.read(tasksProvider.notifier).toggleTask(index);
+                ref.read(calendarProvider.notifier).toggleTask(index);
               },
               shape: CircleBorder(),
             ),

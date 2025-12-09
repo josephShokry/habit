@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/providers/task_entry_provider.dart';
+import 'package:tasky/data/models/task_model.dart';
+import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/ui/widgets/progress_card_widget.dart';
 import 'package:tasky/ui/widgets/task_list_widget.dart';
 
@@ -49,7 +50,7 @@ class TasksPage extends ConsumerWidget {
             ),
             onSubmitted: (value) {
               if (value.trim().isNotEmpty) {
-                ref.read(tasksProvider.notifier).addTask(value.trim());
+                ref.read(calendarProvider.notifier).addTask(Task(value.trim()));
                 Navigator.of(dialogContext).pop();
               }
             },
