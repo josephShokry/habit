@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
+import 'package:tasky/ui/widgets/add_task_dialog.dart';
 import 'package:tasky/ui/widgets/progress_card_widget.dart';
 import 'package:tasky/ui/widgets/task_list_widget.dart';
 
@@ -10,75 +9,15 @@ class TasksPage extends ConsumerWidget {
   
   const TasksPage({super.key, required this.onThemeToggle});
 
-  void _showAddTaskDialog(BuildContext context, WidgetRef ref) {
-    final TextEditingController taskController = TextEditingController();
-    
+  void _showAddTaskDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (BuildContext dialogContext) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          title: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(
-                  Icons.add_task_rounded,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-              ),
-              const SizedBox(width: 12),
-              const Text("New Task"),
-            ],
-          ),
-          content: TextField(
-            controller: taskController,
-            autofocus: true,
-            decoration: InputDecoration(
-              hintText: "Enter task title",
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              filled: true,
-              fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withAlpha(77),
-            ),
-            onSubmitted: (value) {
-              if (value.trim().isNotEmpty) {
-                ref.read(calendarProvider.notifier).addTask(Task(value.trim()));
-                Navigator.of(dialogContext).pop();
-              }
-            },
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(dialogContext).pop();
-              },
-              child: const Text("Cancel"),
-            ),
-            FilledButton(
-              onPressed: () {
-                if (taskController.text.trim().isNotEmpty) {
-                  Navigator.of(dialogContext).pop();
-                }
-              },
-              child: const Text("Add"),
-            ),
-          ],
-        );
-      },
+      builder: (BuildContext dialogContext) => const AddTaskDialog(),
     );
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -165,7 +104,7 @@ class TasksPage extends ConsumerWidget {
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       TextButton.icon(
-                        onPressed: () => _showAddTaskDialog(context, ref),
+                        onPressed: () => _showAddTaskDialog(context),
                         icon: const Icon(Icons.add_rounded, size: 20),
                         label: const Text("Add Task"),
                       ),
