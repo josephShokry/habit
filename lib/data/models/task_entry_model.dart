@@ -1,19 +1,30 @@
+import 'package:hive/hive.dart';
 import 'package:tasky/data/models/task_model.dart';
 
-class TaskEntry{
-  Task task;
-  bool isCompleted = false;
+part 'task_entry_model.g.dart';
 
-  TaskEntry(this.task) :
-    isCompleted = false;
-  
+@HiveType(typeId: 1)
+class TaskEntry extends HiveObject {
+  @HiveField(0)
+  Task task;
+
+  @HiveField(1)
+  bool isCompleted;
+
+  TaskEntry(this.task, {this.isCompleted = false});
+
   TaskEntry copyWith({
     Task? task,
     bool? isCompleted,
   }) {
-    final copy = TaskEntry(task ?? this.task);
-    copy.isCompleted = isCompleted ?? this.isCompleted;
-    
-    return copy;
+    return TaskEntry(
+      task ?? this.task,
+      isCompleted: isCompleted ?? this.isCompleted,
+    );
+  }
+
+  @override
+  String toString() {
+    return 'TaskEntry{task: ${task.toString()}, isCompleted: $isCompleted}';
   }
 }

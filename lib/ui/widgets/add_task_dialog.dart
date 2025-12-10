@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
+import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
 
 class AddTaskDialog extends ConsumerStatefulWidget {
   const AddTaskDialog({super.key});
@@ -21,7 +21,7 @@ class _AddTaskDialogState extends ConsumerState<AddTaskDialog> {
 
   void _handleAddTask() {
     if (_taskController.text.trim().isNotEmpty) {
-      ref.read(calendarProvider.notifier).addTask(Task(_taskController.text.trim()));
+      ref.read(tasksProvider.notifier).addTask(Task(_taskController.text.trim()));
       Navigator.of(context).pop();
     }
   }
