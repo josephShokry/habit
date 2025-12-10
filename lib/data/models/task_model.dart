@@ -8,4 +8,9 @@ class Task extends HiveObject{
   String title;
 
   Task(this.title);
+
+  @override
+  String toString() {
+    return 'Task{title: $title}';
+  }
 }

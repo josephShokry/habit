@@ -22,4 +22,9 @@ class TaskEntry extends HiveObject {
       isCompleted: isCompleted ?? this.isCompleted,
     );
   }
+
+  @override
+  String toString() {
+    return 'TaskEntry{task: ${task.toString()}, isCompleted: $isCompleted}';
+  }
 }

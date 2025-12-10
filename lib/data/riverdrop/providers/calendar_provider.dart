@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/task_entry_model.dart';
 import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/repositories/caldendar_repository.dart';
-import 'package:tasky/data/riverdrop/providers/calendar_repository_provider.dart';
+import 'package:tasky/data/riverdrop/providers/repositories_provider.dart';
 import 'package:tasky/data/riverdrop/states/calendar_state.dart';
 
 class CalendarNotifier extends StateNotifier<CalendarState> {
@@ -13,7 +13,7 @@ class CalendarNotifier extends StateNotifier<CalendarState> {
   }
   
   void _loadFromStorage() {
-    final allTasks = _repository.getAllTasks();
+    final allTasks = _repository.getAllTaskEntries();
     if (allTasks.isNotEmpty) {
       state = state.copyWith(tasksCalendar: allTasks);
     }
@@ -21,7 +21,7 @@ class CalendarNotifier extends StateNotifier<CalendarState> {
 
   Future<void> _saveToStorage(DateTime date) async {
     final tasks = state.getTasksForDate(date);
-    await _repository.saveTasksForDate(date, tasks);
+    await _repository.saveTaskEntriesForDate(date, tasks);
   }
 
   List<TaskEntry> getTodaysTasks() {

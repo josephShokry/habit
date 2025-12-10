@@ -7,43 +7,43 @@ class CalendarRepository {
   
   Box<Map> get _box => Hive.box<Map>(_boxName);
 
-  Future<void> saveTasksForDate(DateTime date, List<TaskEntry> taskEntries) async {
+  Future<void> saveTaskEntriesForDate(DateTime date, List<TaskEntry> taskEntries) async {
     final key = _formatDateKey(date);
     
-    final tasksMap = taskEntries.map((entry) => {
+    final taskEntriesMap = taskEntries.map((entry) => {
       'title': entry.task.title,
       'isCompleted': entry.isCompleted,
     }).toList();
 
-    await _box.put(key, {'tasks': tasksMap});
+    await _box.put(key, {'tasks': taskEntriesMap});
   }
 
-  List<TaskEntry> getTasksForDate(DateTime date) {
+  List<TaskEntry> getTaskEntriesForDate(DateTime date) {
     final key = _formatDateKey(date);
     final data = _box.get(key);
     
     if (data == null) return [];
     
-    final tasksList = data['tasks'] as List;
-    return tasksList.map((taskMap) {
+    final taskEntriesList = data['tasks'] as List;
+    return taskEntriesList.map((taskEntryMap) {
       return TaskEntry(
         Task(
-          taskMap['title'] as String,
+          taskEntryMap['title'] as String,
         ),
-        isCompleted: taskMap['isCompleted'] as bool,
+        isCompleted: taskEntryMap['isCompleted'] as bool,
       );
     }).toList();
   }
 
-  Map<DateTime, List<TaskEntry>> getAllTasks() {
-    final Map<DateTime, List<TaskEntry>> allTasks = {};
+  Map<DateTime, List<TaskEntry>> getAllTaskEntries() {
+    final Map<DateTime, List<TaskEntry>> allTaskEntries = {};
     
     for (var key in _box.keys) {
       final date = _parseDateKey(key as String);
-      allTasks[date] = getTasksForDate(date);
+      allTaskEntries[date] = getTaskEntriesForDate(date);
     }
     
-    return allTasks;
+    return allTaskEntries;
   }
 
   String _formatDateKey(DateTime date) {

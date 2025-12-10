@@ -6,11 +6,11 @@ class TasksRepository {
   
   Box<Task> get _box => Hive.box<Task>(_boxName);
 
-  Future<void> saveTask(Task task) async {
-    _box.add(task);
+  Future<void> addTask(Task task) async {
+    await _box.add(task);
   }
 
-  Future<List<Task>> getTasks() async {
+  List<Task> getAllTasks() {
     return _box.values.toList();
   }
 }
