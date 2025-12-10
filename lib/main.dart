@@ -12,6 +12,7 @@ void main() async {
   Hive.registerAdapter(TaskAdapter());
   Hive.registerAdapter(TaskEntryAdapter());
   
+  await Hive.openBox<Task>('tasks_box');
   await Hive.openBox<Map>('calendar_box');
   
   runApp(
