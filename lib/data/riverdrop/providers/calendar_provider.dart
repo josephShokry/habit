@@ -1,16 +1,34 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/task_entry_model.dart';
 import 'package:tasky/data/models/task_model.dart';
+import 'package:tasky/data/repositories/caldendar_repository.dart';
+import 'package:tasky/data/riverdrop/providers/calendar_repository_provider.dart';
 import 'package:tasky/data/riverdrop/states/calendar_state.dart';
 
 class CalendarNotifier extends StateNotifier<CalendarState> {
-  CalendarNotifier() : super(CalendarState.initial());
+  final CalendarRepository _repository;
+
+  CalendarNotifier(this._repository) : super(CalendarState.initial()) {
+    _loadFromStorage();
+  }
   
+  void _loadFromStorage() {
+    final allTasks = _repository.getAllTasks();
+    if (allTasks.isNotEmpty) {
+      state = state.copyWith(tasksCalendar: allTasks);
+    }
+  }
+
+  Future<void> _saveToStorage(DateTime date) async {
+    final tasks = state.getTasksForDate(date);
+    await _repository.saveTasksForDate(date, tasks);
+  }
+
   List<TaskEntry> getTodaysTasks() {
     return state.getTodaysTasks();
   }
 
-  void addTask(Task task) {
+  void addTask(Task task) async {
     final date = DateTime.now();
     final normalizedDate = DateTime(date.year, date.month, date.day);
     
@@ -23,9 +41,11 @@ class CalendarNotifier extends StateNotifier<CalendarState> {
     };
     
     state = state.copyWith(tasksCalendar: updatedMap);
+
+    await _saveToStorage(normalizedDate);
   }
 
-  void toggleTask(int taskIndex) {
+  void toggleTask(int taskIndex) async {
     final date = DateTime.now();
     final normalizedDate = DateTime(date.year, date.month, date.day);
     
@@ -41,14 +61,17 @@ class CalendarNotifier extends StateNotifier<CalendarState> {
     };
     
     state = state.copyWith(tasksCalendar: updatedMap);
+
+    await _saveToStorage(normalizedDate);
   }
 }
 
 final calendarProvider = StateNotifierProvider<CalendarNotifier, CalendarState>((ref) {
-  return CalendarNotifier();
+  final repository = ref.watch(calendarRepositoryProvider);
+  return CalendarNotifier(repository);
 });
 
 final todaysTasksProvider = Provider<List<TaskEntry>>((ref) {
-  ref.watch(calendarProvider);
-  return ref.read(calendarProvider.notifier).getTodaysTasks();
+  final calendarState = ref.watch(calendarProvider);
+  return calendarState.getTodaysTasks();
 });
