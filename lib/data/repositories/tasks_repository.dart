@@ -13,4 +13,8 @@ class TasksRepository {
   List<Task> getAllTasks() {
     return _box.values.toList();
   }
+
+  Future<void> deleteByKey(int key) async {
+    await _box.delete(key);
+  }
 }

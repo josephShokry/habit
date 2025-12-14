@@ -11,7 +11,7 @@ class CalendarRepository {
     final key = _formatDateKey(date);
     
     final taskEntriesMap = taskEntries.map((entry) => {
-      'title': entry.task.title,
+      'title': entry.taskTitle,
       'isCompleted': entry.isCompleted,
     }).toList();
 
@@ -27,9 +27,8 @@ class CalendarRepository {
     final taskEntriesList = data['tasks'] as List;
     return taskEntriesList.map((taskEntryMap) {
       return TaskEntry(
-        Task(
-          taskEntryMap['title'] as String,
-        ),
+        taskEntryMap['key'] as int,
+        taskEntryMap['title'] as String,
         isCompleted: taskEntryMap['isCompleted'] as bool,
       );
     }).toList();
@@ -66,7 +65,7 @@ class CalendarRepository {
     if (_box.containsKey(key)) return;
     
     final entries = taskTemplates
-        .map((task) => TaskEntry(task))
+        .map((task) => TaskEntry(task.key, task.title))
         .toList();
     
     saveTaskEntriesForDate(date, entries);

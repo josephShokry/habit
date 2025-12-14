@@ -17,17 +17,21 @@ class TaskEntryAdapter extends TypeAdapter<TaskEntry> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return TaskEntry(
-      fields[0] as Task,
-    )..isCompleted = fields[1] as bool;
+      fields[0] as int,
+      fields[1] as String,
+      isCompleted: fields[2] as bool,
+    );
   }
 
   @override
   void write(BinaryWriter writer, TaskEntry obj) {
     writer
-      ..writeByte(2)
+      ..writeByte(3)
       ..writeByte(0)
-      ..write(obj.task)
+      ..write(obj.taskKey)
       ..writeByte(1)
+      ..write(obj.taskTitle)
+      ..writeByte(2)
       ..write(obj.isCompleted);
   }
 
