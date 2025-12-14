@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/task_entry_model.dart';
 import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
+import 'package:tasky/ui/widgets/task_options_widget.dart';
 
 class TaskEntryWidget extends ConsumerWidget {
   final TaskEntry taskEntry;
@@ -30,7 +31,7 @@ class TaskEntryWidget extends ConsumerWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                taskEntry.task.title,
+                taskEntry.taskTitle,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
@@ -43,6 +44,10 @@ class TaskEntryWidget extends ConsumerWidget {
                 ),
               ),
             ),
+            TaskOptionsWidget(
+              taskEntry: taskEntry, 
+              taskIndex: index,
+            )
           ],
         ),
       ),
