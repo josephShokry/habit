@@ -17,4 +17,8 @@ class TasksRepository {
   Future<void> deleteByKey(int key) async {
     await _box.delete(key);
   }
+
+  Future<void> updateTask(int key, Task task) async {
+    await _box.put(key, task);
+  }
 }

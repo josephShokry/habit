@@ -30,7 +30,6 @@ class CalendarNotifier extends StateNotifier<CalendarState> {
     if (_calendarRepository.isDayInitialized(normalized)) return;
 
     final taskTemplates = _tasksRepository.getAllTasks();
-    if (taskTemplates.isEmpty) return;
 
     await _calendarRepository.initializeToday(taskTemplates);
   }
@@ -133,6 +132,29 @@ class CalendarNotifier extends StateNotifier<CalendarState> {
 
   String _formatDate(DateTime date) {
     return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+  }
+
+  void updateTaskEntry(int key, Task task) {
+    final date = DateTime.now();
+    final normalizedDate = DateTime(date.year, date.month, date.day);
+    
+    final currentTasks = state.getTodaysTasks();
+    final updatedTasks = currentTasks.map((entry) {
+      if (entry.taskKey == key) {
+        return TaskEntry(entry.taskKey, task.title, isCompleted: entry.isCompleted);
+      }
+      return entry;
+    }).toList();
+
+    final updatedMap = {
+      ...state.tasksCalendar,
+      normalizedDate: updatedTasks,
+    };
+    
+    state = state.copyWith(tasksCalendar: updatedMap);
+    _saveToStorage(normalizedDate);
+    
+    logger.d("✓ Task entry updated for key: $key");
   }
 }
 

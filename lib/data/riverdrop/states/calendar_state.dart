@@ -1,5 +1,4 @@
 import 'package:tasky/data/models/task_entry_model.dart';
-import 'package:tasky/data/models/task_model.dart';
 
 class CalendarState {
   final Map<DateTime, List<TaskEntry>> tasksCalendar;

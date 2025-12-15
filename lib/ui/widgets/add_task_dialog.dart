@@ -4,7 +4,10 @@ import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
 
 class AddTaskDialog extends ConsumerStatefulWidget {
-  const AddTaskDialog({super.key});
+  final Task? taskToEdit;
+
+  const AddTaskDialog({super.key}) : taskToEdit = null;
+  const AddTaskDialog.edit({super.key, required this.taskToEdit});
 
   @override
   ConsumerState<AddTaskDialog> createState() => _AddTaskDialogState();
@@ -12,6 +15,16 @@ class AddTaskDialog extends ConsumerStatefulWidget {
 
 class _AddTaskDialogState extends ConsumerState<AddTaskDialog> {
   final TextEditingController _taskController = TextEditingController();
+  
+  bool get _isEditMode => widget.taskToEdit != null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.taskToEdit != null) {
+      _taskController.text = widget.taskToEdit!.title;
+    }
+  }
 
   @override
   void dispose() {
@@ -19,11 +32,18 @@ class _AddTaskDialogState extends ConsumerState<AddTaskDialog> {
     super.dispose();
   }
 
-  void _handleAddTask() {
-    if (_taskController.text.trim().isNotEmpty) {
-      ref.read(tasksProvider.notifier).addTask(Task(_taskController.text.trim()));
-      Navigator.of(context).pop();
+  void _handleSaveTask() {
+    if (_taskController.text.trim().isEmpty) {
+      return;
     }
+    if(_isEditMode){
+      final updatedTask = widget.taskToEdit!.copyWith(title: _taskController.text.trim());
+      ref.read(tasksProvider.notifier).updateTask(widget.taskToEdit!.key, updatedTask);
+    }
+    else{
+      ref.read(tasksProvider.notifier).addTask(Task(_taskController.text.trim()));
+    }
+      Navigator.of(context).pop();
   }
 
   @override
@@ -41,12 +61,14 @@ class _AddTaskDialogState extends ConsumerState<AddTaskDialog> {
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
-              Icons.add_task_rounded,
+              _isEditMode
+              ? Icons.edit_note_rounded
+              : Icons.add_task_rounded,
               color: Theme.of(context).colorScheme.primary,
             ),
           ),
           const SizedBox(width: 12),
-          const Text("New Task"),
+          Text(_isEditMode ? "Edit Task": "New Task"),
         ],
       ),
       content: TextField(
@@ -60,7 +82,7 @@ class _AddTaskDialogState extends ConsumerState<AddTaskDialog> {
           filled: true,
           fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withAlpha(77),
         ),
-        onSubmitted: (_) => _handleAddTask(),
+        onSubmitted: (_) => _handleSaveTask(),
       ),
       actions: [
         TextButton(
@@ -68,8 +90,8 @@ class _AddTaskDialogState extends ConsumerState<AddTaskDialog> {
           child: const Text("Cancel"),
         ),
         FilledButton(
-          onPressed: _handleAddTask,
-          child: const Text("Add"),
+          onPressed: _handleSaveTask,
+          child: Text(_isEditMode ? "Save" : "Add"),
         ),
       ],
     );
