@@ -12,7 +12,7 @@ class TasksPage extends ConsumerWidget {
   void _showAddTaskDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (BuildContext dialogContext) => const AddTaskDialog(),
+      builder: (BuildContext dialogContext) => const TaskInfoDialog(),
     );
   }
 

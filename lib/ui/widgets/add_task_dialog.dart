@@ -3,17 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
 
-class AddTaskDialog extends ConsumerStatefulWidget {
+class TaskInfoDialog extends ConsumerStatefulWidget {
   final Task? taskToEdit;
 
-  const AddTaskDialog({super.key}) : taskToEdit = null;
-  const AddTaskDialog.edit({super.key, required this.taskToEdit});
+  const TaskInfoDialog({super.key}) : taskToEdit = null;
+  const TaskInfoDialog.edit({super.key, required this.taskToEdit});
 
   @override
-  ConsumerState<AddTaskDialog> createState() => _AddTaskDialogState();
+  ConsumerState<TaskInfoDialog> createState() => _AddTaskDialogState();
 }
 
-class _AddTaskDialogState extends ConsumerState<AddTaskDialog> {
+class _AddTaskDialogState extends ConsumerState<TaskInfoDialog> {
   final TextEditingController _taskController = TextEditingController();
   
   bool get _isEditMode => widget.taskToEdit != null;

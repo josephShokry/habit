@@ -18,7 +18,7 @@ class TaskOptionsWidget extends ConsumerWidget {
   void _showEditTaskDialog(BuildContext context, Task taskToEdit) {
     showDialog(
       context: context,
-      builder: (BuildContext dialogContext) => AddTaskDialog.edit(taskToEdit: taskToEdit),
+      builder: (BuildContext dialogContext) => TaskInfoDialog.edit(taskToEdit: taskToEdit),
     );
   }
 
