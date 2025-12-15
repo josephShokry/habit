@@ -13,4 +13,8 @@ class Task extends HiveObject{
   String toString() {
     return 'Task{title: $title}';
   }
+
+  Task copyWith({required String title}) {
+    return Task(title);
+  }
 }

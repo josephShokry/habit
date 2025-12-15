@@ -13,7 +13,7 @@ void main() async {
   Hive.registerAdapter(TaskEntryAdapter());
   
   await Hive.openBox<Task>('tasks_box');
-  await Hive.openBox<Map>('calendar_box');
+  await Hive.openBox<List>('calendar_box');
   
   runApp(
     const ProviderScope(

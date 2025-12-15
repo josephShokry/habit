@@ -5,34 +5,20 @@ import 'package:tasky/data/models/task_model.dart';
 class CalendarRepository {
   static const String _boxName = 'calendar_box';
   
-  Box<Map> get _box => Hive.box<Map>(_boxName);
+  Box<List> get _box => Hive.box<List>(_boxName);
 
   Future<void> saveTaskEntriesForDate(DateTime date, List<TaskEntry> taskEntries) async {
     final key = _formatDateKey(date);
-    
-    final taskEntriesMap = taskEntries.map((entry) => {
-      'title': entry.task.title,
-      'isCompleted': entry.isCompleted,
-    }).toList();
-
-    await _box.put(key, {'tasks': taskEntriesMap});
+    await _box.put(key, taskEntries);
   }
 
   List<TaskEntry> getTaskEntriesForDate(DateTime date) {
     final key = _formatDateKey(date);
-    final data = _box.get(key);
-    
-    if (data == null) return [];
-    
-    final taskEntriesList = data['tasks'] as List;
-    return taskEntriesList.map((taskEntryMap) {
-      return TaskEntry(
-        Task(
-          taskEntryMap['title'] as String,
-        ),
-        isCompleted: taskEntryMap['isCompleted'] as bool,
-      );
-    }).toList();
+    final list = _box.get(key);
+
+    if (list == null) return [];
+
+    return list.cast<TaskEntry>();
   }
 
   Map<DateTime, List<TaskEntry>> getAllTaskEntries() {
@@ -66,7 +52,7 @@ class CalendarRepository {
     if (_box.containsKey(key)) return;
     
     final entries = taskTemplates
-        .map((task) => TaskEntry(task))
+        .map((task) => TaskEntry(task.key, task.title))
         .toList();
     
     saveTaskEntriesForDate(date, entries);

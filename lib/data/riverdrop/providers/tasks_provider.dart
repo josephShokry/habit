@@ -21,6 +21,22 @@ class TasksNotifier extends StateNotifier<List<Task>> {
     _loadTasks();
     _ref.read(calendarProvider.notifier).addTask(task);
   }
+
+  void deleteTaskByKey(int key) {
+    _ref.read(calendarProvider.notifier).deleteTaskEntryByTaskKey(key);
+    _repository.deleteByKey(key);
+    _loadTasks();
+  }
+
+  Task getTaskByKey(int key) {
+    return state.firstWhere((task) => task.key == key);
+  }
+
+  void updateTask(int key, Task task) {
+    _repository.updateTask(key, task);
+    _loadTasks();
+    _ref.read(calendarProvider.notifier).updateTaskEntry(key, task);
+  }
 }
 
 final tasksProvider = StateNotifierProvider<TasksNotifier, List<Task>>((ref) {
