@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/task_entry_model.dart';
+import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
+import 'package:tasky/ui/widgets/add_task_dialog.dart';
 
 class TaskOptionsWidget extends ConsumerWidget {
   final TaskEntry taskEntry;
@@ -12,6 +14,13 @@ class TaskOptionsWidget extends ConsumerWidget {
     required this.taskEntry,
     required this.taskIndex,
   });
+
+  void _showEditTaskDialog(BuildContext context, Task taskToEdit) {
+    showDialog(
+      context: context,
+      builder: (BuildContext dialogContext) => TaskInfoDialog.edit(taskToEdit: taskToEdit),
+    );
+  }
 
   void _showDeleteConfirmation(BuildContext context, WidgetRef ref) {
     showDialog(
@@ -71,14 +80,27 @@ class TaskOptionsWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return IconButton(
-      icon: Icon(
-        Icons.delete_outline_rounded,
-        color: Colors.grey[600],
-        size: 22,
-      ),
-      onPressed: () => _showDeleteConfirmation(context, ref),
-      tooltip: 'Delete task',
+    return Row(
+      children: [
+        IconButton(
+          icon: Icon(
+            Icons.edit_outlined,
+            color: Colors.grey[600],
+            size: 22,
+          ),
+          onPressed: () => _showEditTaskDialog(context, ref.read(tasksProvider.notifier).getTaskByKey(taskEntry.taskKey)),
+          tooltip: 'Edit task',
+        ),
+        IconButton(
+          icon: Icon(
+            Icons.delete_outline_rounded,
+            color: Colors.grey[600],
+            size: 22,
+          ),
+          onPressed: () => _showDeleteConfirmation(context, ref),
+          tooltip: 'Delete task',
+        ),
+      ],
     );
   }
 }
