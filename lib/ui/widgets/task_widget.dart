@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/models/task_entry_model.dart';
+import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
+import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
 import 'package:tasky/ui/widgets/task_options_widget.dart';
 
-class TaskEntryWidget extends ConsumerWidget {
-  final TaskEntry taskEntry;
+class TaskWidget extends ConsumerWidget {
+  final Task task;
   final int index;
   
-  const TaskEntryWidget({
+  const TaskWidget({
     super.key,
-    required this.taskEntry,
+    required this.task,
     required this.index,
   });
 
@@ -22,31 +23,33 @@ class TaskEntryWidget extends ConsumerWidget {
         child: Row(
           children: [
             Checkbox(
-              value: taskEntry.isCompleted,
+              value: task.isCompletedForDate(ref.read(calendarProvider.notifier).selectedDate),
               onChanged: (value) {
-                ref.read(calendarProvider.notifier).toggleTask(index);
+                ref.read(tasksProvider.notifier).toggleTaskCompletionState(
+                  task.key!, 
+                  ref.read(calendarProvider.notifier).selectedDate,
+                );
               },
               shape: CircleBorder(),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                taskEntry.taskTitle,
+                task.title,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  decoration: taskEntry.isCompleted
+                  decoration: task.isCompletedForDate(ref.read(calendarProvider.notifier).selectedDate)
                       ? TextDecoration.lineThrough
                       : TextDecoration.none,
-                  color: taskEntry.isCompleted
+                  color: task.isCompletedForDate(ref.read(calendarProvider.notifier).selectedDate)
                       ? Colors.grey
                       : Colors.black87,
                 ),
               ),
             ),
             TaskOptionsWidget(
-              taskEntry: taskEntry, 
-              taskIndex: index,
+              task: task, 
             )
           ],
         ),
