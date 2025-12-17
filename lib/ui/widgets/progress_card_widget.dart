@@ -9,11 +9,6 @@ class ProgressCardWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // ref.watch(tasksProvider);
-    // final DayProgress dayProgress = ref.watch(tasksProvider.notifier).getProgressForDate(
-    //   ref.read(calendarProvider.notifier).selectedDate,
-    // );
-
     final DayProgress dayProgress = ref.watch(
       dayProgressProvider(
         ref.read(calendarProvider.notifier).selectedDate,

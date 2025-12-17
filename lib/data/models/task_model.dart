@@ -17,12 +17,10 @@ class Task extends HiveObject{
     if(isCompletedForDate(date)) return;
 
     calendar.add(date);
-    save();
   }
 
   void uncompleteTaskForDate(String date) {
     calendar.remove(date);
-    save();
   }
 
   bool isCompletedForDate(String date) {

@@ -12,7 +12,6 @@ void main() async {
   
   await Hive.openBox<Task>('tasks_box');
 
-
   runApp(
     const ProviderScope(
       child: MyApp()
