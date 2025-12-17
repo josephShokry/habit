@@ -1,14 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tasky/data/models/day_progress.dart';
 import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/repositories/tasks_repository.dart';
-import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/data/riverdrop/providers/repositories_provider.dart';
 
 class TasksNotifier extends StateNotifier<List<Task>> {
   final TasksRepository _repository;
-  final Ref _ref;
 
-  TasksNotifier(this._repository, this._ref) : super([]) {
+  TasksNotifier(this._repository) : super([]) {
     _loadTasks();
   }
 
@@ -19,11 +18,9 @@ class TasksNotifier extends StateNotifier<List<Task>> {
   Future<void> addTask(Task task) async {
     await _repository.addTask(task);
     _loadTasks();
-    _ref.read(calendarProvider.notifier).addTask(task);
   }
 
   void deleteTaskByKey(int key) {
-    _ref.read(calendarProvider.notifier).deleteTaskEntryByTaskKey(key);
     _repository.deleteByKey(key);
     _loadTasks();
   }
@@ -32,14 +29,29 @@ class TasksNotifier extends StateNotifier<List<Task>> {
     return state.firstWhere((task) => task.key == key);
   }
 
+  void toggleTaskCompletionState(int key, String dateKey) {
+    final task = getTaskByKey(key);
+    if (task.isCompletedForDate(dateKey)) {
+      task.uncompleteTaskForDate(dateKey);
+    } else {
+      task.completeTaskForDate(dateKey);
+    }
+    updateTask(key, task);
+  }
+
   void updateTask(int key, Task task) {
     _repository.updateTask(key, task);
+    //TODO: do we actually need to reload all tasks here?
     _loadTasks();
-    _ref.read(calendarProvider.notifier).updateTaskEntry(key, task);
   }
 }
 
 final tasksProvider = StateNotifierProvider<TasksNotifier, List<Task>>((ref) {
   final repository = ref.watch(tasksRepositoryProvider);
-  return TasksNotifier(repository, ref);
+  return TasksNotifier(repository);
+});
+
+final dayProgressProvider = Provider.family<DayProgress, String>((ref, date) {
+  final tasks = ref.watch(tasksProvider);
+  return DayProgress.fromTasks(tasks, date);
 });
