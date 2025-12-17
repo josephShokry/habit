@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tasky/data/models/day_progress.dart';
 import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
+import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
 
 class ProgressCardWidget extends ConsumerWidget {
   const ProgressCardWidget({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tasksState = ref.watch(calendarProvider);
-    final completedCount = tasksState.completedCount;
-    final totalCount = tasksState.totalCount;
-    final progress = tasksState.progress;
+    final DayProgress dayProgress = ref.watch(
+      dayProgressProvider(
+        ref.read(calendarProvider.notifier).selectedDate,
+      ),
+    );
     
     return Container(
       padding: const EdgeInsets.all(20),
@@ -40,7 +43,7 @@ class ProgressCardWidget extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    "$completedCount of $totalCount tasks completed",
+                    "${dayProgress.completedCount} of ${dayProgress.totalCount} tasks completed",
                     style: TextStyle(
                       fontSize: 13,
                       color: Theme.of(context).colorScheme.onPrimaryContainer.withAlpha(200),
@@ -57,7 +60,7 @@ class ProgressCardWidget extends ConsumerWidget {
                 ),
                 child: Center(
                   child: Text(
-                    "${(progress * 100).toInt()}%",
+                    "${(dayProgress.progress * 100).toInt()}%",
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -72,7 +75,7 @@ class ProgressCardWidget extends ConsumerWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: LinearProgressIndicator(
-              value: progress,
+              value: dayProgress.progress,
               minHeight: 8,
                 backgroundColor: Colors.white.withAlpha(77),
               valueColor: AlwaysStoppedAnimation<Color>(

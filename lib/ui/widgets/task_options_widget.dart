@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/models/task_entry_model.dart';
 import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
 import 'package:tasky/ui/widgets/add_task_dialog.dart';
 
 class TaskOptionsWidget extends ConsumerWidget {
-  final TaskEntry taskEntry;
-  final int taskIndex;
+  final Task task;
 
   const TaskOptionsWidget({
     super.key,
-    required this.taskEntry,
-    required this.taskIndex,
+    required this.task,
   });
 
   void _showEditTaskDialog(BuildContext context, Task taskToEdit) {
@@ -42,7 +39,7 @@ class TaskOptionsWidget extends ConsumerWidget {
             ],
           ),
           content: Text(
-            'Are you sure you want to delete "${taskEntry.taskTitle}"?\n\nThis will only remove it from today.',
+            'Are you sure you want to delete "${task.title}"?\n\nThis will only remove it from today.',
             style: const TextStyle(fontSize: 15),
           ),
           actions: [
@@ -59,12 +56,12 @@ class TaskOptionsWidget extends ConsumerWidget {
                 Navigator.of(dialogContext).pop();
                 
                 // Delete the task entry
-                ref.read(tasksProvider.notifier).deleteTaskByKey(taskEntry.taskKey);
+                ref.read(tasksProvider.notifier).deleteTaskByKey(task.key);
                 
                 // Show feedback
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('${taskEntry.taskTitle} deleted'),
+                    content: Text('${task.title} deleted'),
                     behavior: SnackBarBehavior.floating,
                     duration: const Duration(seconds: 3),
                   ),
@@ -88,7 +85,7 @@ class TaskOptionsWidget extends ConsumerWidget {
             color: Colors.grey[600],
             size: 22,
           ),
-          onPressed: () => _showEditTaskDialog(context, ref.read(tasksProvider.notifier).getTaskByKey(taskEntry.taskKey)),
+          onPressed: () => _showEditTaskDialog(context, ref.read(tasksProvider.notifier).getTaskByKey(task.key)),
           tooltip: 'Edit task',
         ),
         IconButton(
