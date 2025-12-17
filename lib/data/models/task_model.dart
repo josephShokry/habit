@@ -9,22 +9,22 @@ class Task extends HiveObject{
   
   //TODO: this has performance issue as any operations is O(n) --- consider using HashSet, the issue is Hive does not support it natively
   @HiveField(1)
-  final List<String> calendar;
+  final List<String> completionDates;
 
-  Task(this.title, {List<String>? calendar}) : calendar = calendar ?? [];
+  Task(this.title, {List<String>? completionDates}) : completionDates = completionDates ?? [];
 
   void completeTaskForDate(String date) {
     if(isCompletedForDate(date)) return;
 
-    calendar.add(date);
+    completionDates.add(date);
   }
 
   void uncompleteTaskForDate(String date) {
-    calendar.remove(date);
+    completionDates.remove(date);
   }
 
   bool isCompletedForDate(String date) {
-    return calendar.contains(date);
+    return completionDates.contains(date);
   }
 
   @override
@@ -34,7 +34,7 @@ class Task extends HiveObject{
 
   Task copyWith({String? title}) {
     final newTask = Task(title ?? this.title);
-    newTask.calendar.addAll(calendar);
+    newTask.completionDates.addAll(completionDates);
     return newTask;
   }
 }
