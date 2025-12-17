@@ -18,6 +18,7 @@ class TaskStatisticsPage extends StatelessWidget {
           children: [
             Text('Statistics for task: ${task.title}'),
             Text('Total completions: ${task.numberOfCompletions}'),
+            Text('Current Streak: ${task.currentStreak}'),
           ],
         ),
       ),
