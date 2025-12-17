@@ -18,7 +18,7 @@ class TaskAdapter extends TypeAdapter<Task> {
     };
     return Task(
       fields[0] as String,
-      calendar: (fields[1] as List?)?.cast<String>(),
+      completionDates: (fields[1] as List?)?.cast<String>(),
     );
   }
 
@@ -29,7 +29,7 @@ class TaskAdapter extends TypeAdapter<Task> {
       ..writeByte(0)
       ..write(obj.title)
       ..writeByte(1)
-      ..write(obj.calendar);
+      ..write(obj.completionDates);
   }
 
   @override
