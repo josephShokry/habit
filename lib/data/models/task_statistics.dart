@@ -10,7 +10,7 @@ extension TaskStatistics on Task {
     int streak = 0;
     DateTime currentDay = DateTime.now();
 
-    while(completionDates.contains(DateUtils.formateDateKey(currentDay))) {
+    while(completionDates.contains(HDateUtils.formateDateKey(currentDay))) {
       streak++;
       currentDay = currentDay.subtract(const Duration(days: 1));
     }
@@ -22,7 +22,7 @@ extension TaskStatistics on Task {
     if (completionDates.isEmpty) return 0;
     
     final sortedDates = completionDates.map((dateStr) {
-      return DateUtils.parseDateKey(dateStr);
+      return HDateUtils.parseDateKey(dateStr);
     }).toList()..sort();
 
     int maxStreak = 1;
@@ -42,13 +42,13 @@ extension TaskStatistics on Task {
 
   double get completionRateOfThisMonth {
     final now = DateTime.now();
-    final daysInMonth = DateUtils.daysInMonth(now);
+    final daysInMonth = HDateUtils.daysInMonth(now);
 
     int completionsInThisMonth = 0;
     
     for (int i = 0; i < daysInMonth; i++) {
       final date = now.subtract(Duration(days: i));
-      if (completionDates.contains(DateUtils.formateDateKey(date))) {
+      if (completionDates.contains(HDateUtils.formateDateKey(date))) {
         completionsInThisMonth++;
       }
     }
@@ -62,7 +62,7 @@ extension TaskStatistics on Task {
     };
 
     for (final dateStr in completionDates) {
-      final date = DateUtils.parseDateKey(dateStr);
+      final date = HDateUtils.parseDateKey(dateStr);
       distribution[date.weekday] = (distribution[date.weekday] ?? 0) + 1;
     }
 
@@ -85,7 +85,7 @@ extension TaskStatistics on Task {
     
     for (int i = 6; i >= 0; i--) {
       final date = now.subtract(Duration(days: i));
-      if (completionDates.contains(DateUtils.formateDateKey(date))) {
+      if (completionDates.contains(HDateUtils.formateDateKey(date))) {
         last7Days.add(date);
       }
     }

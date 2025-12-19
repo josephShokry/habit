@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/ui/widgets/add_task_dialog.dart';
 import 'package:tasky/ui/widgets/progress_card_widget.dart';
 import 'package:tasky/ui/widgets/task_list_widget.dart';
+import 'package:tasky/utils/date_utils.dart';
 
 class TasksPage extends ConsumerWidget {
   final VoidCallback onThemeToggle;
@@ -18,12 +20,15 @@ class TasksPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final date = HDateUtils.parseDateKey(ref.watch(calendarProvider));
+    String fullDate = "${date.day} ${_getMonthName(date.month)}, ${date.year}";
+    
     return Scaffold(
       body: CustomScrollView(
         slivers: [
           // Modern App Bar with gradient
           SliverAppBar(
-            expandedHeight: 180,
+            expandedHeight: 160,
             floating: false,
             pinned: true,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -41,7 +46,7 @@ class TasksPage extends ConsumerWidget {
                 ),
                 child: SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 40, 24, 20),
+                    padding: const EdgeInsets.fromLTRB(24, 40, 24, 5),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -66,14 +71,32 @@ class TasksPage extends ConsumerWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          "${DateTime.now().day} ${_getMonthName(DateTime.now().month)}, ${DateTime.now().year}",
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                          ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            IconButton(
+                              icon: Icon(
+                                Icons.chevron_left_rounded,
+                                color: Colors.white70,
+                              ),
+                              onPressed: () => ref.read(calendarProvider.notifier).goToPreviousDay(),
+                            ),
+                            Text(
+                              fullDate,
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            IconButton(
+                              icon: Icon(
+                                Icons.chevron_right_rounded,
+                                color: Colors.white70,
+                              ),
+                              onPressed: () => ref.read(calendarProvider.notifier).goToNextDay(),
+                            ),
+                          ],
                         ),
                       ],
                     ),
