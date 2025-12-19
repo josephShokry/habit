@@ -18,7 +18,7 @@ class TaskAdapter extends TypeAdapter<Task> {
     };
     return Task(
       fields[0] as String,
-      completionDates: (fields[1] as List?)?.cast<String>(),
+      completionDates: (fields[1] as List?)?.cast<DateTime>(),
     );
   }
 

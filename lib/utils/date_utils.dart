@@ -1,6 +1,7 @@
 extension HDateTime on DateTime {
 
   String get monthName => _getMonthName(month);
+  DateTime get dateOnly => DateTime(year, month, day);
   
   String formateDateKey() {
     final normalized = DateTime(year, month, day);
@@ -9,11 +10,6 @@ extension HDateTime on DateTime {
 
   int daysInMonth() {
     return DateTime(year, month + 1, 0).day;
-  }
-
-  static DateTime parseDateKey(String dateKey) {
-    final parts = dateKey.split('-');
-    return DateTime(int.parse(parts[0]), int.parse(parts[1]), int.parse(parts[2]));
   }
 
   String _getMonthName(int month) {

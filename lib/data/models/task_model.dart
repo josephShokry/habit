@@ -10,22 +10,22 @@ class Task extends HiveObject{
   
   //TODO: this has performance issue as any operations is O(n) --- consider using HashSet, the issue is Hive does not support it natively
   @HiveField(1)
-  final List<String> completionDates;
+  final List<DateTime> completionDates;
 
-  Task(this.title, {List<String>? completionDates}) : completionDates = completionDates ?? [];
+  Task(this.title, {List<DateTime>? completionDates}) : completionDates = completionDates ?? [];
 
   void completeTaskForDate(DateTime date) {
     if(isCompletedForDate(date)) return;
 
-    completionDates.add(date.formateDateKey());
+    completionDates.add(date.dateOnly);
   }
 
   void uncompleteTaskForDate(DateTime date) {
-    completionDates.remove(date.formateDateKey());
+    completionDates.remove(date.dateOnly);
   }
 
   bool isCompletedForDate(DateTime date) {
-    return completionDates.contains(date.formateDateKey());
+    return completionDates.contains(date.dateOnly);
   }
 
   @override
