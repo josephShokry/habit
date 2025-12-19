@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/day_progress.dart';
-import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
 
 class ProgressCardWidget extends ConsumerWidget {
@@ -9,11 +8,7 @@ class ProgressCardWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final DayProgress dayProgress = ref.watch(
-      dayProgressProvider(
-        ref.read(calendarProvider.notifier).selectedDate,
-      ),
-    );
+    final DayProgress dayProgress = ref.watch(dayProgressProvider);
     
     return Container(
       padding: const EdgeInsets.all(20),

@@ -20,7 +20,7 @@ class TasksPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final date = HDateTime.parseDateKey(ref.watch(calendarProvider));
+    final date = ref.watch(calendarProvider);
     String fullDate = "${date.day} ${date.monthName}, ${date.year}";
     
     return Scaffold(

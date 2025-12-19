@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+import 'package:tasky/utils/date_utils.dart';
 
 part 'task_model.g.dart';
 
@@ -13,18 +14,18 @@ class Task extends HiveObject{
 
   Task(this.title, {List<String>? completionDates}) : completionDates = completionDates ?? [];
 
-  void completeTaskForDate(String date) {
+  void completeTaskForDate(DateTime date) {
     if(isCompletedForDate(date)) return;
 
-    completionDates.add(date);
+    completionDates.add(date.formateDateKey());
   }
 
-  void uncompleteTaskForDate(String date) {
-    completionDates.remove(date);
+  void uncompleteTaskForDate(DateTime date) {
+    completionDates.remove(date.formateDateKey());
   }
 
-  bool isCompletedForDate(String date) {
-    return completionDates.contains(date);
+  bool isCompletedForDate(DateTime date) {
+    return completionDates.contains(date.formateDateKey());
   }
 
   @override

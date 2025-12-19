@@ -11,7 +11,7 @@ class DayProgress {
     required this.progress,
   });
 
-  static DayProgress fromTasks(List<Task> tasks, String date) {
+  static DayProgress fromTasks(List<Task> tasks, DateTime date) {
     int completedCount = tasks.where((task) => task.isCompletedForDate(date)).length;
     int totalCount = tasks.length;
     double progress = totalCount == 0 ? 0.0 : completedCount / totalCount;
