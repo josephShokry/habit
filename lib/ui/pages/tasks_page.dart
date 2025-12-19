@@ -20,8 +20,8 @@ class TasksPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final date = HDateUtils.parseDateKey(ref.watch(calendarProvider));
-    String fullDate = "${date.day} ${_getMonthName(date.month)}, ${date.year}";
+    final date = HDateTime.parseDateKey(ref.watch(calendarProvider));
+    String fullDate = "${date.day} ${date.monthName}, ${date.year}";
     
     return Scaffold(
       body: CustomScrollView(
@@ -145,13 +145,5 @@ class TasksPage extends ConsumerWidget {
         ],
       ),
     );
-  }
-
-  String _getMonthName(int month) {
-    const months = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
-    ];
-    return months[month - 1];
   }
 }

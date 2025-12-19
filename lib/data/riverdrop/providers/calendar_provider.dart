@@ -6,21 +6,21 @@ class CalendarNotifier extends StateNotifier<String> {
   CalendarNotifier(super.state);
 
   String get selectedDate => state;
-  DateTime get selectedDateTime => HDateUtils.parseDateKey(state);
+  DateTime get selectedDateTime => HDateTime.parseDateKey(state);
 
   void setSelectedDate(DateTime date) {
-    state = HDateUtils.formateDateKey(date);
+    state = date.formateDateKey();
   }
 
   void goToPreviousDay() {
-    final currentDate = HDateUtils.parseDateKey(state);
+    final currentDate = HDateTime.parseDateKey(state);
     final previousDate = currentDate.subtract(Duration(days: 1));
     setSelectedDate(previousDate);
     logger.d('Selected date changed to: $state');
   }
 
   void goToNextDay() {
-    final currentDate = HDateUtils.parseDateKey(state);
+    final currentDate = HDateTime.parseDateKey(state);
     final nextDate = currentDate.add(Duration(days: 1));
     setSelectedDate(nextDate);
     logger.d('Selected date changed to: $state');
@@ -28,5 +28,5 @@ class CalendarNotifier extends StateNotifier<String> {
 }
 
 final calendarProvider = StateNotifierProvider<CalendarNotifier, String>((ref) {
-  return CalendarNotifier(HDateUtils.formateDateKey(DateTime.now()));
+  return CalendarNotifier(DateTime.now().formateDateKey());
 });
