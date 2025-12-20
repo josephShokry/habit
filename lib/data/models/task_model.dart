@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+import 'package:tasky/utils/date_utils.dart';
 
 part 'task_model.g.dart';
 
@@ -9,22 +10,22 @@ class Task extends HiveObject{
   
   //TODO: this has performance issue as any operations is O(n) --- consider using HashSet, the issue is Hive does not support it natively
   @HiveField(1)
-  final List<String> completionDates;
+  final List<DateTime> completionDates;
 
-  Task(this.title, {List<String>? completionDates}) : completionDates = completionDates ?? [];
+  Task(this.title, {List<DateTime>? completionDates}) : completionDates = completionDates ?? [];
 
-  void completeTaskForDate(String date) {
+  void completeTaskForDate(DateTime date) {
     if(isCompletedForDate(date)) return;
 
-    completionDates.add(date);
+    completionDates.add(date.dateOnly);
   }
 
-  void uncompleteTaskForDate(String date) {
-    completionDates.remove(date);
+  void uncompleteTaskForDate(DateTime date) {
+    completionDates.remove(date.dateOnly);
   }
 
-  bool isCompletedForDate(String date) {
-    return completionDates.contains(date);
+  bool isCompletedForDate(DateTime date) {
+    return completionDates.contains(date.dateOnly);
   }
 
   @override
