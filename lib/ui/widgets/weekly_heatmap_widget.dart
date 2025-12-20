@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tasky/data/models/task_model.dart';
+import 'package:tasky/utils/date_utils.dart';
 
 class WeeklyHeatmap extends StatelessWidget {
   final Task task;
@@ -31,8 +32,7 @@ class WeeklyHeatmap extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: List.generate(7, (index) {
               final date = now.subtract(Duration(days: 6 - index));
-              final dateKey = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-              final isCompleted = task.completionDates.contains(dateKey);
+              final isCompleted = task.completionDates.contains(date.dateOnly);
               final isToday = index == 6;
               
               return Column(

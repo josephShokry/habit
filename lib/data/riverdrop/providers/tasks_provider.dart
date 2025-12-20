@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/day_progress.dart';
 import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/repositories/tasks_repository.dart';
+import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/data/riverdrop/providers/repositories_provider.dart';
 
 class TasksNotifier extends StateNotifier<List<Task>> {
@@ -29,12 +30,12 @@ class TasksNotifier extends StateNotifier<List<Task>> {
     return state.firstWhere((task) => task.key == key);
   }
 
-  void toggleTaskCompletionState(int key, String dateKey) {
+  void toggleTaskCompletionState(int key, DateTime date) {
     final task = getTaskByKey(key);
-    if (task.isCompletedForDate(dateKey)) {
-      task.uncompleteTaskForDate(dateKey);
+    if (task.isCompletedForDate(date)) {
+      task.uncompleteTaskForDate(date);
     } else {
-      task.completeTaskForDate(dateKey);
+      task.completeTaskForDate(date);
     }
     updateTask(key, task);
   }
@@ -51,7 +52,8 @@ final tasksProvider = StateNotifierProvider<TasksNotifier, List<Task>>((ref) {
   return TasksNotifier(repository);
 });
 
-final dayProgressProvider = Provider.family<DayProgress, String>((ref, date) {
+final dayProgressProvider = Provider<DayProgress>((ref) {
   final tasks = ref.watch(tasksProvider);
-  return DayProgress.fromTasks(tasks, date);
+  final calendarDate = ref.watch(calendarProvider);
+  return DayProgress.fromTasks(tasks, calendarDate);
 });

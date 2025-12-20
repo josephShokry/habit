@@ -1,16 +1,30 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tasky/core/logger.dart';
 import 'package:tasky/utils/date_utils.dart';
 
-class CalendarNotifier extends StateNotifier<String> {
+class CalendarNotifier extends StateNotifier<DateTime> {
   CalendarNotifier(super.state);
 
-  String get selectedDate => state;
+  String get selectedDateAsKey => state.formateDateKey();
+  DateTime get selectedDate => state;
 
   void setSelectedDate(DateTime date) {
-    state = DateUtils.formateDateKey(date);
+    state = date;
+  }
+
+  void goToPreviousDay() {
+    final previousDate = state.subtract(Duration(days: 1));
+    setSelectedDate(previousDate);
+    logger.d('Selected date changed to: $state');
+  }
+
+  void goToNextDay() {
+    final nextDate = state.add(Duration(days: 1));
+    setSelectedDate(nextDate);
+    logger.d('Selected date changed to: $state');
   }
 }
 
-final calendarProvider = StateNotifierProvider<CalendarNotifier, String>((ref) {
-  return CalendarNotifier(DateUtils.formateDateKey(DateTime.now()));
+final calendarProvider = StateNotifierProvider<CalendarNotifier, DateTime>((ref) {
+  return CalendarNotifier(DateTime.now());
 });
