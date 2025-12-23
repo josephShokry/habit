@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/day_progress.dart';
 import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
+import 'package:tasky/data/riverdrop/providers/user_info_provider.dart';
+import 'package:tasky/ui/widgets/bar_widget.dart';
 
 class ProgressCardWidget extends ConsumerWidget {
   const ProgressCardWidget({super.key});
@@ -9,74 +11,155 @@ class ProgressCardWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final DayProgress dayProgress = ref.watch(dayProgressProvider);
+    final userXp = ref.watch(userXpProvider);
+    final userLevel = ref.watch(userLevelProvider);
+    final totalXpForLevel = 100;
+    
+    // TODO: Replace with actual HP logic
+    final currentHp = 70;
+    final maxHp = 100;
+    
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
           colors: [
             Theme.of(context).colorScheme.primaryContainer,
             Theme.of(context).colorScheme.secondaryContainer,
           ],
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Compact Header
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Today's Progress",
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              Expanded(
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.trending_up_rounded,
+                      size: 18,
                       color: Theme.of(context).colorScheme.onPrimaryContainer,
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    "${dayProgress.completedCount} of ${dayProgress.totalCount} tasks completed",
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Theme.of(context).colorScheme.onPrimaryContainer.withAlpha(200),
+                    const SizedBox(width: 8),
+                    Text(
+                      "Today's Progress",
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              // Compact circular progress
               Container(
-                width: 60,
-                height: 60,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
-                  color: Colors.white.withAlpha(77),
+                  color: isDark 
+                    ? Colors.white.withOpacity(0.1)
+                    : Colors.white.withOpacity(0.5),
                   shape: BoxShape.circle,
                 ),
-                child: Center(
-                  child: Text(
-                    "${(dayProgress.progress * 100).toInt()}%",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.onPrimaryContainer,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    SizedBox(
+                      width: 36,
+                      height: 36,
+                      child: CircularProgressIndicator(
+                        value: dayProgress.progress,
+                        strokeWidth: 3,
+                        backgroundColor: Colors.transparent,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          Theme.of(context).colorScheme.onPrimaryContainer,
+                        ),
+                      ),
                     ),
-                  ),
+                    Text(
+                      "${(dayProgress.progress * 100).toInt()}%",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(
-              value: dayProgress.progress,
-              minHeight: 8,
-                backgroundColor: Colors.white.withAlpha(77),
-              valueColor: AlwaysStoppedAnimation<Color>(
-                Theme.of(context).colorScheme.onPrimaryContainer,
+          // HP and XP Bars Side by Side
+          BarWidget(currentValue: currentHp, maxValue: maxHp, barName: "HP", color: Colors.red.shade400, icon: Icons.favorite_rounded, isDark: isDark),
+          const SizedBox(height: 12),
+          
+          BarWidget(currentValue: userXp, maxValue: totalXpForLevel, barName: "XP", color: Colors.amber.shade400, icon: Icons.stars_rounded, isDark: isDark),
+          const SizedBox(height: 12),
+          
+          // Compact Info Row
+          Row(
+            children: [
+              // Tasks count
+              Icon(
+                Icons.check_circle_outline_rounded,
+                size: 14,
+                color: Theme.of(context).colorScheme.onPrimaryContainer.withOpacity(0.7),
               ),
-            ),
+              const SizedBox(width: 4),
+              Text(
+                "${dayProgress.completedCount}/${dayProgress.totalCount} tasks",
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).colorScheme.onPrimaryContainer.withOpacity(0.8),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const Spacer(),
+              // Level badge
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: isDark 
+                    ? Colors.white.withOpacity(0.15)
+                    : Colors.white.withOpacity(0.6),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.emoji_events_rounded,
+                      size: 14,
+                      color: Theme.of(context).colorScheme.onPrimaryContainer,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      "Lv $userLevel",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),

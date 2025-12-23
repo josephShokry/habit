@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
+import 'package:tasky/data/riverdrop/providers/user_info_provider.dart';
 import 'package:tasky/ui/pages/task_statistics_page.dart';
 import 'package:tasky/ui/widgets/task_options_widget.dart';
 
@@ -43,6 +44,7 @@ class TaskWidget extends ConsumerWidget {
                     task.key!, 
                     ref.read(calendarProvider.notifier).selectedDate,
                   );
+                  ref.read(userInfoProvider.notifier).addXp(value! ? 10 : -10);
                 },
                 shape: CircleBorder(),
               ),

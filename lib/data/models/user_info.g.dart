@@ -8,7 +8,7 @@ part of 'user_info.dart';
 
 class UserInfoAdapter extends TypeAdapter<UserInfo> {
   @override
-  final int typeId = 0;
+  final int typeId = 1;
 
   @override
   UserInfo read(BinaryReader reader) {
@@ -16,15 +16,20 @@ class UserInfoAdapter extends TypeAdapter<UserInfo> {
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return UserInfo().._xp = fields[0] as int;
+    return UserInfo(
+      xp: fields[0] as int,
+      level: fields[1] as int? ?? 0,
+    );
   }
 
   @override
   void write(BinaryWriter writer, UserInfo obj) {
     writer
-      ..writeByte(1)
+      ..writeByte(2)
       ..writeByte(0)
-      ..write(obj._xp);
+      ..write(obj.xp)
+      ..writeByte(1)
+      ..write(obj.level);
   }
 
   @override

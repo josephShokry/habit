@@ -2,19 +2,20 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 part 'user_info.g.dart';
 
-@HiveType(typeId: 0)
+@HiveType(typeId: 1)
 class UserInfo extends HiveObject {
   @HiveField(0)
-  int _xp;
+  int xp;
+  @HiveField(1)
+  int level;
 
-  UserInfo({int? xp}) : _xp = xp ?? 0;
+  UserInfo({this.xp = 0, this.level = 0});
 
-  int get userLevel => _xp ~/ 100;
+  UserInfo addXp(int amount) {
+    int totalXp = xp + amount + (level * 100);
+    int newLevel = totalXp ~/ 100;
+    int newXp = totalXp % 100;
 
-  int get xp => _xp % 100;
-
-  void addXp(int amount) {
-    _xp += amount;
-    save();
+    return UserInfo(xp: newXp, level: newLevel);
   }
 }
