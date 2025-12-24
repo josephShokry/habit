@@ -4,11 +4,13 @@ class DayProgress {
   final int completedCount;
   final int totalCount;
   final double progress;
+  final DateTime date;
 
   DayProgress._({
     required this.completedCount,
     required this.totalCount,
     required this.progress,
+    required this.date,
   });
 
   static DayProgress fromTasks(List<Task> tasks, DateTime date) {
@@ -19,6 +21,7 @@ class DayProgress {
       completedCount: completedCount,
       totalCount: totalCount,
       progress: progress,
+      date: date,
     );
   }
 }

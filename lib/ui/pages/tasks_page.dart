@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tasky/data/riverdrop/listeners/celebration_listeners.dart';
 import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/ui/widgets/add_task_dialog.dart';
 import 'package:tasky/ui/widgets/progress_card_widget.dart';
@@ -22,7 +23,9 @@ class TasksPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final date = ref.watch(calendarProvider);
     String fullDate = "${date.day} ${date.monthName}, ${date.year}";
-    
+
+    CelebrationListeners.setupListeners(context, ref);
+
     return Scaffold(
       body: CustomScrollView(
         slivers: [
