@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/ui/widgets/add_task_dialog.dart';
+import 'package:tasky/ui/widgets/celebration_dialog_factory.dart';
 import 'package:tasky/ui/widgets/progress_card_widget.dart';
 import 'package:tasky/ui/widgets/task_list_widget.dart';
 import 'package:tasky/utils/date_utils.dart';
@@ -15,6 +16,13 @@ class TasksPage extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (BuildContext dialogContext) => const TaskInfoDialog(),
+    );
+  }
+
+  void _showAchivementDialog(BuildContext context) {
+    showDialog(
+      context: context, 
+      builder: (BuildContext dialogContext) => CelebrationDialogFactory.levelUp(level: 10),
     );
   }
 
@@ -130,6 +138,10 @@ class TasksPage extends ConsumerWidget {
                         onPressed: () => _showAddTaskDialog(context),
                         icon: const Icon(Icons.add_rounded, size: 20),
                         label: const Text("Add Task"),
+                      ),
+                      TextButton.icon(
+                        onPressed: () => _showAchivementDialog(context),
+                        label: const Text("achivement"),
                       ),
                     ],
                   ),
