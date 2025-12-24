@@ -206,26 +206,3 @@ class _CelebrationDialogState extends State<CelebrationDialog>
     );
   }
 }
-
-// ============================================
-// HOW TO USE IT
-// ============================================
-
-/*
-// In your widget where you watch the level
-
-ref.listen<int>(userLevelProvider, (previous, next) {
-  if (previous != null && next > previous) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => LevelUpDialog(
-        newLevel: next,
-        onClose: () {
-          // Optional callback
-        },
-      ),
-    );
-  }
-});
-*/
