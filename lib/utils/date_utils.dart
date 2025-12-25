@@ -19,4 +19,10 @@ extension HDateTime on DateTime {
     ];
     return months[month - 1];
   }
+
+  bool isSameDay(DateTime date) {
+  return year == date.year &&
+         month == date.month &&
+         day == date.day;
+  }
 }
