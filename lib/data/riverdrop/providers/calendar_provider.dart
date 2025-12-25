@@ -23,6 +23,11 @@ class CalendarNotifier extends StateNotifier<DateTime> {
     setSelectedDate(nextDate);
     logger.d('Selected date changed to: $state');
   }
+
+  bool isToday() {
+    final now = DateTime.now();
+    return state.isSameDay(now);
+  }
 }
 
 final calendarProvider = StateNotifierProvider<CalendarNotifier, DateTime>((ref) {

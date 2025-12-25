@@ -92,12 +92,15 @@ class TasksPage extends ConsumerWidget {
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
-                            IconButton(
-                              icon: Icon(
-                                Icons.chevron_right_rounded,
-                                color: Colors.white70,
+                            Visibility(
+                              visible: !ref.read(calendarProvider.notifier).isToday(),
+                              maintainSize: true,
+                              maintainAnimation: true,
+                              maintainState: true,
+                              child: IconButton(
+                                icon: const Icon(Icons.chevron_right_rounded, color: Colors.white70),
+                                onPressed: () => ref.read(calendarProvider.notifier).goToNextDay(),
                               ),
-                              onPressed: () => ref.read(calendarProvider.notifier).goToNextDay(),
                             ),
                           ],
                         ),
