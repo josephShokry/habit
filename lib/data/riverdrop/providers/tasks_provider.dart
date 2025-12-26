@@ -52,8 +52,16 @@ final tasksProvider = StateNotifierProvider<TasksNotifier, List<Task>>((ref) {
   return TasksNotifier(repository);
 });
 
+final selectedDateTasksProvider = Provider<List<Task>>((ref) {
+  final allTasks = ref.watch(tasksProvider);
+  final selectedDate = ref.watch(calendarProvider);
+  print(DateTime.now().isBefore(DateTime.now()));
+  final selectedDateTasks = allTasks.where((task) => task.createdAt.isBefore(selectedDate)).toList();
+  return selectedDateTasks;
+});
+
 final dayProgressProvider = Provider<DayProgress>((ref) {
-  final tasks = ref.watch(tasksProvider);
-  final calendarDate = ref.watch(calendarProvider);
-  return DayProgress.fromTasks(tasks, calendarDate);
+  final selectedDateTasks = ref.watch(selectedDateTasksProvider);
+  final selectedDate = ref.read(calendarProvider);
+  return DayProgress.fromTasks(selectedDateTasks, selectedDate);
 });
