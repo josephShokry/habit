@@ -31,7 +31,7 @@ class TasksPage extends ConsumerWidget {
         slivers: [
           // Modern App Bar with gradient
           SliverAppBar(
-            expandedHeight: 160,
+            expandedHeight: 140,
             floating: false,
             pinned: true,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -49,7 +49,7 @@ class TasksPage extends ConsumerWidget {
                 ),
                 child: SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 40, 24, 5),
+                    padding: const EdgeInsets.fromLTRB(24, 20, 24, 5),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -122,7 +122,7 @@ class TasksPage extends ConsumerWidget {
                   // Progress Card
                   ProgressCardWidget(),
 
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 22),
 
                   // Section Header
                   Row(
@@ -139,8 +139,6 @@ class TasksPage extends ConsumerWidget {
                       ),
                     ],
                   ),
-
-                  const SizedBox(height: 16),
                 ],
               ),
             ),
