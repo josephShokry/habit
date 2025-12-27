@@ -55,7 +55,6 @@ final tasksProvider = StateNotifierProvider<TasksNotifier, List<Task>>((ref) {
 final selectedDateTasksProvider = Provider<List<Task>>((ref) {
   final allTasks = ref.watch(tasksProvider);
   final selectedDate = ref.watch(calendarProvider);
-  print(DateTime.now().isBefore(DateTime.now()));
   final selectedDateTasks = allTasks.where((task) => task.createdAt.isBefore(selectedDate)).toList();
   return selectedDateTasks;
 });
