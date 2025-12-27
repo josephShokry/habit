@@ -18,7 +18,7 @@ class UserInfoAdapter extends TypeAdapter<UserInfo> {
     };
     return UserInfo(
       xp: fields[0] as int,
-      level: fields[1] as int? ?? 0,
+      level: fields[1] as int,
     );
   }
 

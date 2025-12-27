@@ -93,7 +93,7 @@ class TasksPage extends ConsumerWidget {
                               ),
                             ),
                             Visibility(
-                              visible: !ref.read(calendarProvider.notifier).isToday(),
+                              visible: ref.read(calendarProvider).isBefore(HDateTime.today),
                               maintainSize: true,
                               maintainAnimation: true,
                               maintainState: true,

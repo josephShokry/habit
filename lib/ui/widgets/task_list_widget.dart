@@ -8,7 +8,7 @@ class TaskListWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, ref) {
-    final todayTasks = ref.watch(tasksProvider);
+    final todayTasks = ref.watch(selectedDateTasksProvider);
     
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),

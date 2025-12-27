@@ -2,6 +2,7 @@ extension HDateTime on DateTime {
 
   String get monthName => _getMonthName(month);
   DateTime get dateOnly => DateTime(year, month, day);
+  static DateTime get today => DateTime.now().dateOnly;
   
   String formateDateKey() {
     final normalized = DateTime(year, month, day);
@@ -21,8 +22,8 @@ extension HDateTime on DateTime {
   }
 
   bool isSameDay(DateTime date) {
-  return year == date.year &&
-         month == date.month &&
-         day == date.day;
+    return year == date.year &&
+           month == date.month &&
+           day == date.day;
   }
 }

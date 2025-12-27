@@ -12,7 +12,20 @@ class Task extends HiveObject{
   @HiveField(1)
   final List<DateTime> completionDates;
 
-  Task(this.title, {List<DateTime>? completionDates}) : completionDates = completionDates ?? [];
+  @HiveField(2)
+  final DateTime createdAt;
+
+  Task(this.title, {List<DateTime>? completionDates, DateTime? createdAt}) : 
+    completionDates = completionDates ?? [],
+    createdAt = createdAt ?? DateTime.now().dateOnly;
+
+    Task._hive(
+      this.title,
+      List<DateTime>? completionDates,
+      DateTime? createdAt,
+    )   : completionDates = completionDates ?? [],
+          createdAt = createdAt ?? DateTime.now().dateOnly;
+
 
   void completeTaskForDate(DateTime date) {
     if(isCompletedForDate(date)) return;
@@ -30,11 +43,11 @@ class Task extends HiveObject{
 
   @override
   String toString() {
-    return 'Task{title: $title}';
+    return 'Task{title: $title, createdAt: $createdAt}';
   }
 
   Task copyWith({String? title}) {
-    final newTask = Task(title ?? this.title);
+    final newTask = Task(title ?? this.title, createdAt: createdAt);
     newTask.completionDates.addAll(completionDates);
     return newTask;
   }
