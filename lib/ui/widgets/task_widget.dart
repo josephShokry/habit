@@ -34,7 +34,7 @@ class TaskWidget extends ConsumerWidget {
       onTap: () => _openTaskStatisticsPage(context, ref),
       child: Card(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           child: Row(
             children: [
               Checkbox(
