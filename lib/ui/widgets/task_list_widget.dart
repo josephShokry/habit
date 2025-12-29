@@ -5,7 +5,7 @@ import 'package:tasky/ui/widgets/task_widget.dart';
 
 class TaskListWidget extends ConsumerWidget {
   const TaskListWidget({super.key});
-
+  
   @override
   Widget build(BuildContext context, ref) {
     final todayTasks = ref.watch(selectedDateTasksProvider);

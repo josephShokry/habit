@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tasky/data/models/day_progress.dart';
 import 'package:tasky/data/models/task_model.dart';
@@ -6,7 +8,12 @@ import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/data/riverdrop/providers/repositories_provider.dart';
 
 class TasksNotifier extends StateNotifier<List<Task>> {
+  // Configuration: Grace period hour (tasks from yesterday are editable until this hour)
+  static const int gracePeriodHour = 6; // 6 AM
   final TasksRepository _repository;
+
+  final _completionController = StreamController<bool>.broadcast();
+  Stream<bool> get completionEvents => _completionController.stream;
 
   TasksNotifier(this._repository) : super([]) {
     _loadTasks();
@@ -30,20 +37,38 @@ class TasksNotifier extends StateNotifier<List<Task>> {
     return state.firstWhere((task) => task.key == key);
   }
 
-  void toggleTaskCompletionState(int key, DateTime date) {
+  bool toggleTaskCompletionState(int key, DateTime date) {
+    if(!isActiveForDate(date)) return false;
+
     final task = getTaskByKey(key);
+    bool state;
     if (task.isCompletedForDate(date)) {
       task.uncompleteTaskForDate(date);
+      state = false;
     } else {
       task.completeTaskForDate(date);
+      state = true;
     }
+    
     updateTask(key, task);
+    _completionController.add(state);
+    return true;
   }
 
   void updateTask(int key, Task task) {
     _repository.updateTask(key, task);
     //TODO: do we actually need to reload all tasks here?
     _loadTasks();
+  }
+
+  bool isActiveForDate(DateTime date) {
+    Duration dif = date.difference(DateTime.now());
+    Duration threshold = Duration(hours: -1 * (gracePeriodHour), days: -1);
+    if(dif > threshold && dif < Duration(hours: 0)) {
+      return true;
+    }
+
+    return false;
   }
 }
 
