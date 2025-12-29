@@ -171,6 +171,11 @@ class _TasksPageState extends ConsumerState<TasksPage> {
                         icon: const Icon(Icons.add_rounded, size: 20),
                         label: const Text("Add Task"),
                       ),
+                      TextButton.icon(
+                        onPressed: () => dec(ref),
+                        icon: const Icon(Icons.add_rounded, size: 20),
+                        label: const Text("decrease hp"),
+                      ),
                     ],
                   ),
                 ],
@@ -183,6 +188,10 @@ class _TasksPageState extends ConsumerState<TasksPage> {
         ],
       ),
     );
+  }
+  
+  void dec(WidgetRef ref) {
+    ref.read(userInfoProvider.notifier).decreaseHp(10);
   }
 
 }

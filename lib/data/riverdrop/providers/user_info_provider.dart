@@ -15,6 +15,19 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
     logger.i('User XP updated: ${state.xp}, Level: ${state.level}');
     box.put('user_info', updated);
   }
+
+  void decreaseHp(int amount) {
+    UserInfo updated = state.decreaseHp(amount);
+    
+    if (updated.isDead) {
+      logger.i('💀 User has died! Firing death event...');
+      updated = UserInfo(); // Reset to new user
+    }
+    
+    state = updated;
+    logger.i('User HP updated: ${state.hp}');
+    box.put('user_info', updated);
+  }
 }
 
 final userInfoProvider = StateNotifierProvider<UserInfoNotifier, UserInfo>((ref) {
@@ -30,4 +43,9 @@ final userXpProvider = Provider<int>((ref) {
 final userLevelProvider = Provider<int>((ref) {
   final userInfo = ref.watch(userInfoProvider);
   return userInfo.level;
+});
+
+final userHpProvider = Provider<int>((ref) {
+  final userInfo = ref.watch(userInfoProvider);
+  return userInfo.hp;
 });
