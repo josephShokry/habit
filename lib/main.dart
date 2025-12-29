@@ -11,7 +11,7 @@ void main() async {
   
   Hive.registerAdapter(UserInfoAdapter());
   Hive.registerAdapter(TaskAdapter());
-  
+
   await Hive.openBox<Task>('tasks_box');
   await Hive.openBox<UserInfo>('user_info_box');
 

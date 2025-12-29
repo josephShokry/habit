@@ -18,18 +18,20 @@ class UserInfoAdapter extends TypeAdapter<UserInfo> {
     };
     return UserInfo(
       xp: fields[0] as int,
-      level: fields[1] as int? ?? 0,
-    );
+      level: fields[1] as int,
+    ).._hp = fields[2] as int?;
   }
 
   @override
   void write(BinaryWriter writer, UserInfo obj) {
     writer
-      ..writeByte(2)
+      ..writeByte(3)
       ..writeByte(0)
       ..write(obj.xp)
       ..writeByte(1)
-      ..write(obj.level);
+      ..write(obj.level)
+      ..writeByte(2)
+      ..write(obj._hp);
   }
 
   @override
