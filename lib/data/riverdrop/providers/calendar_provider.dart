@@ -9,7 +9,7 @@ class CalendarNotifier extends StateNotifier<DateTime> {
   DateTime get selectedDate => state;
 
   void setSelectedDate(DateTime date) {
-    state = date;
+    state = date.dateOnly;
   }
 
   void goToPreviousDay() {
