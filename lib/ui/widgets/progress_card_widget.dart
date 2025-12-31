@@ -13,11 +13,9 @@ class ProgressCardWidget extends ConsumerWidget {
     final DayProgress dayProgress = ref.watch(dayProgressProvider);
     final userXp = ref.watch(userXpProvider);
     final userLevel = ref.watch(userLevelProvider);
-    final totalXpForLevel = 100;
-    
-    // // TODO: Replace with actual HP logic
-    // final currentHp = 70;
-    // final maxHp = 100;
+    final totalXpForLevel = 100;    
+    final currentHp = ref.watch(userHpProvider);
+    final maxHp = 100;
     
     final isDark = Theme.of(context).brightness == Brightness.dark;
     
@@ -104,9 +102,9 @@ class ProgressCardWidget extends ConsumerWidget {
               ),
             ],
           ),
-          // // HP and XP Bars Side by Side
-          // BarWidget(currentValue: currentHp, maxValue: maxHp, barName: "HP", color: Colors.red.shade400, icon: Icons.favorite_rounded, isDark: isDark),
-          // const SizedBox(height: 12),
+          // HP and XP Bars Side by Side
+          BarWidget(currentValue: currentHp, maxValue: maxHp, barName: "HP", color: Colors.red.shade400, icon: Icons.favorite_rounded, isDark: isDark),
+          const SizedBox(height: 12),
           
           BarWidget(currentValue: userXp, maxValue: totalXpForLevel, barName: "XP", color: Colors.amber.shade400, icon: Icons.stars_rounded, isDark: isDark),
           const SizedBox(height: 12),

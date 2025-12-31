@@ -8,7 +8,7 @@ import 'package:tasky/ui/widgets/celebration_dialog_factory.dart';
 
 class CelebrationListeners {
   CelebrationListeners._();
-
+  
   static void setupListeners(BuildContext context, WidgetRef ref) {
     _listenToLevelChanges(context, ref);
     _listenToDayProgress(context, ref);
@@ -37,4 +37,29 @@ class CelebrationListeners {
       );
     });
   }
+  
+  // static void _listenToDeathEvents(BuildContext context, WidgetRef ref) {
+  //   final notifier = ref.read(userInfoProvider.notifier);
+    
+  //   _deathSubscription?.cancel();
+    
+  //   _deathSubscription = notifier.deathEvents.listen((_) {
+  //     // Check if widget is still mounted
+  //     if (!context.mounted) {
+  //       logger.w('Death event received but context not mounted');
+  //       return;
+  //     }
+      
+  //     logger.i('💀 Death event caught! Showing dialog...');
+  //     showDialog(
+  //       context: context,
+  //       builder: (ctx) => CelebrationDialogFactory.hpDroppedOut(),
+  //     );
+  //   });
+  // }
+  
+  // static void dispose() {
+  //   _deathSubscription?.cancel();
+  //   _deathSubscription = null;
+  // }
 }

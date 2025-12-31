@@ -39,4 +39,15 @@ extension CelebrationDialogFactory on CelebrationDialog {
       value: '$days Days',
     );
   }
+
+  static CelebrationDialog hpDroppedOut({String? customMessage}) {
+    return CelebrationDialog(
+      title: 'Game Over',
+      icon: Icons.heart_broken_rounded,
+      color: Colors.red,
+      emoji: '💔',
+      message: customMessage ?? 
+          'Your HP reached zero. You\'ve lost all your levels and XP. But remember, every master was once a beginner. Start your journey again!',
+    );
+  }
 }

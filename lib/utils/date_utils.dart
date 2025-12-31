@@ -13,6 +13,39 @@ extension HDateTime on DateTime {
     return DateTime(year, month + 1, 0).day;
   }
 
+  bool isBeforeOrSame(DateTime dateTime){
+    return !isAfter(dateTime);
+  }
+
+  int countOfCheckPoints(DateTime end, {int checkpointHour = 6}) {
+    // Find first checkpoint after lastCheck
+    DateTime firstCheckpoint;
+    if (hour < checkpointHour) {
+      // Last check was before 6 AM, so first checkpoint is TODAY at 6 AM
+      firstCheckpoint = DateTime(year, month, day, checkpointHour);
+    } else {
+      // Last check was after 6 AM, so first checkpoint is TOMORROW at 6 AM
+      firstCheckpoint = DateTime(year, month, day + 1, checkpointHour);
+    }
+    
+    // If first checkpoint is in the future, no checkpoints passed
+    if (firstCheckpoint.isAfter(end)) {
+      return 0;
+    }
+    
+    // Count checkpoints: one every 24 hours from first checkpoint until end
+    // TODO: can be optimized by counting the differences and simple math operations.
+    int count = 0;
+    DateTime currentCheckpoint = firstCheckpoint;
+    
+    while (currentCheckpoint.isBefore(end) || currentCheckpoint.isAtSameMomentAs(end)) {
+      count++;
+      currentCheckpoint = currentCheckpoint.add(const Duration(days: 1));
+    }
+    
+    return count;
+  }
+
   String _getMonthName(int month) {
     const months = [
       'January', 'February', 'March', 'April', 'May', 'June',

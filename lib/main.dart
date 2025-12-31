@@ -3,7 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/models/user_info.dart';
+import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
+import 'package:tasky/data/riverdrop/providers/user_info_provider.dart';
 import 'package:tasky/ui/pages/tasks_page.dart';
+import 'package:tasky/utils/date_utils.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,7 +14,7 @@ void main() async {
   
   Hive.registerAdapter(UserInfoAdapter());
   Hive.registerAdapter(TaskAdapter());
-  
+
   await Hive.openBox<Task>('tasks_box');
   await Hive.openBox<UserInfo>('user_info_box');
 
@@ -22,15 +25,78 @@ void main() async {
   );
 }
 
-class MyApp extends StatefulWidget {
+// ✅ Convert to ConsumerStatefulWidget to access ref
+class MyApp extends ConsumerStatefulWidget {
   const MyApp({super.key});
 
   @override
-  State<MyApp> createState() => _MyAppState();
+  ConsumerState<MyApp> createState() => _MyAppState();
 }
 
-class _MyAppState extends State<MyApp> {
+// ✅ Add WidgetsBindingObserver to detect app lifecycle
+class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   ThemeMode _themeMode = ThemeMode.light;
+
+  @override
+  void initState() {
+    super.initState();
+    
+    // ✅ Register lifecycle observer
+    WidgetsBinding.instance.addObserver(this);
+    
+    // ✅ Check for missed punishments on app start
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkForMissedPunishments();
+    });
+  }
+
+  @override
+  void dispose() {
+    // ✅ Unregister observer
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // ✅ Detect when app resumes from background
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    
+    if (state == AppLifecycleState.resumed) {
+      // App came back to foreground - check for punishments
+      _checkForMissedPunishments();
+    }
+  }
+
+  void _checkForMissedPunishments() {
+    final lastCheck = ref.read(userInfoProvider).lastPunishmentCheckDate;
+    final now = DateTime.now();
+    
+    // First time - initialize
+    if (lastCheck == null) {
+      ref.read(userInfoProvider.notifier).setLastPunishmentCheckDate(now);
+      return;
+    }
+    
+    // Count checkpoints
+    final checkpointCount = lastCheck.countOfCheckPoints(now);
+    
+    if (checkpointCount == 0) {
+      return; // No checkpoints passed
+    }
+    
+    // Count missed habits
+    final missedHabits = ref.read(tasksProvider.notifier).countNumberOfMissedHabits(
+      DateTime(now.year, now.month, now.day),
+      checkpointCount,
+    );
+    
+    // Apply punishment
+    ref.read(userInfoProvider.notifier).punishForMissedHabits(missedHabits);
+    
+    // Update last check
+    ref.read(userInfoProvider.notifier).setLastPunishmentCheckDate(now);
+  }
 
   void _toggleTheme() {
     setState(() {
@@ -54,7 +120,7 @@ class _MyAppState extends State<MyApp> {
           brightness: Brightness.light,
         ),
         scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-        fontFamily: 'SF Pro Display', // iOS style - fallback to system
+        fontFamily: 'SF Pro Display',
         textTheme: const TextTheme(
           displayLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, letterSpacing: -0.5),
           titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, letterSpacing: -0.3),
@@ -81,7 +147,7 @@ class _MyAppState extends State<MyApp> {
         useMaterial3: true,
         brightness: Brightness.dark,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF818CF8), // Lighter indigo for dark mode
+          seedColor: const Color(0xFF818CF8),
           brightness: Brightness.dark,
         ),
         scaffoldBackgroundColor: const Color(0xFF0F172A),
