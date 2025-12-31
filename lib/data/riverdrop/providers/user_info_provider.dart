@@ -4,6 +4,8 @@ import 'package:tasky/core/logger.dart';
 import 'package:tasky/data/models/user_info.dart';
 
 class UserInfoNotifier extends StateNotifier<UserInfo> {
+  static const int missedHabitHpPunishmentValue = 10; 
+
   UserInfoNotifier(this.box)
       : super(box.get('user_info', defaultValue: UserInfo(xp: 0))!);
 
@@ -16,7 +18,7 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
     box.put('user_info', updated);
   }
 
-  void decreaseHp(int amount) {
+  void _decreaseHp(int amount) {
     UserInfo updated = state.decreaseHp(amount);
     
     if (updated.isDead) {
@@ -26,6 +28,17 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
     
     state = updated;
     logger.i('User HP updated: ${state.hp}');
+    box.put('user_info', updated);
+  }
+
+  void punishForMissedHabits(int numberOfMissedHabits) {
+    int totalAmount = numberOfMissedHabits * missedHabitHpPunishmentValue;
+    _decreaseHp(totalAmount);
+  }
+
+  void setLastPunishmentCheckDate(DateTime dateTime){
+    final updated = state.copyWith(lastPunishmentCheckDate: dateTime);
+    state = updated;
     box.put('user_info', updated);
   }
 }

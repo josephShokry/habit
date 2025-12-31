@@ -15,13 +15,13 @@ class UserInfo extends HiveObject {
   @HiveField(2)
   int? _hp;
 
-  // @HiveField(3)
-  // DateTime? lastCheckDay;
+  @HiveField(3)
+  DateTime? lastPunishmentCheckDate;
 
   int get hp => _hp ?? maxHp;
   bool get isDead => hp == 0? true: false;
 
-  UserInfo({this.xp = 0, this.level = 0, int? hp}) : _hp = hp;
+  UserInfo({this.xp = 0, this.level = 0, int? hp, this.lastPunishmentCheckDate}) : _hp = hp;
 
   // UserInfo._Hive({this.xp = 0, this.level = 0, int? hp}) : _hp = hp;
 
@@ -41,11 +41,12 @@ class UserInfo extends HiveObject {
     return copyWith(hp: newHp);
   }
 
-  UserInfo copyWith({int? xp, int? level, int? hp}){
+  UserInfo copyWith({int? xp, int? level, int? hp, DateTime? lastPunishmentCheckDate}){
     return UserInfo(
       xp: xp ?? this.xp,
       level: level ?? this.level,
-      hp: hp ?? this.hp
+      hp: hp ?? this.hp,
+      lastPunishmentCheckDate: lastPunishmentCheckDate ?? this.lastPunishmentCheckDate,
     );
   }
 }
