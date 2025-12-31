@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tasky/core/logger.dart';
 import 'package:tasky/data/models/day_progress.dart';
 import 'package:tasky/data/models/task_model.dart';
 import 'package:tasky/data/repositories/tasks_repository.dart';
 import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
 import 'package:tasky/data/riverdrop/providers/repositories_provider.dart';
+import 'package:tasky/utils/date_utils.dart';
 
 class TasksNotifier extends StateNotifier<List<Task>> {
   // Configuration: Grace period hour (tasks from yesterday are editable until this hour)
@@ -70,6 +72,29 @@ class TasksNotifier extends StateNotifier<List<Task>> {
 
     return false;
   }
+
+  int countNumberOfMissedHabits(DateTime startDate, int numberOfPreviousDays){
+    int total = 0;
+    DateTime checkingDay = startDate;
+    for(int i = 1;i<=numberOfPreviousDays;i++){
+      checkingDay = checkingDay.subtract(Duration(days: 1));
+      total += _countNumberOfMissedHabitsForDay(checkingDay);
+    }
+    return total;
+  }
+  int _countNumberOfMissedHabitsForDay(DateTime day) {
+    int count = 0;
+
+    for (final task in state) {
+      bool old = !task.createdAt.isAfter(day);
+      bool notComp = !task.isCompletedForDate(day);
+      if (old && notComp) {
+        count++;
+      }
+    }
+    logger.i("number of missed habits for day: $day is: $count");
+    return count;
+  }
 }
 
 final tasksProvider = StateNotifierProvider<TasksNotifier, List<Task>>((ref) {
@@ -80,7 +105,7 @@ final tasksProvider = StateNotifierProvider<TasksNotifier, List<Task>>((ref) {
 final selectedDateTasksProvider = Provider<List<Task>>((ref) {
   final allTasks = ref.watch(tasksProvider);
   final selectedDate = ref.watch(calendarProvider);
-  final selectedDateTasks = allTasks.where((task) => task.createdAt.isBefore(selectedDate)).toList();
+  final selectedDateTasks = allTasks.where((task) => task.createdAt.isBeforeOrSame(selectedDate)).toList();
   return selectedDateTasks;
 });
 
