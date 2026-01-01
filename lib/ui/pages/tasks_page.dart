@@ -40,11 +40,11 @@ class _TasksPageState extends ConsumerState<TasksPage> {
     final userNotifier = ref.read(userInfoProvider.notifier);
     _taskCompletionSub = tasksNotifier.completionEvents.listen((event) {
       if (event) {
-        logger.i('✅ Task completed today:, +10 XP');
-        userNotifier.addXp(10);
+        logger.i('✅ Task completed today:, +5 XP');
+        userNotifier.addXp(5);
       } else {
-        logger.i('❌ Task uncompleted today:, -10 XP');
-        userNotifier.addXp(-10);
+        logger.i('❌ Task uncompleted today:, -5 XP');
+        userNotifier.addXp(-5);
       }
     });
   }
