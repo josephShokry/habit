@@ -41,7 +41,7 @@ class TaskWidget extends ConsumerWidget {
               Icon(Icons.lock_clock, color: Colors.white70, size: 20),
               const SizedBox(width: 12),
               Expanded(
-                child: Text('Tasks can only be edited today or yesterday before 6 AM'),
+                child: Text('Habits can only be edited today or yesterday before 6 AM'),
               ),
             ],
           ),

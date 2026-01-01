@@ -6,6 +6,7 @@ import 'package:tasky/data/models/user_info.dart';
 import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
 import 'package:tasky/data/riverdrop/providers/user_info_provider.dart';
 import 'package:tasky/ui/pages/tasks_page.dart';
+import 'package:tasky/utils/analytics.dart';
 import 'package:tasky/utils/date_utils.dart';
 
 void main() async {
@@ -46,6 +47,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     
     // ✅ Check for missed punishments on app start
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      Analytics.logAppOpen();
       _checkForMissedPunishments();
     });
   }

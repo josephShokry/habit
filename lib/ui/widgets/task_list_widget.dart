@@ -16,7 +16,7 @@ class TaskListWidget extends ConsumerWidget {
         delegate: SliverChildBuilderDelegate(
           (context, index) {
             return Padding(
-              padding: const EdgeInsets.only(bottom: 4),
+              padding: const EdgeInsets.only(bottom: 2),
               child: TaskWidget(
                 task: todayTasks[index], 
                 index: index,
