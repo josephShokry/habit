@@ -11,6 +11,7 @@ import 'package:tasky/ui/widgets/add_task_dialog.dart';
 import 'package:tasky/ui/widgets/progress_card_widget.dart';
 import 'package:tasky/ui/widgets/task_list_widget.dart';
 import 'package:tasky/utils/date_utils.dart';
+import 'package:tasky/utils/update_checker.dart';
 
 class TasksPage extends ConsumerStatefulWidget {
   final VoidCallback onThemeToggle;
@@ -34,6 +35,7 @@ class _TasksPageState extends ConsumerState<TasksPage> {
   @override
   void initState() {
     super.initState();
+    UpdateChecker.check(context);
     final tasksNotifier = ref.read(tasksProvider.notifier);
     final userNotifier = ref.read(userInfoProvider.notifier);
     _taskCompletionSub = tasksNotifier.completionEvents.listen((event) {
@@ -92,50 +94,51 @@ class _TasksPageState extends ConsumerState<TasksPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "Tasky",
+                              "Habit",
                               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                                 color: Colors.white,
                               ),
                             ),
-                            IconButton(
-                              icon: Icon(
-                                Theme.of(context).brightness == Brightness.dark
-                                    ? Icons.light_mode_rounded
-                                    : Icons.dark_mode_rounded,
-                                color: Colors.white,
+                            // IconButton(
+                            //   icon: Icon(
+                            //     Theme.of(context).brightness == Brightness.dark
+                            //         ? Icons.light_mode_rounded
+                            //         : Icons.dark_mode_rounded,
+                            //     color: Colors.white,
+                            //   ),
+                            //   onPressed: widget.onThemeToggle,
+                            // ),
+
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  IconButton(
+                                    icon: Icon(
+                                      Icons.chevron_left_rounded,
+                                      color: Colors.white70,
+                                    ),
+                                    onPressed: () => ref.read(calendarProvider.notifier).goToPreviousDay(),
+                                  ),
+                                  Text(
+                                    fullDate,
+                                    style: const TextStyle(
+                                      color: Colors.white70,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                  Visibility(
+                                    visible: ref.read(calendarProvider).isBefore(HDateTime.today),
+                                    maintainSize: true,
+                                    maintainAnimation: true,
+                                    maintainState: true,
+                                    child: IconButton(
+                                      icon: const Icon(Icons.chevron_right_rounded, color: Colors.white70),
+                                      onPressed: () => ref.read(calendarProvider.notifier).goToNextDay(),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              onPressed: widget.onThemeToggle,
-                            ),
-                          ],
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            IconButton(
-                              icon: Icon(
-                                Icons.chevron_left_rounded,
-                                color: Colors.white70,
-                              ),
-                              onPressed: () => ref.read(calendarProvider.notifier).goToPreviousDay(),
-                            ),
-                            Text(
-                              fullDate,
-                              style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                            Visibility(
-                              visible: ref.read(calendarProvider).isBefore(HDateTime.today),
-                              maintainSize: true,
-                              maintainAnimation: true,
-                              maintainState: true,
-                              child: IconButton(
-                                icon: const Icon(Icons.chevron_right_rounded, color: Colors.white70),
-                                onPressed: () => ref.read(calendarProvider.notifier).goToNextDay(),
-                              ),
-                            ),
                           ],
                         ),
                       ],
@@ -149,7 +152,7 @@ class _TasksPageState extends ConsumerState<TasksPage> {
           // Content
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.all(24.0),
+              padding: const EdgeInsets.fromLTRB(24,24,24,8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -163,13 +166,13 @@ class _TasksPageState extends ConsumerState<TasksPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Tasks",
+                        "Habits",
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       TextButton.icon(
                         onPressed: () => widget._showAddTaskDialog(context),
                         icon: const Icon(Icons.add_rounded, size: 20),
-                        label: const Text("Add Task"),
+                        label: const Text("Add Habit"),
                       ),
                     ],
                   ),

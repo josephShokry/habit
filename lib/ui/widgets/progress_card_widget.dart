@@ -120,7 +120,7 @@ class ProgressCardWidget extends ConsumerWidget {
               ),
               const SizedBox(width: 4),
               Text(
-                "${dayProgress.completedCount}/${dayProgress.totalCount} tasks",
+                "${dayProgress.completedCount}/${dayProgress.totalCount} habits",
                 style: TextStyle(
                   fontSize: 12,
                   color: Theme.of(context).colorScheme.onPrimaryContainer.withOpacity(0.8),
