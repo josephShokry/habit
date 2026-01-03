@@ -1,35 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
-import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
-import 'package:tasky/ui/pages/task_statistics_page.dart';
-import 'package:tasky/ui/widgets/task_options_widget.dart';
+import 'package:habit/data/models/habit_model.dart';
+import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
+import 'package:habit/data/riverdrop/providers/habits_provider.dart';
+import 'package:habit/ui/pages/habit_statistics_page.dart';
+import 'package:habit/ui/widgets/habit_options_widget.dart';
 
-class TaskWidget extends ConsumerWidget {
-  final Task task;
+class HabitWidget extends ConsumerWidget {
+  final Habit habit;
   final int index;
   
-  const TaskWidget({
+  const HabitWidget({
     super.key,
-    required this.task,
+    required this.habit,
     required this.index,
   });
 
-  void _openTaskStatisticsPage(BuildContext context) {
+  void _openHabitStatisticsPage(BuildContext context) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => TaskStatisticsPage(task: task),
+        builder: (context) => HabitStatisticsPage(habit: habit),
       )
     );
   }
 
   void _handleCheckboxTap(BuildContext context, WidgetRef ref, DateTime selectedDate, bool isActive) {
     if (isActive) {
-      // Date is active - toggle task
-      ref.read(tasksProvider.notifier).toggleTaskCompletionState(
-        task.key!, 
+      // Date is active - toggle habit
+      ref.read(habitsProvider.notifier).toggleHabitCompletionState(
+        habit.key!, 
         selectedDate,
       );
     } else {
@@ -56,11 +56,11 @@ class TaskWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedDate = ref.watch(calendarProvider.notifier).selectedDate;
-    final isCompleted = task.isCompletedForDate(selectedDate);
-    final isActive = ref.read(tasksProvider.notifier).isActiveForDate(selectedDate);
+    final isCompleted = habit.isCompletedForDate(selectedDate);
+    final isActive = ref.read(habitsProvider.notifier).isActiveForDate(selectedDate);
 
     return GestureDetector(
-      onTap: () => _openTaskStatisticsPage(context),
+      onTap: () => _openHabitStatisticsPage(context),
       child: Card(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
@@ -77,7 +77,7 @@ class TaskWidget extends ConsumerWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  task.title,
+                  habit.title,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -90,7 +90,7 @@ class TaskWidget extends ConsumerWidget {
                   ),
                 ),
               ),
-              TaskOptionsWidget(task: task)
+              HabitOptionsWidget(habit: habit)
             ],
           ),
         ),

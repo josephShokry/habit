@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/data/models/task_statistics.dart';
-import 'package:tasky/ui/widgets/stat_card_widget.dart';
+import 'package:habit/data/models/habit_model.dart';
+import 'package:habit/data/models/habit_statistics.dart';
+import 'package:habit/ui/widgets/stat_card_widget.dart';
 
 class HeroStats extends StatelessWidget {
-  final Task task;
+  final Habit habit;
 
-  const HeroStats({super.key, required this.task});
+  const HeroStats({super.key, required this.habit});
 
   @override
   Widget build(BuildContext context) {    
@@ -21,25 +21,25 @@ class HeroStats extends StatelessWidget {
         StatCard(
           icon: Icons.check_circle_outline,
           label: 'Total Completions',
-          value: task.numberOfCompletions.toString(),
+          value: habit.numberOfCompletions.toString(),
           color: Colors.blue,
         ),
         StatCard(
           icon: Icons.local_fire_department,
           label: 'Current Streak',
-          value: '${task.currentStreak} days',
+          value: '${habit.currentStreak} days',
           color: Colors.orange,
         ),
         StatCard(
           icon: Icons.trending_up,
           label: 'Longest Streak',
-          value: '${task.longestStreak} days',
+          value: '${habit.longestStreak} days',
           color: Colors.green,
         ),
         StatCard(
           icon: Icons.pie_chart,
           label: '30-Day Rate',
-          value: '${task.completionRateOfThisMonth.toStringAsFixed(0)}%',
+          value: '${habit.completionRateOfThisMonth.toStringAsFixed(0)}%',
           color: Colors.purple,
         ),
       ],

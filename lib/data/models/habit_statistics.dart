@@ -1,9 +1,9 @@
 import 'dart:math';
 
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/utils/date_utils.dart';
+import 'package:habit/data/models/habit_model.dart';
+import 'package:habit/utils/date_utils.dart';
 
-extension TaskStatistics on Task {
+extension HabitStatistics on Habit {
   int get numberOfCompletions => completionDates.length;
 
   int get currentStreak {

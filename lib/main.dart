@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/data/models/user_info.dart';
-import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
-import 'package:tasky/data/riverdrop/providers/user_info_provider.dart';
-import 'package:tasky/ui/pages/tasks_page.dart';
-import 'package:tasky/utils/analytics.dart';
-import 'package:tasky/utils/date_utils.dart';
+import 'package:habit/data/models/habit_model.dart';
+import 'package:habit/data/models/user_info.dart';
+import 'package:habit/data/riverdrop/providers/habits_provider.dart';
+import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
+import 'package:habit/ui/pages/habits_page.dart';
+import 'package:habit/utils/analytics.dart';
+import 'package:habit/utils/date_utils.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   
   Hive.registerAdapter(UserInfoAdapter());
-  Hive.registerAdapter(TaskAdapter());
+  Hive.registerAdapter(HabitAdapter());
 
-  await Hive.openBox<Task>('tasks_box');
+  await Hive.openBox<Habit>('tasks_box');
   await Hive.openBox<UserInfo>('user_info_box');
 
   runApp(
@@ -88,7 +88,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     }
     
     // Count missed habits
-    final missedHabits = ref.read(tasksProvider.notifier).countNumberOfMissedHabits(
+    final missedHabits = ref.read(habitsProvider.notifier).countNumberOfMissedHabits(
       DateTime(now.year, now.month, now.day),
       checkpointCount,
     );
@@ -110,7 +110,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Tasky',
+      title: 'Habit',
       themeMode: _themeMode,
       
       // Light Theme
@@ -175,7 +175,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         ),
       ),
       
-      home: TasksPage(onThemeToggle: _toggleTheme),
+      home: HabitsPage(onThemeToggle: _toggleTheme),
     );
   }
 }

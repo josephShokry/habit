@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tasky/utils/date_utils.dart';
+import 'package:habit/utils/date_utils.dart';
 
 void main() {
   test('Test count of checkPoints before 6 Am (the threshold)', () {

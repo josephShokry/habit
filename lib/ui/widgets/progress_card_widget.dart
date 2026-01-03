@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/models/day_progress.dart';
-import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
-import 'package:tasky/data/riverdrop/providers/user_info_provider.dart';
-import 'package:tasky/ui/widgets/bar_widget.dart';
+import 'package:habit/data/models/day_progress.dart';
+import 'package:habit/data/riverdrop/providers/habits_provider.dart';
+import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
+import 'package:habit/ui/widgets/bar_widget.dart';
 
 class ProgressCardWidget extends ConsumerWidget {
   const ProgressCardWidget({super.key});
@@ -112,7 +112,7 @@ class ProgressCardWidget extends ConsumerWidget {
           // Compact Info Row
           Row(
             children: [
-              // Tasks count
+              // Habits count
               Icon(
                 Icons.check_circle_outline_rounded,
                 size: 14,

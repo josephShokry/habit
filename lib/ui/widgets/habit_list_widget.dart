@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
-import 'package:tasky/ui/widgets/task_widget.dart';
+import 'package:habit/data/riverdrop/providers/habits_provider.dart';
+import 'package:habit/ui/widgets/habit_widget.dart';
 
-class TaskListWidget extends ConsumerWidget {
-  const TaskListWidget({super.key});
+class HabitListWidget extends ConsumerWidget {
+  const HabitListWidget({super.key});
   
   @override
   Widget build(BuildContext context, ref) {
-    final todayTasks = ref.watch(selectedDateTasksProvider);
+    final todayHabits = ref.watch(selectedDateHabitsProvider);
     
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
@@ -17,13 +17,13 @@ class TaskListWidget extends ConsumerWidget {
           (context, index) {
             return Padding(
               padding: const EdgeInsets.only(bottom: 2),
-              child: TaskWidget(
-                task: todayTasks[index], 
+              child: HabitWidget(
+                habit: todayHabits[index], 
                 index: index,
               ),
             );
           },
-          childCount: todayTasks.length,
+          childCount: todayHabits.length,
         ),
       ),
     );

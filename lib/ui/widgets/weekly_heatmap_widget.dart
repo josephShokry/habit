@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/utils/date_utils.dart';
+import 'package:habit/data/models/habit_model.dart';
+import 'package:habit/utils/date_utils.dart';
 
 class WeeklyHeatmap extends StatelessWidget {
-  final Task task;
+  final Habit habit;
 
-  const WeeklyHeatmap({super.key, required this.task});
+  const WeeklyHeatmap({super.key, required this.habit});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class WeeklyHeatmap extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: List.generate(7, (index) {
               final date = now.subtract(Duration(days: 6 - index));
-              final isCompleted = task.completionDates.contains(date.dateOnly);
+              final isCompleted = habit.completionDates.contains(date.dateOnly);
               final isToday = index == 6;
               
               return Column(

@@ -2,48 +2,48 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/core/logger.dart';
-import 'package:tasky/data/riverdrop/listeners/celebration_listeners.dart';
-import 'package:tasky/data/riverdrop/providers/calendar_provider.dart';
-import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
-import 'package:tasky/data/riverdrop/providers/user_info_provider.dart';
-import 'package:tasky/ui/widgets/add_task_dialog.dart';
-import 'package:tasky/ui/widgets/progress_card_widget.dart';
-import 'package:tasky/ui/widgets/task_list_widget.dart';
-import 'package:tasky/utils/date_utils.dart';
-import 'package:tasky/utils/update_checker.dart';
+import 'package:habit/core/logger.dart';
+import 'package:habit/data/riverdrop/listeners/celebration_listeners.dart';
+import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
+import 'package:habit/data/riverdrop/providers/habits_provider.dart';
+import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
+import 'package:habit/ui/widgets/add_habit_dialog.dart';
+import 'package:habit/ui/widgets/progress_card_widget.dart';
+import 'package:habit/ui/widgets/habit_list_widget.dart';
+import 'package:habit/utils/date_utils.dart';
+import 'package:habit/utils/update_checker.dart';
 
-class TasksPage extends ConsumerStatefulWidget {
+class HabitsPage extends ConsumerStatefulWidget {
   final VoidCallback onThemeToggle;
 
-  const TasksPage({super.key, required this.onThemeToggle});
+  const HabitsPage({super.key, required this.onThemeToggle});
 
-  void _showAddTaskDialog(BuildContext context) {
+  void _showAddHabitDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (BuildContext dialogContext) => const TaskInfoDialog(),
+      builder: (BuildContext dialogContext) => const HabitInfoDialog(),
     );
   }
 
   @override
-  ConsumerState<TasksPage> createState() => _TasksPageState();
+  ConsumerState<HabitsPage> createState() => _HabitsPageState();
 }
 
-class _TasksPageState extends ConsumerState<TasksPage> {
-  StreamSubscription<bool>? _taskCompletionSub;
+class _HabitsPageState extends ConsumerState<HabitsPage> {
+  StreamSubscription<bool>? _habitCompletionSub;
 
   @override
   void initState() {
     super.initState();
     UpdateChecker.check(context);
-    final tasksNotifier = ref.read(tasksProvider.notifier);
+    final habitsNotifier = ref.read(habitsProvider.notifier);
     final userNotifier = ref.read(userInfoProvider.notifier);
-    _taskCompletionSub = tasksNotifier.completionEvents.listen((event) {
+    _habitCompletionSub = habitsNotifier.completionEvents.listen((event) {
       if (event) {
-        logger.i('✅ Task completed today:, +5 XP');
+        logger.i('✅ Habit completed today:, +5 XP');
         userNotifier.addXp(5);
       } else {
-        logger.i('❌ Task uncompleted today:, -5 XP');
+        logger.i('❌ Habit uncompleted today:, -5 XP');
         userNotifier.addXp(-5);
       }
     });
@@ -51,7 +51,7 @@ class _TasksPageState extends ConsumerState<TasksPage> {
 
   @override
   void dispose() {
-    _taskCompletionSub?.cancel();
+    _habitCompletionSub?.cancel();
     super.dispose();
   }
 
@@ -170,7 +170,7 @@ class _TasksPageState extends ConsumerState<TasksPage> {
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       TextButton.icon(
-                        onPressed: () => widget._showAddTaskDialog(context),
+                        onPressed: () => widget._showAddHabitDialog(context),
                         icon: const Icon(Icons.add_rounded, size: 20),
                         label: const Text("Add Habit"),
                       ),
@@ -181,8 +181,8 @@ class _TasksPageState extends ConsumerState<TasksPage> {
             ),
           ),
 
-          // Task List
-          TaskListWidget(),
+          // Habit List
+          HabitListWidget(),
         ],
       ),
     );
