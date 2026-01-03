@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/core/logger.dart';
-import 'package:tasky/data/models/day_progress.dart';
-import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
-import 'package:tasky/data/riverdrop/providers/user_info_provider.dart';
-import 'package:tasky/ui/widgets/celebration_dialog_factory.dart';
+import 'package:habit/core/logger.dart';
+import 'package:habit/data/models/day_progress.dart';
+import 'package:habit/data/riverdrop/providers/habits_provider.dart';
+import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
+import 'package:habit/ui/widgets/celebration_dialog_factory.dart';
 
 class CelebrationListeners {
   CelebrationListeners._();

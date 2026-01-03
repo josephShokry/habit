@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/ui/widgets/celebration_dialog.dart';
+import 'package:habit/ui/widgets/celebration_dialog.dart';
 
 extension CelebrationDialogFactory on CelebrationDialog {
   // Factory for Habits Completed

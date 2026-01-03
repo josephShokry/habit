@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:hive_test/hive_test.dart';
-import 'package:tasky/data/models/user_info.dart';
-import 'package:tasky/data/riverdrop/providers/user_info_provider.dart';
+import 'package:habit/data/models/user_info.dart';
+import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

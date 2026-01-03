@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/data/models/task_statistics.dart';
+import 'package:habit/data/models/habit_model.dart';
+import 'package:habit/data/models/habit_statistics.dart';
 import 'insight_row.dart';
 
 class Insights extends StatelessWidget {
-  final Task task;
+  final Habit habit;
 
-  const Insights({super.key, required this.task});
+  const Insights({super.key, required this.habit});
 
   @override
   Widget build(BuildContext context) {
@@ -31,14 +31,14 @@ class Insights extends StatelessWidget {
           InsightRow(
             icon: Icons.calendar_today,
             title: 'Best Day',
-            value: task.bestDayOfWeek,
+            value: habit.bestDayOfWeek,
           ),
           const Divider(height: 24),
           InsightRow(
             icon: Icons.history,
             title: 'Total Days Tracked',
-            value: task.numberOfCompletions > 0 
-                ? '${task.numberOfCompletions} days'
+            value: habit.numberOfCompletions > 0 
+                ? '${habit.numberOfCompletions} days'
                 : 'Start tracking today!',
           ),
         ],
