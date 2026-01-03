@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:habit/core/logger.dart';
 import 'package:habit/data/models/day_progress.dart';
-import 'package:habit/data/models/task_model.dart';
-import 'package:habit/data/repositories/tasks_repository.dart';
+import 'package:habit/data/models/habit_model.dart';
+import 'package:habit/data/repositories/habits_repository.dart';
 import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
 import 'package:habit/data/riverdrop/providers/repositories_provider.dart';
 import 'package:habit/utils/date_utils.dart';
 
-class HabitsNotifier extends StateNotifier<List<Task>> {
+class HabitsNotifier extends StateNotifier<List<Habit>> {
   // Configuration: Grace period hour (habits from yesterday are editable until this hour)
   static const int gracePeriodHour = 6; // 6 AM
-  final TasksRepository _repository;
+  final HabitsRepository _repository;
 
   final _completionController = StreamController<bool>.broadcast();
   Stream<bool> get completionEvents => _completionController.stream;
@@ -25,7 +25,7 @@ class HabitsNotifier extends StateNotifier<List<Task>> {
     state = _repository.getAllHabits();
   }
   
-  Future<void> addHabit(Task habit) async {
+  Future<void> addHabit(Habit habit) async {
     await _repository.addHabit(habit);
     _loadHabits();
   }
@@ -35,7 +35,7 @@ class HabitsNotifier extends StateNotifier<List<Task>> {
     _loadHabits();
   }
 
-  Task getHabitByKey(int key) {
+  Habit getHabitByKey(int key) {
     return state.firstWhere((habit) => habit.key == key);
   }
 
@@ -57,7 +57,7 @@ class HabitsNotifier extends StateNotifier<List<Task>> {
     return true;
   }
 
-  void updateHabit(int key, Task habit) {
+  void updateHabit(int key, Habit habit) {
     _repository.updateHabit(key, habit);
     //TODO: do we actually need to reload all habits here?
     _loadHabits();
@@ -97,12 +97,12 @@ class HabitsNotifier extends StateNotifier<List<Task>> {
   }
 }
 
-final habitsProvider = StateNotifierProvider<HabitsNotifier, List<Task>>((ref) {
+final habitsProvider = StateNotifierProvider<HabitsNotifier, List<Habit>>((ref) {
   final repository = ref.watch(habitsRepositoryProvider);
   return HabitsNotifier(repository);
 });
 
-final selectedDateHabitsProvider = Provider<List<Task>>((ref) {
+final selectedDateHabitsProvider = Provider<List<Habit>>((ref) {
   final allHabits = ref.watch(habitsProvider);
   final selectedDate = ref.watch(calendarProvider);
   final selectedDateHabits = allHabits.where((habit) => habit.createdAt.isBeforeOrSame(selectedDate)).toList();

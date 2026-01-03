@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/ui/pages/habit_statistics_page.dart';
 import 'package:habit/ui/widgets/habit_options_widget.dart';
 
 class HabitWidget extends ConsumerWidget {
-  final Task habit;
+  final Habit habit;
   final int index;
   
   const HabitWidget({

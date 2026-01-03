@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 
 class HabitInfoDialog extends ConsumerStatefulWidget {
-  final Task? habitToEdit;
+  final Habit? habitToEdit;
 
   const HabitInfoDialog({super.key}) : habitToEdit = null;
   const HabitInfoDialog.edit({super.key, required this.habitToEdit});
@@ -41,7 +41,7 @@ class _AddHabitDialogState extends ConsumerState<HabitInfoDialog> {
       ref.read(habitsProvider.notifier).updateHabit(widget.habitToEdit!.key, updatedHabit);
     }
     else{
-      ref.read(habitsProvider.notifier).addHabit(Task(_habitController.text.trim()));
+      ref.read(habitsProvider.notifier).addHabit(Habit(_habitController.text.trim()));
     }
       Navigator.of(context).pop();
   }

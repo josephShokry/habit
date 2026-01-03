@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/models/user_info.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
@@ -14,9 +14,9 @@ void main() async {
   await Hive.initFlutter();
   
   Hive.registerAdapter(UserInfoAdapter());
-  Hive.registerAdapter(TaskAdapter());
+  Hive.registerAdapter(HabitAdapter());
 
-  await Hive.openBox<Task>('tasks_box');
+  await Hive.openBox<Habit>('tasks_box');
   await Hive.openBox<UserInfo>('user_info_box');
 
   runApp(

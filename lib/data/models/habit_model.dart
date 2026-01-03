@@ -1,10 +1,10 @@
 import 'package:hive/hive.dart';
 import 'package:habit/utils/date_utils.dart';
 
-part 'task_model.g.dart';
+part 'habit_model.g.dart';
 
 @HiveType(typeId: 0)
-class Task extends HiveObject{
+class Habit extends HiveObject{
   @HiveField(0)
   String title;
   
@@ -15,11 +15,11 @@ class Task extends HiveObject{
   @HiveField(2)
   final DateTime createdAt;
 
-  Task(this.title, {List<DateTime>? completionDates, DateTime? createdAt}) : 
+  Habit(this.title, {List<DateTime>? completionDates, DateTime? createdAt}) : 
     completionDates = completionDates ?? [],
     createdAt = createdAt ?? DateTime.now().dateOnly;
 
-    Task._hive(
+    Habit._hive(
       this.title,
       List<DateTime>? completionDates,
       DateTime? createdAt,
@@ -43,12 +43,12 @@ class Task extends HiveObject{
 
   @override
   String toString() {
-    return 'Task{title: $title, createdAt: $createdAt}';
+    return 'Habit{title: $title, createdAt: $createdAt}';
   }
 
-  Task copyWith({String? title}) {
-    final newTask = Task(title ?? this.title, createdAt: createdAt);
-    newTask.completionDates.addAll(completionDates);
-    return newTask;
+  Habit copyWith({String? title}) {
+    final newHabit = Habit(title ?? this.title, createdAt: createdAt);
+    newHabit.completionDates.addAll(completionDates);
+    return newHabit;
   }
 }

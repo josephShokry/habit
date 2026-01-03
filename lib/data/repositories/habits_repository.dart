@@ -1,16 +1,16 @@
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/models/habit_model.dart';
 
-class TasksRepository {
+class HabitsRepository {
   static const String _boxName = 'tasks_box';
   
-  Box<Task> get _box => Hive.box<Task>(_boxName);
+  Box<Habit> get _box => Hive.box<Habit>(_boxName);
 
-  Future<void> addHabit(Task habit) async {
+  Future<void> addHabit(Habit habit) async {
     await _box.add(habit);
   }
 
-  List<Task> getAllHabits() {
+  List<Habit> getAllHabits() {
     return _box.values.toList();
   }
 
@@ -18,7 +18,7 @@ class TasksRepository {
     await _box.delete(key);
   }
 
-  Future<void> updateHabit(int key, Task habit) async {
+  Future<void> updateHabit(int key, Habit habit) async {
     await _box.put(key, habit);
   }
 }

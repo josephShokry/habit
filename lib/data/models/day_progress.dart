@@ -1,4 +1,4 @@
-import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/models/habit_model.dart';
 
 class DayProgress {
   final int completedCount;
@@ -13,7 +13,7 @@ class DayProgress {
     required this.date,
   });
 
-  static DayProgress fromHabits(List<Task> habits, DateTime date) {
+  static DayProgress fromHabits(List<Habit> habits, DateTime date) {
     int completedCount = habits.where((habit) => habit.isCompletedForDate(date)).length;
     int totalCount = habits.length;
     double progress = totalCount == 0 ? 0.0 : completedCount / totalCount;

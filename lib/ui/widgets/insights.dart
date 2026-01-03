@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/models/habit_statistics.dart';
 import 'insight_row.dart';
 
 class Insights extends StatelessWidget {
-  final Task habit;
+  final Habit habit;
 
   const Insights({super.key, required this.habit});
 

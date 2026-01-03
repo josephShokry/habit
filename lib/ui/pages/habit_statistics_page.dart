@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/ui/widgets/day_distribution_widget.dart';
 import 'package:habit/ui/widgets/hero_stats_widget.dart';
 import 'package:habit/ui/widgets/insights.dart';
@@ -7,7 +7,7 @@ import 'package:habit/ui/widgets/section_title.dart';
 import 'package:habit/ui/widgets/weekly_heatmap_widget.dart';
 
 class HabitStatisticsPage extends StatelessWidget {
-  final Task habit;
+  final Habit habit;
 
   const HabitStatisticsPage({super.key, required this.habit});
 

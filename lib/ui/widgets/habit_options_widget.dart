@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/ui/widgets/add_habit_dialog.dart';
 
 class HabitOptionsWidget extends ConsumerWidget {
-  final Task habit;
+  final Habit habit;
 
   const HabitOptionsWidget({
     super.key,
     required this.habit,
   });
 
-  void _showEditHabitDialog(BuildContext context, Task habitToEdit) {
+  void _showEditHabitDialog(BuildContext context, Habit habitToEdit) {
     showDialog(
       context: context,
       builder: (BuildContext dialogContext) => HabitInfoDialog.edit(habitToEdit: habitToEdit),

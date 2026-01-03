@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/models/habit_statistics.dart';
 
 class DayDistribution extends StatelessWidget {
-  final Task habit;
+  final Habit habit;
 
   const DayDistribution({super.key, required this.habit});
 
