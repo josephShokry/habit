@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/data/models/task_statistics.dart';
+import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/models/habit_statistics.dart';
 
 class DayDistribution extends StatelessWidget {
-  final Task task;
+  final Task habit;
 
-  const DayDistribution({super.key, required this.task});
+  const DayDistribution({super.key, required this.habit});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final distribution = task.completionsByDayOfWeek;
+    final distribution = habit.completionsByDayOfWeek;
     final maxCount = distribution.values.reduce((a, b) => a > b ? a : b);
     
     const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];

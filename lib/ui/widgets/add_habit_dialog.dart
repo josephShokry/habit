@@ -1,47 +1,47 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
+import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 
-class TaskInfoDialog extends ConsumerStatefulWidget {
-  final Task? taskToEdit;
+class HabitInfoDialog extends ConsumerStatefulWidget {
+  final Task? habitToEdit;
 
-  const TaskInfoDialog({super.key}) : taskToEdit = null;
-  const TaskInfoDialog.edit({super.key, required this.taskToEdit});
+  const HabitInfoDialog({super.key}) : habitToEdit = null;
+  const HabitInfoDialog.edit({super.key, required this.habitToEdit});
 
   @override
-  ConsumerState<TaskInfoDialog> createState() => _AddTaskDialogState();
+  ConsumerState<HabitInfoDialog> createState() => _AddHabitDialogState();
 }
 
-class _AddTaskDialogState extends ConsumerState<TaskInfoDialog> {
-  final TextEditingController _taskController = TextEditingController();
+class _AddHabitDialogState extends ConsumerState<HabitInfoDialog> {
+  final TextEditingController _habitController = TextEditingController();
   
-  bool get _isEditMode => widget.taskToEdit != null;
+  bool get _isEditMode => widget.habitToEdit != null;
 
   @override
   void initState() {
     super.initState();
-    if (widget.taskToEdit != null) {
-      _taskController.text = widget.taskToEdit!.title;
+    if (widget.habitToEdit != null) {
+      _habitController.text = widget.habitToEdit!.title;
     }
   }
 
   @override
   void dispose() {
-    _taskController.dispose();
+    _habitController.dispose();
     super.dispose();
   }
 
-  void _handleSaveTask() {
-    if (_taskController.text.trim().isEmpty) {
+  void _handleSaveHabit() {
+    if (_habitController.text.trim().isEmpty) {
       return;
     }
     if(_isEditMode){
-      final updatedTask = widget.taskToEdit!.copyWith(title: _taskController.text.trim());
-      ref.read(tasksProvider.notifier).updateTask(widget.taskToEdit!.key, updatedTask);
+      final updatedHabit = widget.habitToEdit!.copyWith(title: _habitController.text.trim());
+      ref.read(habitsProvider.notifier).updateHabit(widget.habitToEdit!.key, updatedHabit);
     }
     else{
-      ref.read(tasksProvider.notifier).addTask(Task(_taskController.text.trim()));
+      ref.read(habitsProvider.notifier).addHabit(Task(_habitController.text.trim()));
     }
       Navigator.of(context).pop();
   }
@@ -68,21 +68,21 @@ class _AddTaskDialogState extends ConsumerState<TaskInfoDialog> {
             ),
           ),
           const SizedBox(width: 12),
-          Text(_isEditMode ? "Edit Task": "New Task"),
+          Text(_isEditMode ? "Edit Habit": "New Habit"),
         ],
       ),
       content: TextField(
-        controller: _taskController,
+        controller: _habitController,
         autofocus: true,
         decoration: InputDecoration(
-          hintText: "Enter task title",
+          hintText: "Enter habit title",
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
           ),
           filled: true,
           fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withAlpha(77),
         ),
-        onSubmitted: (_) => _handleSaveTask(),
+        onSubmitted: (_) => _handleSaveHabit(),
       ),
       actions: [
         TextButton(
@@ -90,7 +90,7 @@ class _AddTaskDialogState extends ConsumerState<TaskInfoDialog> {
           child: const Text("Cancel"),
         ),
         FilledButton(
-          onPressed: _handleSaveTask,
+          onPressed: _handleSaveHabit,
           child: Text(_isEditMode ? "Save" : "Add"),
         ),
       ],

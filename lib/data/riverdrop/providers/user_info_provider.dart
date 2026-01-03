@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
-import 'package:tasky/core/logger.dart';
-import 'package:tasky/data/models/user_info.dart';
+import 'package:habit/core/logger.dart';
+import 'package:habit/data/models/user_info.dart';
 
 class UserInfoNotifier extends StateNotifier<UserInfo> {
   static const int missedHabitHpPunishmentValue = 10; 

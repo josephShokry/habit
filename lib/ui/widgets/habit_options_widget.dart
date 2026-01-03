@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/data/riverdrop/providers/tasks_provider.dart';
-import 'package:tasky/ui/widgets/add_task_dialog.dart';
+import 'package:habit/data/models/task_model.dart';
+import 'package:habit/data/riverdrop/providers/habits_provider.dart';
+import 'package:habit/ui/widgets/add_habit_dialog.dart';
 
-class TaskOptionsWidget extends ConsumerWidget {
-  final Task task;
+class HabitOptionsWidget extends ConsumerWidget {
+  final Task habit;
 
-  const TaskOptionsWidget({
+  const HabitOptionsWidget({
     super.key,
-    required this.task,
+    required this.habit,
   });
 
-  void _showEditTaskDialog(BuildContext context, Task taskToEdit) {
+  void _showEditHabitDialog(BuildContext context, Task habitToEdit) {
     showDialog(
       context: context,
-      builder: (BuildContext dialogContext) => TaskInfoDialog.edit(taskToEdit: taskToEdit),
+      builder: (BuildContext dialogContext) => HabitInfoDialog.edit(habitToEdit: habitToEdit),
     );
   }
 
@@ -35,11 +35,11 @@ class TaskOptionsWidget extends ConsumerWidget {
                 size: 28,
               ),
               const SizedBox(width: 12),
-              const Text('Delete Task?'),
+              const Text('Delete Habit?'),
             ],
           ),
           content: Text(
-            'Are you sure you want to delete "${task.title}"?\n\nThis will only remove it from today.',
+            'Are you sure you want to delete "${habit.title}"?\n\nThis will only remove it from today.',
             style: const TextStyle(fontSize: 15),
           ),
           actions: [
@@ -55,13 +55,13 @@ class TaskOptionsWidget extends ConsumerWidget {
                 // Close dialog
                 Navigator.of(dialogContext).pop();
                 
-                // Delete the task entry
-                ref.read(tasksProvider.notifier).deleteTaskByKey(task.key);
+                // Delete the habit entry
+                ref.read(habitsProvider.notifier).deleteHabitByKey(habit.key);
                 
                 // Show feedback
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('${task.title} deleted'),
+                    content: Text('${habit.title} deleted'),
                     behavior: SnackBarBehavior.floating,
                     duration: const Duration(seconds: 3),
                   ),
@@ -85,8 +85,8 @@ class TaskOptionsWidget extends ConsumerWidget {
             color: Colors.grey[600],
             size: 22,
           ),
-          onPressed: () => _showEditTaskDialog(context, ref.read(tasksProvider.notifier).getTaskByKey(task.key)),
-          tooltip: 'Edit task',
+          onPressed: () => _showEditHabitDialog(context, ref.read(habitsProvider.notifier).getHabitByKey(habit.key)),
+          tooltip: 'Edit habit',
         ),
         IconButton(
           icon: Icon(
@@ -95,7 +95,7 @@ class TaskOptionsWidget extends ConsumerWidget {
             size: 22,
           ),
           onPressed: () => _showDeleteConfirmation(context, ref),
-          tooltip: 'Delete task',
+          tooltip: 'Delete habit',
         ),
       ],
     );

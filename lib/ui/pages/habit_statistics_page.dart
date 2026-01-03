@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/data/models/task_model.dart';
-import 'package:tasky/ui/widgets/day_distribution_widget.dart';
-import 'package:tasky/ui/widgets/hero_stats_widget.dart';
-import 'package:tasky/ui/widgets/insights.dart';
-import 'package:tasky/ui/widgets/section_title.dart';
-import 'package:tasky/ui/widgets/weekly_heatmap_widget.dart';
+import 'package:habit/data/models/task_model.dart';
+import 'package:habit/ui/widgets/day_distribution_widget.dart';
+import 'package:habit/ui/widgets/hero_stats_widget.dart';
+import 'package:habit/ui/widgets/insights.dart';
+import 'package:habit/ui/widgets/section_title.dart';
+import 'package:habit/ui/widgets/weekly_heatmap_widget.dart';
 
-class TaskStatisticsPage extends StatelessWidget {
-  final Task task;
+class HabitStatisticsPage extends StatelessWidget {
+  final Task habit;
 
-  const TaskStatisticsPage({super.key, required this.task});
+  const HabitStatisticsPage({super.key, required this.habit});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class TaskStatisticsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
-        title: Text(task.title),
+        title: Text(habit.title),
         centerTitle: true,
         elevation: 0,
         backgroundColor: theme.colorScheme.surface,
@@ -29,28 +29,28 @@ class TaskStatisticsPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Hero Stats Cards
-            HeroStats(task: task),
+            HeroStats(habit: habit),
             
             const SizedBox(height: 24),
             
             // Weekly Heatmap
             const SectionTitle(title: 'Weekly Activity'),
             const SizedBox(height: 12),
-            WeeklyHeatmap(task: task),
+            WeeklyHeatmap(habit: habit),
             
             const SizedBox(height: 24),
             
             // Day Distribution
             const SectionTitle(title: 'Completion by Day'),
             const SizedBox(height: 12),
-            DayDistribution(task: task),
+            DayDistribution(habit: habit),
             
             const SizedBox(height: 24),
             
             // Insights
             const SectionTitle(title: 'Insights'),
             const SizedBox(height: 12),
-            Insights(task: task),
+            Insights(habit: habit),
             
             const SizedBox(height: 32),
           ],

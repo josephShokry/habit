@@ -1,5 +1,5 @@
 import 'package:hive/hive.dart';
-import 'package:tasky/utils/date_utils.dart';
+import 'package:habit/utils/date_utils.dart';
 
 part 'task_model.g.dart';
 
@@ -27,13 +27,13 @@ class Task extends HiveObject{
           createdAt = createdAt ?? DateTime.now().dateOnly;
 
 
-  void completeTaskForDate(DateTime date) {
+  void completeHabitForDate(DateTime date) {
     if(isCompletedForDate(date)) return;
 
     completionDates.add(date.dateOnly);
   }
 
-  void uncompleteTaskForDate(DateTime date) {
+  void uncompleteHabitForDate(DateTime date) {
     completionDates.remove(date.dateOnly);
   }
 
