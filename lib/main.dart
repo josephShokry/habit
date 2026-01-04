@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:habit/data/models/user_settings.dart';
+import 'package:habit/data/riverdrop/providers/user_settings_provider.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/models/user_info.dart';
@@ -15,9 +17,11 @@ void main() async {
   
   Hive.registerAdapter(UserInfoAdapter());
   Hive.registerAdapter(HabitAdapter());
+  Hive.registerAdapter(UserSettingsAdapter());
 
   await Hive.openBox<Habit>('tasks_box');
   await Hive.openBox<UserInfo>('user_info_box');
+  await Hive.openBox<UserSettings>('user_settings_box');
 
   runApp(
     const ProviderScope(
@@ -36,7 +40,6 @@ class MyApp extends ConsumerStatefulWidget {
 
 // ✅ Add WidgetsBindingObserver to detect app lifecycle
 class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
-  ThemeMode _themeMode = ThemeMode.light;
 
   @override
   void initState() {
@@ -100,21 +103,19 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     ref.read(userInfoProvider.notifier).setLastPunishmentCheckDate(now);
   }
 
-  void _toggleTheme() {
-    setState(() {
-      _themeMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Habit',
-      themeMode: _themeMode,
-      
-      // Light Theme
-      theme: ThemeData(
+      themeMode: ref.watch(themeModeProvider),      
+      theme: lightTheme,      
+      darkTheme: darkTheme,
+      home: HabitsPage(),
+    );
+  }
+  
+  ThemeData lightTheme = ThemeData(
         useMaterial3: true,
         brightness: Brightness.light,
         colorScheme: ColorScheme.fromSeed(
@@ -142,10 +143,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           backgroundColor: Color(0xFFF8FAFC),
           foregroundColor: Color(0xFF0F172A),
         ),
-      ),
-      
-      // Dark Theme
-      darkTheme: ThemeData(
+      );
+  
+  ThemeData darkTheme = ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
         colorScheme: ColorScheme.fromSeed(
@@ -173,9 +173,5 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           backgroundColor: Color(0xFF0F172A),
           foregroundColor: Color(0xFFF1F5F9),
         ),
-      ),
-      
-      home: HabitsPage(onThemeToggle: _toggleTheme),
-    );
-  }
+      ); 
 }

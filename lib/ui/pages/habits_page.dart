@@ -7,6 +7,7 @@ import 'package:habit/data/riverdrop/listeners/celebration_listeners.dart';
 import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
+import 'package:habit/data/riverdrop/providers/user_settings_provider.dart';
 import 'package:habit/ui/widgets/add_habit_dialog.dart';
 import 'package:habit/ui/widgets/progress_card_widget.dart';
 import 'package:habit/ui/widgets/habit_list_widget.dart';
@@ -14,9 +15,8 @@ import 'package:habit/utils/date_utils.dart';
 import 'package:habit/utils/update_checker.dart';
 
 class HabitsPage extends ConsumerStatefulWidget {
-  final VoidCallback onThemeToggle;
 
-  const HabitsPage({super.key, required this.onThemeToggle});
+  const HabitsPage({super.key});
 
   void _showAddHabitDialog(BuildContext context) {
     showDialog(
@@ -99,48 +99,48 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
                                 color: Colors.white,
                               ),
                             ),
-                            // IconButton(
-                            //   icon: Icon(
-                            //     Theme.of(context).brightness == Brightness.dark
-                            //         ? Icons.light_mode_rounded
-                            //         : Icons.dark_mode_rounded,
-                            //     color: Colors.white,
-                            //   ),
-                            //   onPressed: widget.onThemeToggle,
-                            // ),
-
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  IconButton(
-                                    icon: Icon(
-                                      Icons.chevron_left_rounded,
-                                      color: Colors.white70,
-                                    ),
-                                    onPressed: () => ref.read(calendarProvider.notifier).goToPreviousDay(),
-                                  ),
-                                  Text(
-                                    fullDate,
-                                    style: const TextStyle(
-                                      color: Colors.white70,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                  Visibility(
-                                    visible: ref.read(calendarProvider).isBefore(HDateTime.today),
-                                    maintainSize: true,
-                                    maintainAnimation: true,
-                                    maintainState: true,
-                                    child: IconButton(
-                                      icon: const Icon(Icons.chevron_right_rounded, color: Colors.white70),
-                                      onPressed: () => ref.read(calendarProvider.notifier).goToNextDay(),
-                                    ),
-                                  ),
-                                ],
+                            IconButton(
+                              icon: Icon(
+                                Theme.of(context).brightness == Brightness.dark
+                                    ? Icons.light_mode_rounded
+                                    : Icons.dark_mode_rounded,
+                                color: Colors.white,
                               ),
+                              onPressed: ref.read(userSettingsNotifierProvider.notifier).toggleTheme,
+                            ),
+
                           ],
                         ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            IconButton(
+                              icon: Icon(
+                                Icons.chevron_left_rounded,
+                                color: Colors.white70,
+                              ),
+                              onPressed: () => ref.read(calendarProvider.notifier).goToPreviousDay(),
+                            ),
+                            Text(
+                              fullDate,
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            Visibility(
+                              visible: ref.read(calendarProvider).isBefore(HDateTime.today),
+                              maintainSize: true,
+                              maintainAnimation: true,
+                              maintainState: true,
+                              child: IconButton(
+                                icon: const Icon(Icons.chevron_right_rounded, color: Colors.white70),
+                                onPressed: () => ref.read(calendarProvider.notifier).goToNextDay(),
+                              ),
+                            ),
+                          ],
+                        ), 
                       ],
                     ),
                   ),
