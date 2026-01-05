@@ -4,6 +4,7 @@ import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/ui/pages/habit_statistics_page.dart';
+import 'package:habit/ui/styles/habit_text_style.dart';
 import 'package:habit/ui/widgets/habit_options_widget.dart';
 
 class HabitWidget extends ConsumerWidget {
@@ -76,18 +77,15 @@ class HabitWidget extends ConsumerWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                  habit.title,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    decoration: isCompleted
-                        ? TextDecoration.lineThrough
-                        : TextDecoration.none,
-                    color: isCompleted
-                        ? Colors.grey
-                        : Colors.black87,
-                  ),
+                child: Opacity(
+                  opacity: isActive ? 1.0 : 0.4,
+                  child: Text(
+                    habit.title,
+                    style: Theme.of(context).textTheme.habitTitle(
+                      isCompleted: isCompleted,
+                      context: context,
+                    ),
+                  )
                 ),
               ),
               HabitOptionsWidget(habit: habit)

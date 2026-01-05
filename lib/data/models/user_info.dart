@@ -23,8 +23,6 @@ class UserInfo extends HiveObject {
 
   UserInfo({this.xp = 0, this.level = 0, int? hp, this.lastPunishmentCheckDate}) : _hp = hp;
 
-  // UserInfo._Hive({this.xp = 0, this.level = 0, int? hp}) : _hp = hp;
-
   UserInfo addXp(int amount) {
     int totalXp = xp + amount + (level * 100);
     int newLevel = totalXp ~/ 100;

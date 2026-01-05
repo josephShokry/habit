@@ -12,16 +12,12 @@ class HabitStatisticsPage extends StatelessWidget {
   const HabitStatisticsPage({super.key, required this.habit});
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    
+  Widget build(BuildContext context) {    
     return Scaffold(
-      backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
         title: Text(habit.title),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: theme.colorScheme.surface,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
