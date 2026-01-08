@@ -6,6 +6,7 @@ import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/ui/pages/habit_statistics_page.dart';
 import 'package:habit/ui/styles/habit_text_style.dart';
 import 'package:habit/ui/widgets/habit_options_widget.dart';
+import 'package:habit/l10n/app_localizations.dart';
 
 class HabitWidget extends ConsumerWidget {
   final Habit habit;
@@ -42,7 +43,7 @@ class HabitWidget extends ConsumerWidget {
               Icon(Icons.lock_clock, color: Colors.white70, size: 20),
               const SizedBox(width: 12),
               Expanded(
-                child: Text('Habits can only be edited today or yesterday before 6 AM'),
+                child: Text(AppLocalizations.of(context)!.snack_toggle_limit),
               ),
             ],
           ),

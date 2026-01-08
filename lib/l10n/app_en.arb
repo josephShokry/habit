@@ -1,0 +1,72 @@
+{
+  "@@locale": "en",
+  "appTitle": "Habit",
+  "habits": "Habits",
+  "addHabit": "Add Habit",
+  "calendar": "Calendar",
+  "completed": "Completed",
+  "todayProgress": "Today's Progress",
+  "hp": "HP",
+  "xp": "XP",
+  "habitsSummary": "{completed}/{total} habits",
+  "@habitsSummary": {
+    "placeholders": {
+      "completed": {},
+      "total": {}
+    }
+  },
+  "levelShort": "Lv {level}",
+  "@levelShort": {
+    "placeholders": {
+      "level": {}
+    }
+  },
+  "editHabit": "Edit Habit",
+  "newHabit": "New Habit",
+  "enterHabitTitle": "Enter habit title",
+  "cancel": "Cancel",
+  "save": "Save",
+  "add": "Add",
+  "deleteHabitConfirmationTitle": "Delete Habit?",
+  "deleteHabitConfirmationMessage": "Are you sure you want to delete \"{title}\"?\n\nThis will be removed from previous days too.",
+  "@deleteHabitConfirmationMessage": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "delete": "Delete",
+  "habitDeleted": "{title} deleted",
+  "@habitDeleted": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "updateAvailableTitle": "Update Available",
+  "updateAvailableMessage": "There is an update available.\n\nYou can download the latest version of Habit from this link.",
+  "later": "Later",
+  "update": "Update",
+  "snack_toggle_limit": "Habits can only be toggled today or yesterday before 6 AM",
+  "all_done": "All Done!",
+  "habits_completed_message": "You completed all your habits for today. Keep up the great work!",
+  "level_up": "Level Up!",
+  "level_up_message": "Your consistency is paying off. You're becoming better every day!",
+  "level_value": "Level {level}",
+  "@level_value": {
+    "placeholders": {
+      "level": {}
+    }
+  },
+  "new_record": "New Record!",
+  "new_record_message": "You've broken your personal best streak. You're unstoppable!",
+  "days_value": "{days} Days",
+  "@days_value": {
+    "placeholders": {
+      "days": {}
+    }
+  },
+  "game_over": "Game Over",
+  "game_over_message": "Your HP reached zero. You've lost all your levels and XP. But remember, every master was once a beginner. Start your journey again!",
+  "weekly_activity": "Weekly Activity",
+  "completion_by_day": "Completion by Day",
+  "insights": "Insights"
+} 

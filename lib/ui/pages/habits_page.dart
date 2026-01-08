@@ -10,6 +10,7 @@ import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
 import 'package:habit/data/riverdrop/providers/user_settings_provider.dart';
 import 'package:habit/ui/widgets/add_habit_dialog.dart';
 import 'package:habit/ui/widgets/progress_card_widget.dart';
+import 'package:habit/l10n/app_localizations.dart';
 import 'package:habit/ui/widgets/habit_list_widget.dart';
 import 'package:habit/utils/date_utils.dart';
 import 'package:habit/utils/update_checker.dart';
@@ -79,7 +80,7 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
                 return FlexibleSpaceBar(
                   title: isCollapsed
                     ? Text(
-                        "Habit",
+                        AppLocalizations.of(context)!.appTitle,
                         style: Theme.of(context).textTheme.titleLarge
                       )
                     : null,
@@ -111,7 +112,7 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  "Habit",
+                                  AppLocalizations.of(context)!.appTitle,
                                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                                     color: Colors.white,
                                   ),
@@ -184,13 +185,13 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Habits",
+                        AppLocalizations.of(context)!.habits,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       TextButton.icon(
                         onPressed: () => widget._showAddHabitDialog(context),
                         icon: const Icon(Icons.add_rounded, size: 20),
-                        label: const Text("Add Habit"),
+                        label: Text(AppLocalizations.of(context)!.addHabit),
                       ),
                     ],
                   ),

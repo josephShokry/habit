@@ -10,6 +10,8 @@ import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
 import 'package:habit/ui/pages/habits_page.dart';
 import 'package:habit/utils/analytics.dart';
 import 'package:habit/utils/date_utils.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:habit/l10n/app_localizations.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -107,7 +109,15 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Habit',
+      title: AppLocalizations.of(context)!.appTitle,
+      locale: Locale("en"),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       themeMode: ref.watch(themeModeProvider),      
       theme: lightTheme,      
       darkTheme: darkTheme,
