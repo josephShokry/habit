@@ -109,7 +109,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: AppLocalizations.of(context)!.appTitle,
+      title: "Habit",
       locale: Locale("en"),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [

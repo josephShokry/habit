@@ -75,6 +75,7 @@ class _AddHabitDialogState extends ConsumerState<HabitInfoDialog> {
       content: TextField(
         controller: _habitController,
         autofocus: true,
+        maxLength: 40,
         decoration: InputDecoration(
           hintText: AppLocalizations.of(context)!.enterHabitTitle,
           border: OutlineInputBorder(
