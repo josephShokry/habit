@@ -4,6 +4,7 @@ import 'package:habit/data/models/day_progress.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
 import 'package:habit/ui/widgets/bar_widget.dart';
+import 'package:habit/l10n/app_localizations.dart';
 
 class ProgressCardWidget extends ConsumerWidget {
   const ProgressCardWidget({super.key});
@@ -55,7 +56,7 @@ class ProgressCardWidget extends ConsumerWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      "Today's Progress",
+                      AppLocalizations.of(context)!.todayProgress,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         color: Theme.of(context).colorScheme.onPrimaryContainer,
                         fontWeight: FontWeight.w600,
@@ -103,10 +104,10 @@ class ProgressCardWidget extends ConsumerWidget {
             ],
           ),
           // HP and XP Bars Side by Side
-          BarWidget(currentValue: currentHp, maxValue: maxHp, barName: "HP", color: Colors.red.shade400, icon: Icons.favorite_rounded, isDark: isDark),
+          BarWidget(currentValue: currentHp, maxValue: maxHp, barName: AppLocalizations.of(context)!.hp, color: Colors.red.shade400, icon: Icons.favorite_rounded, isDark: isDark),
           const SizedBox(height: 12),
           
-          BarWidget(currentValue: userXp, maxValue: totalXpForLevel, barName: "XP", color: Colors.amber.shade400, icon: Icons.stars_rounded, isDark: isDark),
+          BarWidget(currentValue: userXp, maxValue: totalXpForLevel, barName: AppLocalizations.of(context)!.xp, color: Colors.amber.shade400, icon: Icons.stars_rounded, isDark: isDark),
           const SizedBox(height: 12),
           
           // Compact Info Row
@@ -120,7 +121,7 @@ class ProgressCardWidget extends ConsumerWidget {
               ),
               const SizedBox(width: 4),
               Text(
-                "${dayProgress.completedCount}/${dayProgress.totalCount} habits",
+                AppLocalizations.of(context)!.habitsSummary(dayProgress.completedCount, dayProgress.totalCount),
                 style: TextStyle(
                   fontSize: 12,
                   color: Theme.of(context).colorScheme.onPrimaryContainer.withOpacity(0.8),
@@ -147,7 +148,7 @@ class ProgressCardWidget extends ConsumerWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      "Lv $userLevel",
+                      AppLocalizations.of(context)!.levelShort(userLevel),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,

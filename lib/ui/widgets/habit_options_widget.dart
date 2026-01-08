@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/ui/widgets/add_habit_dialog.dart';
+import 'package:habit/l10n/app_localizations.dart';
 
 class HabitOptionsWidget extends ConsumerWidget {
   final Habit habit;
@@ -35,17 +36,17 @@ class HabitOptionsWidget extends ConsumerWidget {
                 size: 28,
               ),
               const SizedBox(width: 12),
-              const Text('Delete Habit?'),
+              Text(AppLocalizations.of(dialogContext)!.deleteHabitConfirmationTitle),
             ],
           ),
           content: Text(
-            'Are you sure you want to delete "${habit.title}"?\n\nThis will only remove it from today.',
+            AppLocalizations.of(dialogContext)!.deleteHabitConfirmationMessage(habit.title),
             style: const TextStyle(fontSize: 15),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(dialogContext)!.cancel),
             ),
             FilledButton(
               style: FilledButton.styleFrom(
@@ -61,13 +62,13 @@ class HabitOptionsWidget extends ConsumerWidget {
                 // Show feedback
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('${habit.title} deleted'),
+                    content: Text(AppLocalizations.of(context)!.habitDeleted(habit.title)),
                     behavior: SnackBarBehavior.floating,
                     duration: const Duration(seconds: 3),
                   ),
                 );
               },
-              child: const Text('Delete'),
+              child: Text(AppLocalizations.of(dialogContext)!.delete),
             ),
           ],
         );
@@ -86,7 +87,7 @@ class HabitOptionsWidget extends ConsumerWidget {
             size: 22,
           ),
           onPressed: () => _showEditHabitDialog(context, ref.read(habitsProvider.notifier).getHabitByKey(habit.key)),
-          tooltip: 'Edit habit',
+          tooltip: AppLocalizations.of(context)!.editHabit,
         ),
         IconButton(
           icon: Icon(
@@ -95,7 +96,7 @@ class HabitOptionsWidget extends ConsumerWidget {
             size: 22,
           ),
           onPressed: () => _showDeleteConfirmation(context, ref),
-          tooltip: 'Delete habit',
+          tooltip: AppLocalizations.of(context)!.delete,
         ),
       ],
     );

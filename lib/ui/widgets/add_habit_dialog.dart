@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
+import 'package:habit/l10n/app_localizations.dart';
 
 class HabitInfoDialog extends ConsumerStatefulWidget {
   final Habit? habitToEdit;
@@ -68,14 +69,14 @@ class _AddHabitDialogState extends ConsumerState<HabitInfoDialog> {
             ),
           ),
           const SizedBox(width: 12),
-          Text(_isEditMode ? "Edit Habit": "New Habit"),
+          Text(_isEditMode ? AppLocalizations.of(context)!.editHabit : AppLocalizations.of(context)!.newHabit),
         ],
       ),
       content: TextField(
         controller: _habitController,
         autofocus: true,
         decoration: InputDecoration(
-          hintText: "Enter habit title",
+          hintText: AppLocalizations.of(context)!.enterHabitTitle,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
           ),
@@ -87,11 +88,11 @@ class _AddHabitDialogState extends ConsumerState<HabitInfoDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text("Cancel"),
+          child: Text(AppLocalizations.of(context)!.cancel),
         ),
         FilledButton(
           onPressed: _handleSaveHabit,
-          child: Text(_isEditMode ? "Save" : "Add"),
+          child: Text(_isEditMode ? AppLocalizations.of(context)!.save : AppLocalizations.of(context)!.add),
         ),
       ],
     );

@@ -1,53 +1,50 @@
 import 'package:flutter/material.dart';
 import 'package:habit/ui/widgets/celebration_dialog.dart';
+import 'package:habit/l10n/app_localizations.dart';
 
 extension CelebrationDialogFactory on CelebrationDialog {
   // Factory for Habits Completed
-  static CelebrationDialog habitsCompleted({String? customMessage}) {
+  static CelebrationDialog habitsCompleted(BuildContext context, {String? customMessage}) {
     return CelebrationDialog(
-      title: 'All Done!',
+      title: AppLocalizations.of(context)!.all_done,
       icon: Icons.check_circle_rounded,
       color: Colors.green,
       emoji: '🎉',
-      message: customMessage ?? 
-          'You completed all your habits for today. Keep up the great work!',
+      message: customMessage ?? AppLocalizations.of(context)!.habits_completed_message,
     );
   }
 
   // Factory for Level Up
-  static CelebrationDialog levelUp({required int level, String? customMessage,}) {
+  static CelebrationDialog levelUp(BuildContext context, {required int level, String? customMessage,}) {
     return CelebrationDialog(
-      title: 'Level Up!',
+      title: AppLocalizations.of(context)!.level_up,
       icon: Icons.trending_up_rounded,
       color: Colors.amber,
       emoji: '🚀',
-      message: customMessage ?? 
-          'Your consistency is paying off. You\'re becoming better every day!',
-      value: 'Level $level',
+      message: customMessage ?? AppLocalizations.of(context)!.level_up_message,
+      value: AppLocalizations.of(context)!.level_value(level),
     );
   }
 
   // Factory for Streak Record
-  static CelebrationDialog streakRecord({required int days, String? customMessage}) {
+  static CelebrationDialog streakRecord(BuildContext context, {required int days, String? customMessage}) {
     return CelebrationDialog(
-      title: 'New Record!',
+      title: AppLocalizations.of(context)!.new_record,
       icon: Icons.local_fire_department_rounded,
       color: Colors.deepOrange,
       emoji: '🔥',
-      message: customMessage ?? 
-          'You\'ve broken your personal best streak. You\'re unstoppable!',
-      value: '$days Days',
+      message: customMessage ?? AppLocalizations.of(context)!.new_record_message,
+      value: AppLocalizations.of(context)!.days_value(days),
     );
   }
 
-  static CelebrationDialog hpDroppedOut({String? customMessage}) {
+  static CelebrationDialog hpDroppedOut(BuildContext context, {String? customMessage}) {
     return CelebrationDialog(
-      title: 'Game Over',
+      title: AppLocalizations.of(context)!.game_over,
       icon: Icons.heart_broken_rounded,
       color: Colors.red,
       emoji: '💔',
-      message: customMessage ?? 
-          'Your HP reached zero. You\'ve lost all your levels and XP. But remember, every master was once a beginner. Start your journey again!',
+      message: customMessage ?? AppLocalizations.of(context)!.game_over_message,
     );
   }
 }
