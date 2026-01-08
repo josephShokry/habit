@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:habit/l10n/app_localizations.dart';
 
 class UpdateChecker {
   UpdateChecker._(); // prevent instantiation
@@ -52,15 +53,12 @@ class UpdateChecker {
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
-        title: const Text("Update Available"),
-        content: const Text(
-          "There is an update available.\n\n"
-          "You can download the latest version of Habit from this link.",
-        ),
+        title: Text(AppLocalizations.of(context)!.updateAvailableTitle),
+        content: Text(AppLocalizations.of(context)!.updateAvailableMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text("Later"),
+            child: Text(AppLocalizations.of(context)!.later),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -69,7 +67,7 @@ class UpdateChecker {
                 await launchUrl(uri, mode: LaunchMode.externalApplication);
               }
             },
-            child: const Text("Update"),
+            child: Text(AppLocalizations.of(context)!.update),
           ),
         ],
       ),

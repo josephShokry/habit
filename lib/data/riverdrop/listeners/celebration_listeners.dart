@@ -21,7 +21,7 @@ class CelebrationListeners {
       
       showDialog(
         context: context, 
-        builder: (BuildContext dialogContext) => CelebrationDialogFactory.levelUp(level: next),
+        builder: (BuildContext dialogContext) => CelebrationDialogFactory.levelUp(dialogContext, level: next),
       );
     });
   }
@@ -33,7 +33,7 @@ class CelebrationListeners {
       
       showDialog(
         context: context, 
-        builder: (BuildContext dialogContext) => CelebrationDialogFactory.habitsCompleted(),
+        builder: (BuildContext dialogContext) => CelebrationDialogFactory.habitsCompleted(dialogContext),
       );
     });
   }

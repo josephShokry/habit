@@ -6,6 +6,7 @@ import 'package:habit/ui/widgets/hero_stats_widget.dart';
 import 'package:habit/ui/widgets/insights.dart';
 import 'package:habit/ui/widgets/section_title.dart';
 import 'package:habit/ui/widgets/weekly_heatmap_widget.dart';
+import 'package:habit/l10n/app_localizations.dart';
 import 'package:habit/utils/date_utils.dart';
 
 class HabitStatisticsPage extends StatelessWidget {
@@ -32,14 +33,14 @@ class HabitStatisticsPage extends StatelessWidget {
             const SizedBox(height: 24),
             
             // Weekly Heatmap
-            const SectionTitle(title: 'Weekly Activity'),
+            SectionTitle(title: AppLocalizations.of(context)!.weekly_activity),
             const SizedBox(height: 12),
             WeeklyHeatmap(habit: habit),
             
             const SizedBox(height: 24),
 
             // Calendar
-            const SectionTitle(title: 'Calendar'),
+            SectionTitle(title: AppLocalizations.of(context)!.calendar),
             const SizedBox(height: 12),
             LayoutBuilder(
               builder: (context, constraints) {
@@ -73,14 +74,14 @@ class HabitStatisticsPage extends StatelessWidget {
             const SizedBox(height: 24),
             
             // Day Distribution
-            const SectionTitle(title: 'Completion by Day'),
+            SectionTitle(title: AppLocalizations.of(context)!.completion_by_day),
             const SizedBox(height: 12),
             DayDistribution(habit: habit),
             
             const SizedBox(height: 24),
             
             // Insights
-            const SectionTitle(title: 'Insights'),
+            SectionTitle(title: AppLocalizations.of(context)!.insights),
             const SizedBox(height: 12),
             Insights(habit: habit),
             
