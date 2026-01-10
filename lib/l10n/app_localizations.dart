@@ -304,6 +304,24 @@ abstract class AppLocalizations {
   /// **'Your HP reached zero. You\'ve lost all your levels and XP. But remember, every master was once a beginner. Start your journey again!'**
   String get game_over_message;
 
+  /// No description provided for @hp_lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Depleted'**
+  String get hp_lost;
+
+  /// No description provided for @hp_loss_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday\'s missed habits hurt, but today is your comeback. Ready to recover?'**
+  String get hp_loss_message;
+
+  /// No description provided for @hp_loss_value.
+  ///
+  /// In en, this message translates to:
+  /// **'-{hpLost} HP'**
+  String hp_loss_value(int hpLost);
+
   /// No description provided for @weekly_activity.
   ///
   /// In en, this message translates to:
