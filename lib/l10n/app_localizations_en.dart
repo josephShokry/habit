@@ -135,9 +135,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hp_lost => 'Health Depleted';
 
   @override
-  String hp_loss_message(int missedHabits, String habits) {
-    return 'Yesterday\'s $missedHabits missed $habits hurt, but today is your comeback. Ready to recover?';
-  }
+  String get hp_loss_message =>
+      'Yesterday\'s missed habits hurt, but today is your comeback. Ready to recover?';
 
   @override
   String hp_loss_value(int hpLost) {

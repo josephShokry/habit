@@ -49,8 +49,7 @@ extension CelebrationDialogFactory on CelebrationDialog {
   }
 
   static CelebrationDialog hpLoss(
-    BuildContext context, { required int hpLost, required int missedHabits, String? customMessage,}) {
-    final habits = missedHabits == 1 ? 'habit' : 'habits';
+    BuildContext context, { required int hpLost, String? customMessage,}) {
     
     return CelebrationDialog(
       title: AppLocalizations.of(context)!.hp_lost,
@@ -58,7 +57,7 @@ extension CelebrationDialogFactory on CelebrationDialog {
       color: Colors.orange,
       emoji: '💔',
       message: customMessage ?? 
-        AppLocalizations.of(context)!.hp_loss_message(missedHabits, habits),
+        AppLocalizations.of(context)!.hp_loss_message,
       value: AppLocalizations.of(context)!.hp_loss_value(hpLost),
     );
   }

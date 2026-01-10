@@ -313,8 +313,8 @@ abstract class AppLocalizations {
   /// No description provided for @hp_loss_message.
   ///
   /// In en, this message translates to:
-  /// **'Yesterday\'s {missedHabits} missed {habits} hurt, but today is your comeback. Ready to recover?'**
-  String hp_loss_message(int missedHabits, String habits);
+  /// **'Yesterday\'s missed habits hurt, but today is your comeback. Ready to recover?'**
+  String get hp_loss_message;
 
   /// No description provided for @hp_loss_value.
   ///
