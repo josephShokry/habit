@@ -82,6 +82,7 @@ class HabitsNotifier extends StateNotifier<List<Habit>> {
     }
     return total;
   }
+  
   int _countNumberOfMissedHabitsForDay(DateTime day) {
     int count = 0;
 

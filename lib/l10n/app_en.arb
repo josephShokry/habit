@@ -66,7 +66,27 @@
   },
   "game_over": "Game Over",
   "game_over_message": "Your HP reached zero. You've lost all your levels and XP. But remember, every master was once a beginner. Start your journey again!",
+  "hp_lost": "Health Depleted",
+  "hp_loss_message": "Yesterday's {missedHabits} missed {habits} hurt, but today is your comeback. Ready to recover?",
+  "@hp_loss_message": {
+    "placeholders": {
+      "missedHabits": {
+        "type": "int"
+      },
+      "habits": {
+        "type": "String"
+      }
+    }
+  },
+  "hp_loss_value": "-{hpLost} HP",
+  "@hp_loss_value": {
+    "placeholders": {
+      "hpLost": {
+        "type": "int"
+      }
+    }
+  },
   "weekly_activity": "Weekly Activity",
   "completion_by_day": "Completion by Day",
   "insights": "Insights"
-} 
+}
