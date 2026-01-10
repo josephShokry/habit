@@ -132,6 +132,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your HP reached zero. You\'ve lost all your levels and XP. But remember, every master was once a beginner. Start your journey again!';
 
   @override
+  String get hp_lost => 'Health Depleted';
+
+  @override
+  String get hp_loss_message =>
+      'Yesterday\'s missed habits hurt, but today is your comeback. Ready to recover?';
+
+  @override
+  String hp_loss_value(int hpLost) {
+    return '-$hpLost HP';
+  }
+
+  @override
   String get weekly_activity => 'Weekly Activity';
 
   @override

@@ -47,4 +47,18 @@ extension CelebrationDialogFactory on CelebrationDialog {
       message: customMessage ?? AppLocalizations.of(context)!.game_over_message,
     );
   }
+
+  static CelebrationDialog hpLoss(
+    BuildContext context, { required int hpLost, String? customMessage,}) {
+    
+    return CelebrationDialog(
+      title: AppLocalizations.of(context)!.hp_lost,
+      icon: Icons.favorite_border_rounded,
+      color: Colors.orange,
+      emoji: '💔',
+      message: customMessage ?? 
+        AppLocalizations.of(context)!.hp_loss_message,
+      value: AppLocalizations.of(context)!.hp_loss_value(hpLost),
+    );
+  }
 }

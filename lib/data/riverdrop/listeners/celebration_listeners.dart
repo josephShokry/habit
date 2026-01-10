@@ -12,6 +12,7 @@ class CelebrationListeners {
   static void setupListeners(BuildContext context, WidgetRef ref) {
     _listenToLevelChanges(context, ref);
     _listenToDayProgress(context, ref);
+    _listenToHpChanges(context, ref);
   }
   
   static void _listenToLevelChanges(BuildContext context, WidgetRef ref) {
@@ -38,28 +39,23 @@ class CelebrationListeners {
     });
   }
   
-  // static void _listenToDeathEvents(BuildContext context, WidgetRef ref) {
-  //   final notifier = ref.read(userInfoProvider.notifier);
-    
-  //   _deathSubscription?.cancel();
-    
-  //   _deathSubscription = notifier.deathEvents.listen((_) {
-  //     // Check if widget is still mounted
-  //     if (!context.mounted) {
-  //       logger.w('Death event received but context not mounted');
-  //       return;
-  //     }
-      
-  //     logger.i('💀 Death event caught! Showing dialog...');
-  //     showDialog(
-  //       context: context,
-  //       builder: (ctx) => CelebrationDialogFactory.hpDroppedOut(),
-  //     );
-  //   });
-  // }
-  
-  // static void dispose() {
-  //   _deathSubscription?.cancel();
-  //   _deathSubscription = null;
-  // }
+  static void _listenToHpChanges(BuildContext context, WidgetRef ref) {
+    ref.listen<int>(userHpProvider, (previous, next) {
+      logger.i('HP changed the prev is $previous, the next is $next');
+      if(previous! < next && next == 100){
+        showDialog(
+          context: context, 
+          builder: (BuildContext dialogContext) => CelebrationDialogFactory.hpDroppedOut(context),
+        );
+        return;
+      }
+
+      int hpLost = previous - next;
+
+      showDialog(
+        context: context, 
+        builder: (BuildContext dialogContext) => CelebrationDialogFactory.hpLoss(context, hpLost: hpLost),
+      );
+    });
+  }
 }
