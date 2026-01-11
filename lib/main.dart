@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:habit/data/models/user_settings.dart';
 import 'package:habit/data/riverdrop/providers/user_settings_provider.dart';
+import 'package:habit/services/notification_service.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/models/user_info.dart';
@@ -24,6 +25,9 @@ void main() async {
   await Hive.openBox<Habit>('tasks_box');
   await Hive.openBox<UserInfo>('user_info_box');
   await Hive.openBox<UserSettings>('user_settings_box');
+
+  await NotificationService.initNotifications();
+  await NotificationService.scheduleDailyNotifications();
 
   runApp(
     const ProviderScope(
