@@ -28,7 +28,7 @@ class UserInfo extends HiveObject {
   UserInfo({this.xp = 0, this.level = 0, int? hp, this.lastPunishmentCheckDate}) : _hp = hp;
 
   UserInfo addXp(int amount) {
-    int totalXp = _totalXp() + amount;
+    int totalXp = _currentTotalXp() + amount;
     var (newLevel, newXp) = _splitToLevelAndXp(totalXp);
 
     return copyWith(
@@ -51,11 +51,11 @@ class UserInfo extends HiveObject {
     );
   }
 
-  int _totalXp(){
-    return _totalXpForLevel(level) + xp;
+  int _currentTotalXp(){
+    return _totalXpToReachLevel(level) + xp;
   }
 
-  int _totalXpForLevel(int level){
+  int _totalXpToReachLevel(int level){
     return _levelXpFactor * level * (level + 1) ~/ 2;
   }
 
@@ -64,7 +64,7 @@ class UserInfo extends HiveObject {
 
     int level = ((-1 + sqrt(1 + 8 * totalXp / f)) / 2).floor();
 
-    int xpUsedForLevel = _totalXpForLevel(level);
+    int xpUsedForLevel = _totalXpToReachLevel(level);
     int xp = totalXp - xpUsedForLevel;
 
     return (level, xp);
