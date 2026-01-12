@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'user_info.g.dart';
@@ -5,6 +7,7 @@ part 'user_info.g.dart';
 @HiveType(typeId: 1)
 class UserInfo extends HiveObject {
   static const int maxHp = 100;
+  static const int _levelXpFactor = 50; //amount of xp requirment increased between levels
 
   @HiveField(0)
   int xp;
@@ -20,13 +23,13 @@ class UserInfo extends HiveObject {
 
   int get hp => _hp ?? maxHp;
   bool get isDead => hp == 0? true: false;
+  int get xpRequiredForNextLevel => (level + 1) * _levelXpFactor;
 
   UserInfo({this.xp = 0, this.level = 0, int? hp, this.lastPunishmentCheckDate}) : _hp = hp;
 
   UserInfo addXp(int amount) {
-    int totalXp = xp + amount + (level * 100);
-    int newLevel = totalXp ~/ 100;
-    int newXp = totalXp % 100;
+    int totalXp = _currentTotalXp() + amount;
+    var (newLevel, newXp) = _splitToLevelAndXp(totalXp);
 
     return copyWith(
       xp: newXp, 
@@ -46,5 +49,24 @@ class UserInfo extends HiveObject {
       hp: hp ?? this.hp,
       lastPunishmentCheckDate: lastPunishmentCheckDate ?? this.lastPunishmentCheckDate,
     );
+  }
+
+  int _currentTotalXp(){
+    return _totalXpToReachLevel(level) + xp;
+  }
+
+  int _totalXpToReachLevel(int level){
+    return _levelXpFactor * level * (level + 1) ~/ 2;
+  }
+
+  (int level, int xp) _splitToLevelAndXp(int totalXp) {
+    double f = _levelXpFactor.toDouble();
+
+    int level = ((-1 + sqrt(1 + 8 * totalXp / f)) / 2).floor();
+
+    int xpUsedForLevel = _totalXpToReachLevel(level);
+    int xp = totalXp - xpUsedForLevel;
+
+    return (level, xp);
   }
 }
