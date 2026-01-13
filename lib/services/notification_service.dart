@@ -1,5 +1,5 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_native_timezone/flutter_native_timezone.dart';
+// import 'package:flutter_native_timezone/flutter_native_timezone.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
 
@@ -11,8 +11,8 @@ class NotificationService {
     // Initialize timezone database
     tz.initializeTimeZones();
 
-    final String timeZoneName = await FlutterNativeTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(timeZoneName));
+    // final String timeZoneName = await FlutterNativeTimezone.getLocalTimezone();
+    // tz.setLocalLocation(tz.getLocation(timeZoneName));
     
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
     const ios = DarwinInitializationSettings();
@@ -99,7 +99,7 @@ class NotificationService {
       0,
       '🎯 New Day, New Habits!',
       'Your habits for today are unlocked. Start building your best self!',
-      DateTime.now().copyWith(hour: 0, minute: 0, second: 0), 
+      DateTime.now().copyWith(hour: 22, minute: 0, second: 0), 
       createNotificationDetails(
         channelId: 'daily_habit_channel',
         channelName: 'Daily Habit Reminders',
@@ -111,7 +111,7 @@ class NotificationService {
       1,
       '☀️ Good Morning!',
       'Time to start your daily habits.',
-      DateTime.now().copyWith(hour: 8, minute: 0),
+      DateTime.now().copyWith(hour: 6, minute: 0),
       NotificationService.createNotificationDetails(
         channelId: 'morning_reminder',
         channelName: 'Morning Reminders',
@@ -123,7 +123,7 @@ class NotificationService {
       2,
       '🌙 Evening Check-in',
       'Did you complete your habits today?',
-      DateTime.now().copyWith(hour: 20, minute: 0),
+      DateTime.now().copyWith(hour: 18, minute: 0),
       NotificationService.createNotificationDetails(
         channelId: 'evening_checkin',
         channelName: 'Evening Check-ins',

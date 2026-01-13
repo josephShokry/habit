@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habit/core/logger.dart';
 import 'package:habit/utils/date_utils.dart';
 
 class CalendarNotifier extends StateNotifier<DateTime> {
@@ -15,13 +14,11 @@ class CalendarNotifier extends StateNotifier<DateTime> {
   void goToPreviousDay() {
     final previousDate = state.subtract(Duration(days: 1));
     setSelectedDate(previousDate);
-    logger.d('Selected date changed to: $state');
   }
 
   void goToNextDay() {
     final nextDate = state.add(Duration(days: 1));
     setSelectedDate(nextDate);
-    logger.d('Selected date changed to: $state');
   }
 
   bool isToday() {

@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
-import 'package:habit/core/logger.dart';
 import 'package:habit/data/models/user_info.dart';
 
 class UserInfoNotifier extends StateNotifier<UserInfo> {
@@ -14,7 +13,6 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
   void addXp(int amount) {
     final updated = state.addXp(amount);
     state = updated;
-    logger.i('User XP updated: ${state.xp}, Level: ${state.level}');
     box.put('user_info', updated);
   }
 
@@ -22,12 +20,10 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
     UserInfo updated = state.decreaseHp(amount);
     
     if (updated.isDead) {
-      logger.i('💀 User has died! Firing death event...');
       updated = UserInfo(); // Reset to new user
     }
     
     state = updated;
-    logger.i('User HP updated: ${state.hp}');
     box.put('user_info', updated);
   }
 

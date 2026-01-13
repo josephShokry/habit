@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habit/core/logger.dart';
+import 'package:habit/utils/logger.dart';
 import 'package:habit/data/models/day_progress.dart';
 import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/repositories/habits_repository.dart';
@@ -27,6 +27,7 @@ class HabitsNotifier extends StateNotifier<List<Habit>> {
   
   Future<void> addHabit(Habit habit) async {
     await _repository.addHabit(habit);
+    logger.i("New_habit: new habit was added");
     _loadHabits();
   }
 
@@ -93,7 +94,6 @@ class HabitsNotifier extends StateNotifier<List<Habit>> {
         count++;
       }
     }
-    logger.i("number of missed habits for day: $day is: $count");
     return count;
   }
 }
