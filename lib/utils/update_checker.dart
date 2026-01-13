@@ -28,7 +28,8 @@ class UpdateChecker {
 
       // 3️⃣ Compare versions
       if (_isNewer(latestVersion, currentVersion)) {
-        _showDialog(context, downloadUrl);
+        final newFeatures = data['new'] ?? [];
+        _showDialog(context, downloadUrl, newFeatures);
       }
     } catch (_) {
       // Fail silently
@@ -48,13 +49,29 @@ class UpdateChecker {
     return false;
   }
 
-  static void _showDialog(BuildContext context, String url) {
+  static void _showDialog(BuildContext context, String url, List<dynamic> newFeatures) {
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
         title: Text(AppLocalizations.of(context)!.updateAvailableTitle),
-        content: Text(AppLocalizations.of(context)!.updateAvailableMessage),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              Text(AppLocalizations.of(context)!.updateAvailableMessage),
+              const SizedBox(height: 12),
+              ...newFeatures.map((feature) => Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text("• ", style: TextStyle(fontSize: 16)),
+                  Expanded(child: Text(feature, style: const TextStyle(fontSize: 16))),
+                ],
+              )),
+            ],
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),

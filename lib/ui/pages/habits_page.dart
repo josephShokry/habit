@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habit/core/logger.dart';
 import 'package:habit/data/riverdrop/listeners/celebration_listeners.dart';
 import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
@@ -41,10 +40,8 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
     final userNotifier = ref.read(userInfoProvider.notifier);
     _habitCompletionSub = habitsNotifier.completionEvents.listen((event) {
       if (event) {
-        logger.i('✅ Habit completed today:, +5 XP');
         userNotifier.addXp(5);
       } else {
-        logger.i('❌ Habit uncompleted today:, -5 XP');
         userNotifier.addXp(-5);
       }
     });
