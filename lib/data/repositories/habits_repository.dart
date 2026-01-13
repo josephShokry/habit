@@ -1,3 +1,4 @@
+import 'package:habit/utils/logger.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:habit/data/models/habit_model.dart';
 
@@ -16,6 +17,7 @@ class HabitsRepository {
 
   Future<void> deleteByKey(int key) async {
     await _box.delete(key);
+    logger.i("Delete_habit: a habit was deleted");
   }
 
   Future<void> updateHabit(int key, Habit habit) async {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:habit/utils/logger.dart';
 import 'package:habit/data/models/user_settings.dart';
 import 'package:habit/data/riverdrop/providers/user_settings_provider.dart';
 import 'package:habit/services/notification_service.dart';
@@ -9,7 +10,6 @@ import 'package:habit/data/models/user_info.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
 import 'package:habit/ui/pages/habits_page.dart';
-import 'package:habit/utils/analytics.dart';
 import 'package:habit/utils/date_utils.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:habit/l10n/app_localizations.dart';
@@ -56,7 +56,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     
     // ✅ Check for missed punishments on app start
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Analytics.logAppOpen();
+      logger.i("app_open: user opened the app now!");
       _checkForMissedPunishments();
     });
   }
@@ -75,6 +75,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     
     if (state == AppLifecycleState.resumed) {
       // App came back to foreground - check for punishments
+      logger.i("app_open: user resumed the app now!");
       _checkForMissedPunishments();
     }
   }
