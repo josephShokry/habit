@@ -21,11 +21,17 @@ class UserInfo extends HiveObject {
   @HiveField(3)
   DateTime? lastPunishmentCheckDate;
 
+  @HiveField(4)
+  int? _coins;
+
   int get hp => _hp ?? maxHp;
   bool get isDead => hp == 0? true: false;
   int get xpRequiredForNextLevel => (level + 1) * _levelXpFactor;
+  int get coins => _coins ?? 0;
 
-  UserInfo({this.xp = 0, this.level = 0, int? hp, this.lastPunishmentCheckDate}) : _hp = hp;
+  UserInfo({this.xp = 0, this.level = 0, int? hp, this.lastPunishmentCheckDate, int? coins}) : 
+    _hp = hp, 
+    _coins = coins;
 
   UserInfo addXp(int amount) {
     int totalXp = _currentTotalXp() + amount;
@@ -42,12 +48,29 @@ class UserInfo extends HiveObject {
     return copyWith(hp: newHp);
   }
 
-  UserInfo copyWith({int? xp, int? level, int? hp, DateTime? lastPunishmentCheckDate}){
+  UserInfo addCoins(int amount) {
+    if(amount < 0) {
+      throw Exception("coins amount that will be added have to be positive");
+    }
+
+    return copyWith(coins: coins + amount);
+  }
+
+  UserInfo subtractCoins(int amount){
+    if(amount > coins || amount < 0) {
+      throw Exception("amount is negative or coins are not enough");
+    }
+    
+    return copyWith(coins: coins - amount);
+  }
+
+  UserInfo copyWith({int? xp, int? level, int? hp, DateTime? lastPunishmentCheckDate, int? coins}){
     return UserInfo(
       xp: xp ?? this.xp,
       level: level ?? this.level,
       hp: hp ?? this.hp,
       lastPunishmentCheckDate: lastPunishmentCheckDate ?? this.lastPunishmentCheckDate,
+      coins: coins ?? this.coins
     );
   }
 

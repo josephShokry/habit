@@ -190,6 +190,11 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
                         icon: const Icon(Icons.add_rounded, size: 20),
                         label: Text(AppLocalizations.of(context)!.addHabit),
                       ),
+                      TextButton.icon(
+                        onPressed: () => ref.read(userInfoProvider.notifier).addCoins(5),
+                        icon: const Icon(Icons.add_rounded, size: 20),
+                        label: Text("add coins"),
+                      ),
                     ],
                   ),
                 ],

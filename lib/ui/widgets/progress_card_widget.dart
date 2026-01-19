@@ -16,6 +16,7 @@ class ProgressCardWidget extends ConsumerWidget {
     final userXp = ref.watch(userInfoProvider.select((u) => u.xp));
     final userLevel = ref.watch(userInfoProvider.select((u) => u.level));
     final currentHp = ref.watch(userInfoProvider.select((u) => u.hp));
+    final userCoins = ref.watch(userInfoProvider.select((u) => u.coins));
     final totalXpForLevel = ref.watch(userInfoProvider.select((u) => u.xpRequiredForNextLevel));
 
     final maxHp = UserInfo.maxHp;
@@ -105,11 +106,25 @@ class ProgressCardWidget extends ConsumerWidget {
               ),
             ],
           ),
-          // HP and XP Bars Side by Side
-          BarWidget(currentValue: currentHp, maxValue: maxHp, barName: AppLocalizations.of(context)!.hp, color: Colors.red.shade400, icon: Icons.favorite_rounded, isDark: isDark),
+          // HP and XP Bars
+          BarWidget(
+            currentValue: currentHp, 
+            maxValue: maxHp, 
+            barName: AppLocalizations.of(context)!.hp, 
+            color: Colors.red.shade400, 
+            icon: Icons.favorite_rounded, 
+            isDark: isDark
+          ),
           const SizedBox(height: 12),
           
-          BarWidget(currentValue: userXp, maxValue: totalXpForLevel, barName: AppLocalizations.of(context)!.xp, color: Colors.amber.shade400, icon: Icons.stars_rounded, isDark: isDark),
+          BarWidget(
+            currentValue: userXp, 
+            maxValue: totalXpForLevel, 
+            barName: AppLocalizations.of(context)!.xp, 
+            color: Colors.amber.shade400, 
+            icon: Icons.stars_rounded, 
+            isDark: isDark
+          ),
           const SizedBox(height: 12),
           
           // Compact Info Row
@@ -131,6 +146,36 @@ class ProgressCardWidget extends ConsumerWidget {
                 ),
               ),
               const Spacer(),
+              // Coins badge
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: isDark 
+                    ? Colors.white.withOpacity(0.15)
+                    : Colors.white.withOpacity(0.6),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.monetization_on_rounded,
+                      size: 14,
+                      color: Colors.amber.shade700,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      userCoins.toString(),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
               // Level badge
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

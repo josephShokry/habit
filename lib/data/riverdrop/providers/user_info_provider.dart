@@ -12,19 +12,21 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
 
   void addXp(int amount) {
     final updated = state.addXp(amount);
-    state = updated;
-    box.put('user_info', updated);
+    _update(updated);
   }
 
   void _decreaseHp(int amount) {
     UserInfo updated = state.decreaseHp(amount);
     
     if (updated.isDead) {
-      updated = UserInfo(); // Reset to new user
+      updated = updated.copyWith(
+        xp:0, 
+        level:0, 
+        hp:100
+      ); // Reset to new user
     }
     
-    state = updated;
-    box.put('user_info', updated);
+    _update(updated);
   }
 
   void punishForMissedHabits(int numberOfMissedHabits) {
@@ -34,6 +36,15 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
 
   void setLastPunishmentCheckDate(DateTime dateTime){
     final updated = state.copyWith(lastPunishmentCheckDate: dateTime);
+    _update(updated);
+  }
+
+  void addCoins(int amount){
+    UserInfo updated = state.addCoins(amount);
+    _update(updated);
+  }
+
+  void _update(UserInfo updated){
     state = updated;
     box.put('user_info', updated);
   }
