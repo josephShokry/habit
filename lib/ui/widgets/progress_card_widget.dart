@@ -147,65 +147,69 @@ class ProgressCardWidget extends ConsumerWidget {
               ),
               const Spacer(),
               // Coins badge
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: isDark 
-                    ? Colors.white.withOpacity(0.15)
-                    : Colors.white.withOpacity(0.6),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.monetization_on_rounded,
-                      size: 14,
-                      color: Colors.amber.shade700,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      userCoins.toString(),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.onPrimaryContainer,
-                      ),
-                    ),
-                  ],
-                ),
+              BadgeWidget(
+                isDark: isDark, 
+                icon: Icon(
+                  Icons.monetization_on_rounded,
+                  size: 14,
+                  color: Colors.amber.shade700,
+                ), 
+                textContent: userCoins.toString(),
               ),
+              
               const SizedBox(width: 8),
               // Level badge
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: isDark 
-                    ? Colors.white.withOpacity(0.15)
-                    : Colors.white.withOpacity(0.6),
-                  borderRadius: BorderRadius.circular(12),
+              BadgeWidget(
+                isDark: isDark, 
+                icon: Icon(
+                  Icons.emoji_events_rounded,
+                  size: 14,
+                  color: Theme.of(context).colorScheme.onPrimaryContainer,
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.emoji_events_rounded,
-                      size: 14,
-                      color: Theme.of(context).colorScheme.onPrimaryContainer,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      AppLocalizations.of(context)!.levelShort(userLevel),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.onPrimaryContainer,
-                      ),
-                    ),
-                  ],
-                ),
+                textContent: AppLocalizations.of(context)!.levelShort(userLevel),
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class BadgeWidget extends StatelessWidget {
+  const BadgeWidget({
+    super.key,
+    required this.isDark,
+    required this.icon,
+    required this.textContent
+  });
+
+  final bool isDark;
+  final Icon icon;
+  final String textContent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: isDark 
+          ? Colors.white.withOpacity(0.15)
+          : Colors.white.withOpacity(0.6),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          icon,
+          const SizedBox(width: 4),
+          Text(
+            textContent,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: Theme.of(context).colorScheme.onPrimaryContainer,
+            ),
           ),
         ],
       ),
