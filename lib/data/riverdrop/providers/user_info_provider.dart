@@ -22,7 +22,7 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
       updated = updated.copyWith(
         xp:0, 
         level:0, 
-        hp:100
+        hp: UserInfo.maxHp
       ); // Reset to new user
     }
     
