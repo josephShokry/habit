@@ -54,18 +54,3 @@ final userInfoProvider = StateNotifierProvider<UserInfoNotifier, UserInfo>((ref)
   final box = Hive.box<UserInfo>('user_info_box');
   return UserInfoNotifier(box);
 });
-
-final userXpProvider = Provider<int>((ref) {
-  final userInfo = ref.watch(userInfoProvider);
-  return userInfo.xp;
-});
-
-final userLevelProvider = Provider<int>((ref) {
-  final userInfo = ref.watch(userInfoProvider);
-  return userInfo.level;
-});
-
-final userHpProvider = Provider<int>((ref) {
-  final userInfo = ref.watch(userInfoProvider);
-  return userInfo.hp;
-});
