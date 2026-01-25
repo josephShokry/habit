@@ -7,7 +7,7 @@ import 'package:habit/ui/widgets/insights.dart';
 import 'package:habit/ui/widgets/section_title.dart';
 import 'package:habit/ui/widgets/weekly_heatmap_widget.dart';
 import 'package:habit/l10n/app_localizations.dart';
-import 'package:habit/utils/date_utils.dart';
+import 'package:habit/core/utils/date_utils.dart';
 
 class HabitStatisticsPage extends StatelessWidget {
   final Habit habit;

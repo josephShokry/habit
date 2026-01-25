@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:habit/data/models/habit_model.dart';
-import 'package:habit/utils/date_utils.dart';
+import 'package:habit/core/utils/date_utils.dart';
 
 class WeeklyHeatmap extends StatelessWidget {
   final Habit habit;

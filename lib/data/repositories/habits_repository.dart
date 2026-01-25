@@ -1,4 +1,4 @@
-import 'package:habit/utils/logger.dart';
+import 'package:habit/core/utils/logger.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:habit/data/models/habit_model.dart';
 

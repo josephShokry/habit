@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habit/utils/logger.dart';
+import 'package:habit/core/utils/logger.dart';
 import 'package:habit/data/models/day_progress.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/data/riverdrop/providers/user_info_provider.dart';

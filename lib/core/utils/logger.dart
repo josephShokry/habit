@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:habit/utils/user_identity.dart';
+import 'package:habit/core/utils/user_identity.dart';
 import 'package:logger/logger.dart';
 import 'package:http/http.dart' as http;
 
