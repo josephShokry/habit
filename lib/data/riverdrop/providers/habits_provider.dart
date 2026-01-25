@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habit/utils/logger.dart';
+import 'package:habit/core/utils/logger.dart';
 import 'package:habit/data/models/day_progress.dart';
 import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/repositories/habits_repository.dart';
 import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
 import 'package:habit/data/riverdrop/providers/repositories_provider.dart';
-import 'package:habit/utils/date_utils.dart';
+import 'package:habit/core/utils/date_utils.dart';
 
 class HabitsNotifier extends StateNotifier<List<Habit>> {
   // Configuration: Grace period hour (habits from yesterday are editable until this hour)

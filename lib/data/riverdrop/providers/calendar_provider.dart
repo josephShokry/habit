@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habit/utils/date_utils.dart';
+import 'package:habit/core/utils/date_utils.dart';
 
 class CalendarNotifier extends StateNotifier<DateTime> {
   CalendarNotifier(super.state);
