@@ -34,8 +34,8 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
     _decreaseHp(totalAmount);
   }
 
-  void setLastPunishmentCheckDate(DateTime dateTime){
-    final updated = state.copyWith(lastPunishmentCheckDate: dateTime);
+  void setLastUserLoginDate(DateTime dateTime){
+    final updated = state.copyWith(lastUserLoginDate: dateTime);
     _update(updated);
   }
 

@@ -30,6 +30,3 @@ ThemeData lightTheme = ThemeData(
     foregroundColor: Color(0xFF0F172A),
   ),
 );
-
-
-  
