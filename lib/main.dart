@@ -53,7 +53,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     
     WidgetsBinding.instance.addPostFrameCallback((_) {
       logger.i("app_open: user opened the app now!");
-      checkForMissedPunishments(ref);
+      handleAppStartupAndResume(ref);
     });
   }
 
@@ -69,7 +69,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     
     if (state == AppLifecycleState.resumed) {
       logger.i("app_open: user resumed the app now!");
-      checkForMissedPunishments(ref);
+      handleAppStartupAndResume(ref);
     }
   }
 
