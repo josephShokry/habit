@@ -48,6 +48,11 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
     state = updated;
     box.put('user_info', updated);
   }
+
+  void giveFirstLaunchRewards() {
+    UserInfo updated = state.addCoins(1);
+    _update(updated);
+  }
 }
 
 final userInfoProvider = StateNotifierProvider<UserInfoNotifier, UserInfo>((ref) {

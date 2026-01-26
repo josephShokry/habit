@@ -19,7 +19,7 @@ class UserInfoAdapter extends TypeAdapter<UserInfo> {
     return UserInfo(
       xp: fields[0] as int,
       level: fields[1] as int,
-      lastPunishmentCheckDate: fields[3] as DateTime?,
+      lastUserLoginDate: fields[3] as DateTime?,
     )
       .._hp = fields[2] as int?
       .._coins = fields[4] as int?;
@@ -36,7 +36,7 @@ class UserInfoAdapter extends TypeAdapter<UserInfo> {
       ..writeByte(2)
       ..write(obj._hp)
       ..writeByte(3)
-      ..write(obj.lastPunishmentCheckDate)
+      ..write(obj.lastUserLoginDate)
       ..writeByte(4)
       ..write(obj._coins);
   }

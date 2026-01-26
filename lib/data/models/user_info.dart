@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:habit/core/utils/date_utils.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'user_info.g.dart';
@@ -19,7 +20,7 @@ class UserInfo extends HiveObject {
   int? _hp;
 
   @HiveField(3)
-  DateTime? lastPunishmentCheckDate;
+  DateTime? lastUserLoginDate;
 
   @HiveField(4)
   int? _coins;
@@ -28,8 +29,9 @@ class UserInfo extends HiveObject {
   bool get isDead => hp == 0? true: false;
   int get xpRequiredForNextLevel => (level + 1) * _levelXpFactor;
   int get coins => _coins ?? 0;
+  bool get isFirstLaunch => !(DateTime.now().isSameDay(lastUserLoginDate!));
 
-  UserInfo({this.xp = 0, this.level = 0, int? hp, this.lastPunishmentCheckDate, int? coins}) : 
+  UserInfo({this.xp = 0, this.level = 0, int? hp, this.lastUserLoginDate, int? coins}) : 
     _hp = hp, 
     _coins = coins;
 
@@ -69,7 +71,7 @@ class UserInfo extends HiveObject {
       xp: xp ?? this.xp,
       level: level ?? this.level,
       hp: hp ?? this.hp,
-      lastPunishmentCheckDate: lastPunishmentCheckDate ?? this.lastPunishmentCheckDate,
+      lastUserLoginDate: lastPunishmentCheckDate ?? this.lastUserLoginDate,
       coins: coins ?? this.coins
     );
   }
