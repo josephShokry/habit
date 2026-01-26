@@ -8,14 +8,14 @@ void handleAppStartupAndResume(WidgetRef ref) {
   final now = DateTime.now();
   
   if (lastCheck == null) {
-    ref.read(userInfoProvider.notifier).setLastPunishmentCheckDate(now);
+    ref.read(userInfoProvider.notifier).setLastUserLoginDate(now);
     return;
   }
 
   _checkForMissedPunishments(ref, lastCheck, now);
   _giveFirstLaunchRewardIfApplicable(ref);
 
-  ref.read(userInfoProvider.notifier).setLastPunishmentCheckDate(now);
+  ref.read(userInfoProvider.notifier).setLastUserLoginDate(now);
 }
 
 void _checkForMissedPunishments(WidgetRef ref, DateTime lastCheck, DateTime now) {

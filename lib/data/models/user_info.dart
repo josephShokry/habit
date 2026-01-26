@@ -66,12 +66,12 @@ class UserInfo extends HiveObject {
     return copyWith(coins: coins - amount);
   }
 
-  UserInfo copyWith({int? xp, int? level, int? hp, DateTime? lastPunishmentCheckDate, int? coins}){
+  UserInfo copyWith({int? xp, int? level, int? hp, DateTime? lastUserLoginDate, int? coins}){
     return UserInfo(
       xp: xp ?? this.xp,
       level: level ?? this.level,
       hp: hp ?? this.hp,
-      lastUserLoginDate: lastPunishmentCheckDate ?? this.lastUserLoginDate,
+      lastUserLoginDate: lastUserLoginDate ?? this.lastUserLoginDate,
       coins: coins ?? this.coins
     );
   }
