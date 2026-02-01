@@ -13,6 +13,8 @@ class DayProgress {
     required this.date,
   });
 
+  bool get isCompleted => completedCount == totalCount;
+
   static DayProgress fromHabits(List<Habit> habits, DateTime date) {
     int completedCount = habits.where((habit) => habit.isCompletedForDate(date)).length;
     int totalCount = habits.length;
