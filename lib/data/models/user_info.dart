@@ -29,7 +29,6 @@ class UserInfo extends HiveObject {
   bool get isDead => hp == 0? true: false;
   int get xpRequiredForNextLevel => (level + 1) * _levelXpFactor;
   int get coins => _coins ?? 0;
-  bool get isFirstLaunch => !(DateTime.now().isSameDay(lastUserLoginDate!));
 
   UserInfo({this.xp = 0, this.level = 0, int? hp, this.lastUserLoginDate, int? coins}) : 
     _hp = hp, 

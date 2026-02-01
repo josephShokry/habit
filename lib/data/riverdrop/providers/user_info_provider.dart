@@ -56,8 +56,6 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
     state = updated;
     box.put('user_info', updated);
   }
-
-  
 }
 
 final userInfoProvider = StateNotifierProvider<UserInfoNotifier, UserInfo>((ref) {

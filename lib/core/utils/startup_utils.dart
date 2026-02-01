@@ -12,11 +12,18 @@ void handleAppStartupAndResume(WidgetRef ref) {
     return;
   }
 
-  _checkForMissedPunishments(ref, lastCheck, now);
-  _giveFirstLaunchRewardIfApplicable(ref);
-  _rewardForYesterdayCompletion(ref, now);
+  handleOnceDaily(ref);
 
   ref.read(userInfoProvider.notifier).setLastUserLoginDate(now);
+}
+
+void handleOnceDaily(WidgetRef ref) {
+  final lastCheck = ref.read(userInfoProvider).lastUserLoginDate!;
+  final now = DateTime.now();
+
+  _checkForMissedPunishments(ref, lastCheck, now);
+  _giveFirstLaunchReward(ref);
+  _rewardForYesterdayCompletion(ref, now);
 }
 
 void _checkForMissedPunishments(WidgetRef ref, DateTime lastCheck, DateTime now) {
@@ -30,12 +37,8 @@ void _checkForMissedPunishments(WidgetRef ref, DateTime lastCheck, DateTime now)
   ref.read(userInfoProvider.notifier).punishForMissedHabits(missedHabits);
 }
 
-void _giveFirstLaunchRewardIfApplicable(WidgetRef ref) {
-  final userInfo = ref.read(userInfoProvider);
-  
-  if (userInfo.isFirstLaunch) {
-    ref.read(userInfoProvider.notifier).giveFirstLaunchRewards();
-  }
+void _giveFirstLaunchReward(WidgetRef ref) {  
+  ref.read(userInfoProvider.notifier).giveFirstLaunchRewards();
 }
 
 void _rewardForYesterdayCompletion(WidgetRef ref, DateTime now) {
