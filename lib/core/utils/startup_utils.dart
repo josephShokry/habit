@@ -39,9 +39,7 @@ void _giveFirstLaunchRewardIfApplicable(WidgetRef ref) {
 }
 
 void _rewardForYesterdayCompletion(WidgetRef ref, DateTime now) {
-  // final yesterday = DateTime(now.year, now.month, now.day).subtract(const Duration(days: 1));
-  
-  final yesterday = DateTime.now();
+  final yesterday = DateTime(now.year, now.month, now.day).subtract(const Duration(days: 1));  
 
   if (ref.read(dayProgressFamilyProvider(yesterday)).isCompleted) {
     ref.read(userInfoProvider.notifier).giveDayProgressCompletionReward();
