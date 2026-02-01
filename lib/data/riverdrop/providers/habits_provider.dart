@@ -60,6 +60,7 @@ class HabitsNotifier extends StateNotifier<List<Habit>> {
 
   void updateHabit(int key, Habit habit) {
     _repository.updateHabit(key, habit);
+    //TODO: do we actually need to reload all habits here?
     _loadHabits();
   }
 
