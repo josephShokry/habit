@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:habit/utils/logger.dart';
+import 'package:habit/core/utils/logger.dart';
 import 'package:habit/data/models/day_progress.dart';
 import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/repositories/habits_repository.dart';
 import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
 import 'package:habit/data/riverdrop/providers/repositories_provider.dart';
-import 'package:habit/utils/date_utils.dart';
+import 'package:habit/core/utils/date_utils.dart';
 
 class HabitsNotifier extends StateNotifier<List<Habit>> {
   // Configuration: Grace period hour (habits from yesterday are editable until this hour)
@@ -66,18 +66,14 @@ class HabitsNotifier extends StateNotifier<List<Habit>> {
 
   bool isActiveForDate(DateTime date) {
     Duration dif = date.difference(DateTime.now());
-    Duration threshold = Duration(hours: -1 * (gracePeriodHour), days: -1);
-    if(dif > threshold && dif < Duration(hours: 0)) {
-      return true;
-    }
-
-    return false;
+    Duration threshold = Duration(hours: -1 * gracePeriodHour, days: -1);
+    return dif > threshold && dif < Duration.zero;
   }
 
   int countNumberOfMissedHabits(DateTime startDate, int numberOfPreviousDays){
     int total = 0;
     DateTime checkingDay = startDate;
-    for(int i = 1;i<=numberOfPreviousDays;i++){
+    for(int i = 1; i <= numberOfPreviousDays; i++){
       checkingDay = checkingDay.subtract(Duration(days: 1));
       total += _countNumberOfMissedHabitsForDay(checkingDay);
     }
@@ -86,15 +82,18 @@ class HabitsNotifier extends StateNotifier<List<Habit>> {
   
   int _countNumberOfMissedHabitsForDay(DateTime day) {
     int count = 0;
-
     for (final habit in state) {
-      bool old = !habit.createdAt.isAfter(day);
-      bool notComp = !habit.isCompletedForDate(day);
-      if (old && notComp) {
+      if (!habit.createdAt.isAfter(day) && !habit.isCompletedForDate(day)) {
         count++;
       }
     }
     return count;
+  }
+
+  @override
+  void dispose() {
+    _completionController.close();
+    super.dispose();
   }
 }
 
@@ -103,15 +102,23 @@ final habitsProvider = StateNotifierProvider<HabitsNotifier, List<Habit>>((ref) 
   return HabitsNotifier(repository);
 });
 
-final selectedDateHabitsProvider = Provider<List<Habit>>((ref) {
+// OPTIMIZATION 1: Use family provider to cache results per date
+final selectedDateHabitsProvider = Provider.family<List<Habit>, DateTime>((ref, date) {
   final allHabits = ref.watch(habitsProvider);
+  return allHabits.where((habit) => habit.createdAt.isBeforeOrSame(date)).toList();
+});
+
+final currentSelectedDateHabitsProvider = Provider<List<Habit>>((ref) {
   final selectedDate = ref.watch(calendarProvider);
-  final selectedDateHabits = allHabits.where((habit) => habit.createdAt.isBeforeOrSame(selectedDate)).toList();
-  return selectedDateHabits;
+  return ref.watch(selectedDateHabitsProvider(selectedDate));
+});
+
+final dayProgressFamilyProvider = Provider.family<DayProgress, DateTime>((ref, date) {
+  final habits = ref.watch(selectedDateHabitsProvider(date));
+  return DayProgress.fromHabits(habits, date);
 });
 
 final dayProgressProvider = Provider<DayProgress>((ref) {
-  final selectedDateHabits = ref.watch(selectedDateHabitsProvider);
-  final selectedDate = ref.read(calendarProvider);
-  return DayProgress.fromHabits(selectedDateHabits, selectedDate);
+  final selectedDate = ref.watch(calendarProvider);
+  return ref.watch(dayProgressFamilyProvider(selectedDate));
 });

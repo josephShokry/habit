@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:habit/data/models/habit_model.dart';
-import 'package:habit/utils/date_utils.dart';
+import 'package:habit/core/utils/date_utils.dart';
 
 extension HabitStatistics on Habit {
   int get numberOfCompletions => completionDates.length;

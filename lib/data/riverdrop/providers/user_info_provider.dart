@@ -12,19 +12,21 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
 
   void addXp(int amount) {
     final updated = state.addXp(amount);
-    state = updated;
-    box.put('user_info', updated);
+    _update(updated);
   }
 
   void _decreaseHp(int amount) {
     UserInfo updated = state.decreaseHp(amount);
     
     if (updated.isDead) {
-      updated = UserInfo(); // Reset to new user
+      updated = updated.copyWith(
+        xp:0, 
+        level:0, 
+        hp: UserInfo.maxHp
+      ); // Reset to new user
     }
     
-    state = updated;
-    box.put('user_info', updated);
+    _update(updated);
   }
 
   void punishForMissedHabits(int numberOfMissedHabits) {
@@ -32,8 +34,25 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
     _decreaseHp(totalAmount);
   }
 
-  void setLastPunishmentCheckDate(DateTime dateTime){
-    final updated = state.copyWith(lastPunishmentCheckDate: dateTime);
+  void setLastUserLoginDate(DateTime dateTime){
+    final updated = state.copyWith(lastUserLoginDate: dateTime);
+    _update(updated);
+  }
+
+  void giveFirstLaunchRewards() {
+    _addCoins(1);
+  }
+
+  void giveDayProgressCompletionReward() {
+    _addCoins(10);
+  }
+
+  void _addCoins(int amount){
+    UserInfo updated = state.addCoins(amount);
+    _update(updated);
+  }
+
+  void _update(UserInfo updated){
     state = updated;
     box.put('user_info', updated);
   }
@@ -42,19 +61,4 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
 final userInfoProvider = StateNotifierProvider<UserInfoNotifier, UserInfo>((ref) {
   final box = Hive.box<UserInfo>('user_info_box');
   return UserInfoNotifier(box);
-});
-
-final userXpProvider = Provider<int>((ref) {
-  final userInfo = ref.watch(userInfoProvider);
-  return userInfo.xp;
-});
-
-final userLevelProvider = Provider<int>((ref) {
-  final userInfo = ref.watch(userInfoProvider);
-  return userInfo.level;
-});
-
-final userHpProvider = Provider<int>((ref) {
-  final userInfo = ref.watch(userInfoProvider);
-  return userInfo.hp;
 });

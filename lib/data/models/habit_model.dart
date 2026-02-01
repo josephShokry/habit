@@ -1,5 +1,5 @@
 import 'package:hive/hive.dart';
-import 'package:habit/utils/date_utils.dart';
+import 'package:habit/core/utils/date_utils.dart';
 
 part 'habit_model.g.dart';
 

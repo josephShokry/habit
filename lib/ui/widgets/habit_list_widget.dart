@@ -8,7 +8,7 @@ class HabitListWidget extends ConsumerWidget {
   
   @override
   Widget build(BuildContext context, ref) {
-    final todayHabits = ref.watch(selectedDateHabitsProvider);
+    final todayHabits = ref.watch(currentSelectedDateHabitsProvider);
     
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),

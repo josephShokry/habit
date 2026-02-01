@@ -11,8 +11,8 @@ import 'package:habit/ui/widgets/add_habit_dialog.dart';
 import 'package:habit/ui/widgets/progress_card_widget.dart';
 import 'package:habit/l10n/app_localizations.dart';
 import 'package:habit/ui/widgets/habit_list_widget.dart';
-import 'package:habit/utils/date_utils.dart';
-import 'package:habit/utils/update_checker.dart';
+import 'package:habit/core/utils/date_utils.dart';
+import 'package:habit/core/utils/update_checker.dart';
 
 class HabitsPage extends ConsumerStatefulWidget {
 
