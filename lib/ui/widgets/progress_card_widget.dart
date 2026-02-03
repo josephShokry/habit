@@ -16,7 +16,6 @@ class ProgressCardWidget extends ConsumerWidget {
     final userXp = ref.watch(userInfoProvider.select((u) => u.xp));
     final userLevel = ref.watch(userInfoProvider.select((u) => u.level));
     final currentHp = ref.watch(userInfoProvider.select((u) => u.hp));
-    final userCoins = ref.watch(userInfoProvider.select((u) => u.coins));
     final totalXpForLevel = ref.watch(userInfoProvider.select((u) => u.xpRequiredForNextLevel));
 
     final maxHp = UserInfo.maxHp;
@@ -146,18 +145,6 @@ class ProgressCardWidget extends ConsumerWidget {
                 ),
               ),
               const Spacer(),
-              // Coins badge
-              BadgeWidget(
-                isDark: isDark, 
-                icon: Icon(
-                  Icons.monetization_on_rounded,
-                  size: 14,
-                  color: Colors.amber.shade700,
-                ), 
-                textContent: userCoins.toString(),
-              ),
-              
-              const SizedBox(width: 8),
               // Level badge
               BadgeWidget(
                 isDark: isDark, 

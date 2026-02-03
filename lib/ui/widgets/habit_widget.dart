@@ -72,10 +72,13 @@ class HabitWidget extends ConsumerWidget {
             children: [
               Opacity(
                 opacity: isActive ? 1.0 : 0.4,
-                child: Checkbox(
-                  value: isCompleted,
-                  onChanged: (value) => _handleCheckboxTap(context, ref, selectedDate, isActive),
-                  shape: const CircleBorder(),
+                child: Transform.scale(
+                  scale: 1.3,
+                  child: Checkbox(
+                    value: isCompleted,
+                    onChanged: (value) => _handleCheckboxTap(context, ref, selectedDate, isActive),
+                    shape: const CircleBorder(),
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
