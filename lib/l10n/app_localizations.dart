@@ -253,7 +253,7 @@ abstract class AppLocalizations {
   /// No description provided for @habits_completed_message.
   ///
   /// In en, this message translates to:
-  /// **'You completed all your habits for today. Keep up the great work!'**
+  /// **'You completed all your habits for today. Keep up the great work! Your coins will be ready to collect tomorrow.'**
   String get habits_completed_message;
 
   /// No description provided for @level_up.
