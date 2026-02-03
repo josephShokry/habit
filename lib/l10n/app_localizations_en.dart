@@ -98,7 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habits_completed_message =>
-      'You completed all your habits for today. Keep up the great work!';
+      'You completed all your habits for today. Keep up the great work! Your coins will be ready to collect tomorrow.';
 
   @override
   String get level_up => 'Level Up!';

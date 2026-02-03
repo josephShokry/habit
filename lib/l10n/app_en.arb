@@ -47,7 +47,7 @@
   "update": "Update",
   "snack_toggle_limit": "Habits can only be toggled today or yesterday before 6 AM",
   "all_done": "All Done!",
-  "habits_completed_message": "You completed all your habits for today. Keep up the great work!",
+  "habits_completed_message": "You completed all your habits for today. Keep up the great work! Your coins will be ready to collect tomorrow.",
   "level_up": "Level Up!",
   "level_up_message": "Your consistency is paying off. You're becoming better every day!",
   "level_value": "Level {level}",

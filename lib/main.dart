@@ -7,10 +7,10 @@ import 'package:habit/core/utils/startup_utils.dart';
 import 'package:habit/data/models/user_settings.dart';
 import 'package:habit/data/riverdrop/providers/user_settings_provider.dart';
 import 'package:habit/services/notification_service.dart';
+import 'package:habit/ui/pages/main_navigator.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:habit/data/models/habit_model.dart';
 import 'package:habit/data/models/user_info.dart';
-import 'package:habit/ui/pages/habits_page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:habit/l10n/app_localizations.dart';
 
@@ -89,7 +89,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       themeMode: ref.watch(themeModeProvider),      
       theme: lightTheme,      
       darkTheme: darkTheme,
-      home: HabitsPage(),
+      home: const MainNavigator(),
     );
   }
 }
