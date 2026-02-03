@@ -40,18 +40,33 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
   }
 
   void giveFirstLaunchRewards() {
-    _addCoins(1);
+    addCoins(1);
   }
 
   void giveDayProgressCompletionReward() {
-    _addCoins(10);
+    addCoins(10);
   }
 
-  void _addCoins(int amount){
+  void addCoins(int amount){
     UserInfo updated = state.addCoins(amount);
     _update(updated);
   }
 
+  void consumeCoins(int amount){
+    UserInfo updated = state.consumeCoins(amount);
+    _update(updated);
+  }
+
+  void restoreHealth(int hpRestore) {
+    UserInfo updated = state.restoreHealth(hpRestore);
+    _update(updated);
+  }
+
+  // void increaseMaxHealthBy(int hpIncrease) {
+  //   UserInfo updated = state.increaseMaxHealthBy(hpIncrease);
+  //   _update(updated);
+  // }
+  
   void _update(UserInfo updated){
     state = updated;
     box.put('user_info', updated);

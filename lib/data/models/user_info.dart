@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:habit/core/utils/date_utils.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 part 'user_info.g.dart';
@@ -57,12 +56,17 @@ class UserInfo extends HiveObject {
     return copyWith(coins: coins + amount);
   }
 
-  UserInfo subtractCoins(int amount){
+  UserInfo consumeCoins(int amount){
     if(amount > coins || amount < 0) {
       throw Exception("amount is negative or coins are not enough");
     }
     
     return copyWith(coins: coins - amount);
+  }
+
+  UserInfo restoreHealth(int hpRestore) {
+    int newHp = (hp + hpRestore).clamp(0, maxHp);
+    return copyWith(hp: newHp);
   }
 
   UserInfo copyWith({int? xp, int? level, int? hp, DateTime? lastUserLoginDate, int? coins}){
