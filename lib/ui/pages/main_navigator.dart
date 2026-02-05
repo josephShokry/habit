@@ -97,7 +97,7 @@ class _ModernBottomNavBar extends StatelessWidget {
       child: ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         child: BottomAppBar(
-          height: 55,
+          height: 60,
           padding: EdgeInsets.zero,
           notchMargin: 5,
           shape: const CircularNotchedRectangle(),
