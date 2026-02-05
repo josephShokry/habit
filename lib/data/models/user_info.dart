@@ -6,7 +6,6 @@ part 'user_info.g.dart';
 
 @HiveType(typeId: 1)
 class UserInfo extends HiveObject {
-  static const int maxHp = 100;
   static const int _levelXpFactor = 50; //amount of xp requirment increased between levels
 
   @HiveField(0)
@@ -24,12 +23,22 @@ class UserInfo extends HiveObject {
   @HiveField(4)
   int? _coins;
 
+  @HiveField(5, defaultValue: 100)
+  int maxHp = 100;
+
   int get hp => _hp ?? maxHp;
   bool get isDead => hp == 0? true: false;
   int get xpRequiredForNextLevel => (level + 1) * _levelXpFactor;
   int get coins => _coins ?? 0;
 
-  UserInfo({this.xp = 0, this.level = 0, int? hp, this.lastUserLoginDate, int? coins}) : 
+  UserInfo({
+    this.xp = 0,
+    this.level = 0,
+    int? hp,
+    this.lastUserLoginDate,
+    int? coins,
+    this.maxHp = 100
+  }) : 
     _hp = hp, 
     _coins = coins;
 
@@ -69,13 +78,18 @@ class UserInfo extends HiveObject {
     return copyWith(hp: newHp);
   }
 
-  UserInfo copyWith({int? xp, int? level, int? hp, DateTime? lastUserLoginDate, int? coins}){
+  UserInfo increaseMaxHpBy(int amount) {
+    return copyWith(maxHp: maxHp + amount);
+  }
+
+  UserInfo copyWith({int? xp, int? level, int? hp, DateTime? lastUserLoginDate, int? coins, int? maxHp}) {
     return UserInfo(
       xp: xp ?? this.xp,
       level: level ?? this.level,
       hp: hp ?? this.hp,
       lastUserLoginDate: lastUserLoginDate ?? this.lastUserLoginDate,
-      coins: coins ?? this.coins
+      coins: coins ?? this.coins,
+      maxHp: maxHp ?? this.maxHp,
     );
   }
 

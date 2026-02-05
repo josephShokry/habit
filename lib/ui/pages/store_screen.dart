@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:habit/core/utils/logger.dart';
 import 'package:habit/data/models/store/store_item.dart';
 import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
 import 'package:habit/data/models/store/store.dart';
@@ -50,6 +51,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
               ref.read(userInfoProvider.notifier).consumeCoins(item.price);
               
               item.applyEffect(ref);
+              logger.i('store_purchase: user purchased ${item.name} for ${item.price} coins');
               
               Navigator.pop(context);
               _showSnackBar('Successfully purchased ${item.name}!');
@@ -191,29 +193,48 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             ]
           ),
           
-          // Store Items Grid
+          // Store Items Grid - Adaptive
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
-            sliver: SliverGrid(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.75,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-              ),
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  final item = filteredItems[index];
-                  final canAfford = userCoins >= item.price;
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 100), // Extra bottom padding for navigation bar
+            sliver: SliverLayoutBuilder(
+              builder: (context, constraints) {
+                // Calculate number of columns based on screen width
+                final screenWidth = constraints.crossAxisExtent;
+                int crossAxisCount;
+                
+                if (screenWidth >= 600) {
+                  // Tablet or larger
+                  crossAxisCount = 3;
+                } else if (screenWidth >= 400) {
+                  // Large phones
+                  crossAxisCount = 2;
+                } else {
+                  // Small phones
+                  crossAxisCount = 2;
+                }
+                
+                return SliverGrid(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    childAspectRatio: 0.68, // Adjusted for better proportions
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                  ),
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final item = filteredItems[index];
+                      final canAfford = userCoins >= item.price;
 
-                  return _StoreItemCard(
-                    item: item,
-                    canAfford: canAfford,
-                    onPurchase: () => _purchaseItem(item),
-                  );
-                },
-                childCount: filteredItems.length,
-              ),
+                      return _StoreItemCard(
+                        item: item,
+                        canAfford: canAfford,
+                        onPurchase: () => _purchaseItem(item),
+                      );
+                    },
+                    childCount: filteredItems.length,
+                  ),
+                );
+              },
             ),
           ),
         ],
@@ -317,7 +338,7 @@ class _CoinInfoItem extends StatelessWidget {
   }
 }
 
-// Store Item Card Widget
+// Store Item Card Widget with Fixed Height
 class _StoreItemCard extends StatelessWidget {
   final StoreItem item;
   final bool canAfford;
@@ -332,88 +353,107 @@ class _StoreItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      clipBehavior: Clip.antiAlias,
       elevation: 2,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
       child: InkWell(
         onTap: canAfford ? onPurchase : null,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Icon
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: item.color.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  item.icon,
-                  color: item.color,
-                  size: 32,
-                ),
-              ),
-              const SizedBox(height: 12),
-              
-              // Name
-              Text(
-                item.name,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 4),
-              
-              // Description
-              Expanded(
-                child: Text(
-                  item.description,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .onSurface
-                            .withOpacity(0.6),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // Card content with fixed internal structure
+            return SizedBox(
+              height: constraints.maxHeight,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Icon - Fixed size
+                    Container(
+                      width: 56,
+                      height: 56,
+                      decoration: BoxDecoration(
+                        color: item.color.withOpacity(0.15),
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                      child: Icon(
+                        item.icon,
+                        color: item.color,
+                        size: 32,
+                      ),
+                    ),
+                    
+                    const SizedBox(height: 12),
+                    
+                    // Name - Fixed height for 2 lines
+                    SizedBox(
+                      height: 44,
+                      child: Text(
+                        item.name,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              height: 1.2,
+                            ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+
+                    const SizedBox(height: 4),
+
+                    // Description - Fixed height for 2 lines
+                    SizedBox(
+                      height: 32,
+                      child: Text(
+                        item.description,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withOpacity(0.6),
+                              height: 1.3,
+                            ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  
+                    // Spacer to push button to bottom
+                    const Spacer(),
+                    
+                    // Price button - Fixed height
+                    SizedBox(
+                      width: double.infinity,
+                      height: 36,
+                      child: FilledButton.icon(
+                        onPressed: canAfford ? onPurchase : null,
+                        icon: Icon(
+                          Icons.monetization_on,
+                          size: 16,
+                          color: canAfford ? Colors.amber[300] : null,
+                        ),
+                        label: Text('${item.price}'),
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                          backgroundColor: canAfford
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.surfaceContainerHighest,
+                          foregroundColor: canAfford
+                              ? Theme.of(context).colorScheme.onPrimary
+                              : Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withOpacity(0.38),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 12),
-              
-              // Price button
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: canAfford ? onPurchase : null,
-                  icon: Icon(
-                    Icons.monetization_on,
-                    size: 16,
-                    color: canAfford ? Colors.amber[300] : null,
-                  ),
-                  label: Text('${item.price}'),
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    backgroundColor: canAfford
-                        ? Theme.of(context).colorScheme.primary
-                        : Theme.of(context).colorScheme.surfaceContainerHighest,
-                    foregroundColor: canAfford
-                        ? Theme.of(context).colorScheme.onPrimary
-                        : Theme.of(context)
-                            .colorScheme
-                            .onSurface
-                            .withOpacity(0.38),
-                  ),
-                ),
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
