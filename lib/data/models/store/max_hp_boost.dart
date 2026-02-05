@@ -20,6 +20,6 @@ class MaxHpBoost extends StoreItem {
   
   @override
   void applyEffect(WidgetRef ref) {
-    // ref.read(userInfoProvider.notifier).increaseMaxHealthBy(hpIncrease);
+    ref.read(userInfoProvider.notifier).increaseMaxHpthBy(hpIncrease);
   }
 }

@@ -22,7 +22,7 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
       updated = updated.copyWith(
         xp:0, 
         level:0, 
-        hp: UserInfo.maxHp
+        hp: state.maxHp
       ); // Reset to new user
     }
     
@@ -62,10 +62,10 @@ class UserInfoNotifier extends StateNotifier<UserInfo> {
     _update(updated);
   }
 
-  // void increaseMaxHealthBy(int hpIncrease) {
-  //   UserInfo updated = state.increaseMaxHealthBy(hpIncrease);
-  //   _update(updated);
-  // }
+  void increaseMaxHpthBy(int amount) {
+    UserInfo updated = state.increaseMaxHpBy(amount);
+    _update(updated);
+  }
   
   void _update(UserInfo updated){
     state = updated;
