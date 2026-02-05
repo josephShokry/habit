@@ -35,7 +35,7 @@ void main() {
       int numberOfMissedHabits = 3;
       int expectedDecrease = numberOfMissedHabits * UserInfoNotifier.missedHabitHpPunishmentValue;
       notifier.punishForMissedHabits(numberOfMissedHabits);
-      expect(notifier.state.hp, UserInfo.maxHp - expectedDecrease);
+      expect(notifier.state.hp, notifier.state.maxHp - expectedDecrease);
     });
   });
 }

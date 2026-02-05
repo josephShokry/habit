@@ -20,6 +20,7 @@ class UserInfoAdapter extends TypeAdapter<UserInfo> {
       xp: fields[0] as int,
       level: fields[1] as int,
       lastUserLoginDate: fields[3] as DateTime?,
+      maxHp: fields[5] == null ? 100 : fields[5] as int,
     )
       .._hp = fields[2] as int?
       .._coins = fields[4] as int?;
@@ -28,7 +29,7 @@ class UserInfoAdapter extends TypeAdapter<UserInfo> {
   @override
   void write(BinaryWriter writer, UserInfo obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj.xp)
       ..writeByte(1)
@@ -38,7 +39,9 @@ class UserInfoAdapter extends TypeAdapter<UserInfo> {
       ..writeByte(3)
       ..write(obj.lastUserLoginDate)
       ..writeByte(4)
-      ..write(obj._coins);
+      ..write(obj._coins)
+      ..writeByte(5)
+      ..write(obj.maxHp);
   }
 
   @override
