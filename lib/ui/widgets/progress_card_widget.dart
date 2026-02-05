@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:habit/data/models/day_progress.dart';
-import 'package:habit/data/models/user_info.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
 import 'package:habit/ui/widgets/bar_widget.dart';
@@ -17,8 +16,8 @@ class ProgressCardWidget extends ConsumerWidget {
     final userLevel = ref.watch(userInfoProvider.select((u) => u.level));
     final currentHp = ref.watch(userInfoProvider.select((u) => u.hp));
     final totalXpForLevel = ref.watch(userInfoProvider.select((u) => u.xpRequiredForNextLevel));
+    final maxHp = ref.watch(userInfoProvider.select((u) => u.maxHp));
 
-    final maxHp = UserInfo.maxHp;
     
     final isDark = Theme.of(context).brightness == Brightness.dark;
     
