@@ -64,6 +64,18 @@ class HabitsNotifier extends StateNotifier<List<Habit>> {
     _loadHabits();
   }
 
+  void archiveHabit(int key) {
+    final habit = getHabitByKey(key);
+    habit.archive();
+    updateHabit(key, habit);
+  }
+
+  void unarchiveHabit(int key) {
+    final habit = getHabitByKey(key);
+    habit.unarchive();
+    updateHabit(key, habit);
+  }
+
   bool isActiveForDate(DateTime date) {
     Duration dif = date.difference(DateTime.now());
     Duration threshold = Duration(hours: -1 * gracePeriodHour, days: -1);
@@ -105,12 +117,12 @@ final habitsProvider = StateNotifierProvider<HabitsNotifier, List<Habit>>((ref) 
 // OPTIMIZATION 1: Use family provider to cache results per date
 final selectedDateActiveHabitsProvider = Provider.family<List<Habit>, DateTime>((ref, date) {
   final allHabits = ref.watch(habitsProvider);
-  return allHabits.where((habit) => habit.createdAt.isBeforeOrSame(date) && habit.isActive).toList();
+  return allHabits.where((habit) => habit.createdAt.isBeforeOrSame(date) && !habit.isArchived).toList();
 });
 
 final archivedHabitsProvider = Provider<List<Habit>>((ref) {
   final allHabits = ref.watch(habitsProvider);
-  return allHabits.where((habit) => !habit.isActive).toList();
+  return allHabits.where((habit) => habit.isArchived).toList();
 });
 
 final currentSelectedDateHabitsProvider = Provider<List<Habit>>((ref) {

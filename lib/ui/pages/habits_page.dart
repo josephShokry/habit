@@ -23,6 +23,7 @@ class HabitsPage extends ConsumerStatefulWidget {
 
 class _HabitsPageState extends ConsumerState<HabitsPage> {
   StreamSubscription<bool>? _habitCompletionSub;
+  bool _showArchived = false;
 
   @override
   void initState() {
@@ -105,18 +106,30 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
 
                   const SizedBox(height: 22),
 
-                  // Section Header
-                  Text(
-                    AppLocalizations.of(context)!.habits,
-                    style: Theme.of(context).textTheme.titleLarge,
+                  // Section Header with Archive Toggle
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        _showArchived ? 'Archived' : AppLocalizations.of(context)!.habits,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      IconButton(
+                        icon: Icon(
+                          _showArchived ? Icons.list_rounded : Icons.archive_outlined,
+                          color: Colors.grey[600],
+                        ),
+                        onPressed: () => setState(() => _showArchived = !_showArchived),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
           ),
 
-          // Habit List
-          HabitListWidget(),
+          // Habit List (active or archived based on _showArchived)
+          HabitListWidget(showArchived: _showArchived),
         ],
       ),
     );
