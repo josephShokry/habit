@@ -103,18 +103,23 @@ final habitsProvider = StateNotifierProvider<HabitsNotifier, List<Habit>>((ref) 
 });
 
 // OPTIMIZATION 1: Use family provider to cache results per date
-final selectedDateHabitsProvider = Provider.family<List<Habit>, DateTime>((ref, date) {
+final selectedDateActiveHabitsProvider = Provider.family<List<Habit>, DateTime>((ref, date) {
   final allHabits = ref.watch(habitsProvider);
-  return allHabits.where((habit) => habit.createdAt.isBeforeOrSame(date)).toList();
+  return allHabits.where((habit) => habit.createdAt.isBeforeOrSame(date) && habit.isActive).toList();
+});
+
+final archivedHabitsProvider = Provider<List<Habit>>((ref) {
+  final allHabits = ref.watch(habitsProvider);
+  return allHabits.where((habit) => !habit.isActive).toList();
 });
 
 final currentSelectedDateHabitsProvider = Provider<List<Habit>>((ref) {
   final selectedDate = ref.watch(calendarProvider);
-  return ref.watch(selectedDateHabitsProvider(selectedDate));
+  return ref.watch(selectedDateActiveHabitsProvider(selectedDate));
 });
 
 final dayProgressFamilyProvider = Provider.family<DayProgress, DateTime>((ref, date) {
-  final habits = ref.watch(selectedDateHabitsProvider(date));
+  final habits = ref.watch(selectedDateActiveHabitsProvider(date));
   return DayProgress.fromHabits(habits, date);
 });
 
