@@ -128,8 +128,11 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
             ),
           ),
 
-          // Habit List (active or archived based on _showArchived)
-          HabitListWidget(showArchived: _showArchived),
+          HabitListWidget(
+            habitsListProvider: _showArchived
+                ? archivedHabitsProvider
+                : currentSelectedDateHabitsProvider,
+          ),
         ],
       ),
     );

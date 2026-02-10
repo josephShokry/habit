@@ -59,7 +59,7 @@ class Habit extends HiveObject{
     return 'Habit{title: $title, createdAt: $createdAt, isArchived: $isArchived}';
   }
 
-  Habit copyWith({String? title, bool? isActive, bool? isArchived}) {
+  Habit copyWith({String? title, bool? isArchived}) {
     final newHabit = Habit(title ?? this.title, createdAt: createdAt, isArchived: isArchived ?? this.isArchived);
     newHabit.completionDates.addAll(completionDates);
     return newHabit;
