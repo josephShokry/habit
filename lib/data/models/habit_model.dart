@@ -15,14 +15,19 @@ class Habit extends HiveObject{
   @HiveField(2)
   final DateTime createdAt;
 
-  Habit(this.title, {List<DateTime>? completionDates, DateTime? createdAt}) : 
+  @HiveField(3, defaultValue: false)
+  bool isArchived;
+
+  Habit(this.title, {List<DateTime>? completionDates, DateTime? createdAt, bool? isArchived}) : 
     completionDates = completionDates ?? [],
-    createdAt = createdAt ?? DateTime.now().dateOnly;
+    createdAt = createdAt ?? DateTime.now().dateOnly,
+    isArchived = isArchived ?? false;
 
     Habit._hive(
       this.title,
       List<DateTime>? completionDates,
       DateTime? createdAt,
+      this.isArchived
     )   : completionDates = completionDates ?? [],
           createdAt = createdAt ?? DateTime.now().dateOnly;
 
@@ -41,13 +46,21 @@ class Habit extends HiveObject{
     return completionDates.contains(date.dateOnly);
   }
 
-  @override
-  String toString() {
-    return 'Habit{title: $title, createdAt: $createdAt}';
+  void archive() {
+    isArchived = true;
   }
 
-  Habit copyWith({String? title}) {
-    final newHabit = Habit(title ?? this.title, createdAt: createdAt);
+  void unarchive() {
+    isArchived = false;
+  }
+
+  @override
+  String toString() {
+    return 'Habit{title: $title, createdAt: $createdAt, isArchived: $isArchived}';
+  }
+
+  Habit copyWith({String? title, bool? isArchived}) {
+    final newHabit = Habit(title ?? this.title, createdAt: createdAt, isArchived: isArchived ?? this.isArchived);
     newHabit.completionDates.addAll(completionDates);
     return newHabit;
   }
