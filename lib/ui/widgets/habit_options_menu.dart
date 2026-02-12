@@ -64,7 +64,7 @@ class HabitOptionsMenu extends ConsumerWidget {
                   SnackBar(
                     content: Text('${habit.title} unarchived'),
                     behavior: SnackBarBehavior.floating,
-                    duration: const Duration(seconds: 1),
+                    duration: const Duration(seconds: 4),
                   ),
                 );
               },
