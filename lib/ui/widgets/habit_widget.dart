@@ -61,7 +61,7 @@ class HabitWidget extends ConsumerWidget {
             ],
           ),
           behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 2),
+          duration: const Duration(seconds: 4),
           backgroundColor: Colors.grey[700],
         ),
       );
@@ -76,7 +76,7 @@ class HabitWidget extends ConsumerWidget {
 
     final habitCard = Card(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.fromLTRB(22, 4, 10, 4),
         child: Row(
           children: [
             Expanded(
@@ -132,7 +132,9 @@ class HabitWidget extends ConsumerWidget {
       confirmDismiss: (direction) async => true,
       onDismissed: (direction) {
         ref.read(habitsProvider.notifier).archiveHabit(habit.key);
-        ScaffoldMessenger.of(context).showSnackBar(
+        final messenger = ScaffoldMessenger.of(context);
+        
+        messenger.showSnackBar(
           SnackBar(
             content: Text('${habit.title} archived'),
             action: SnackBarAction(
@@ -140,9 +142,12 @@ class HabitWidget extends ConsumerWidget {
               onPressed: () => ref.read(habitsProvider.notifier).unarchiveHabit(habit.key),
             ),
             behavior: SnackBarBehavior.floating,
-            duration: const Duration(seconds: 2),
           ),
         );
+
+        Future.delayed(const Duration(seconds: 4), () {
+          messenger.hideCurrentSnackBar();
+        });
       },
       child: gestureWidget,
     );

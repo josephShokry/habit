@@ -38,7 +38,7 @@ class HabitListWidget extends ConsumerWidget {
           (context, index) {
             final habit = habitsList[index];
             return Padding(
-              padding: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.only(bottom: 2),
               child: HabitWidget(
                 habit: habit,
                 index: index,
