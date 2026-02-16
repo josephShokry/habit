@@ -28,7 +28,7 @@ class UpdateChecker {
 
       // 3️⃣ Compare versions
       if (_isNewer(latestVersion, currentVersion)) {
-        final newFeatures = data['new'] ?? [];
+        final newFeatures = collectNewUpdates(data: data, currentVersion: currentVersion);
         _showDialog(context, downloadUrl, newFeatures);
       }
     } catch (_) {
@@ -49,45 +49,106 @@ class UpdateChecker {
     return false;
   }
 
-  static void _showDialog(BuildContext context, String url, List<dynamic> newFeatures) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.updateAvailableTitle),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              Text(AppLocalizations.of(context)!.updateAvailableMessage),
-              const SizedBox(height: 12),
-              ...newFeatures.map((feature) => Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text("• ", style: TextStyle(fontSize: 16)),
-                  Expanded(child: Text(feature, style: const TextStyle(fontSize: 16))),
-                ],
-              )),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(AppLocalizations.of(context)!.later),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              final uri = Uri.parse(url);
-              if (await canLaunchUrl(uri)) {
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
-              }
-            },
-            child: Text(AppLocalizations.of(context)!.update),
+static void _showDialog(BuildContext context, String url, List<dynamic> newFeatures) {
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => AlertDialog(
+      title: Row(
+        children: [
+          const Text("🎉 "),
+          Expanded(
+            child: Text(AppLocalizations.of(context)!.updateAvailableTitle),
           ),
         ],
       ),
-    );
+      content: SizedBox(
+        width: double.maxFinite,
+        height: 380, // Fixed height
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(AppLocalizations.of(context)!.updateAvailableMessage),
+            const SizedBox(height: 16),
+            const Text(
+              "✨ What's New:",
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            // Scrollable features with fade indicator
+            Expanded(
+              child: Scrollbar(
+                thumbVisibility: true, // Always show scrollbar
+                child: ListView.builder(
+                  itemCount: newFeatures.length,
+                  itemBuilder: (context, index) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8, right: 8),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text("• ", style: TextStyle(fontSize: 16)),
+                        Expanded(
+                          child: Text(
+                            newFeatures[index],
+                            style: const TextStyle(fontSize: 16),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(AppLocalizations.of(context)!.later),
+        ),
+        ElevatedButton(
+          onPressed: () async {
+            final uri = Uri.parse(url);
+            if (await canLaunchUrl(uri)) {
+              await launchUrl(uri, mode: LaunchMode.externalApplication);
+            }
+          },
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(AppLocalizations.of(context)!.update),
+              const SizedBox(width: 4),
+              const Text("🚀"),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+  static List<String> collectNewUpdates({ required Map<String, dynamic> data, required String currentVersion }) {
+    final List<String> result = [];
+    final updateBlock = data['updates'] ?? {};
+
+    updateBlock.forEach((version, features) {
+      if (_isVersionGreater(version, currentVersion)) {
+        result.addAll(List<String>.from(features));
+      }
+    });
+
+    return result;
+  }
+  
+  static bool _isVersionGreater(String v1, String v2) {
+    final a = v1.split('.').map(int.parse).toList();
+    final b = v2.split('.').map(int.parse).toList();
+
+    for (int i = 0; i < a.length; i++) {
+      if (a[i] > b[i]) return true;
+      if (a[i] < b[i]) return false;
+    }
+    return false;
   }
 }
