@@ -6,7 +6,7 @@ import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
 void handleAppStartupAndResume(WidgetRef ref) {
   final DateTime? lastCheck = ref.read(userInfoProvider).lastUserLoginDate;
   final now = DateTime.now();
-  
+
   if (lastCheck == null || lastCheck.countOfCheckPoints(now) == 0) {
     ref.read(userInfoProvider.notifier).setLastUserLoginDate(now);
     return;
