@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:habit/core/utils/date_utils.dart';
 import 'package:habit/core/utils/logger.dart';
 import 'package:habit/data/models/day_progress.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
@@ -32,7 +33,7 @@ class CelebrationListeners {
   
   static void _listenToDayProgress(BuildContext context, WidgetRef ref) {
     ref.listen<DayProgress>(dayProgressProvider, (previous, next) {
-      if(previous == null || previous.date != next.date || previous.progress == 1 || next.progress < 1) return;
+      if(previous == null || previous.date != next.date || previous.progress == 1 || next.progress < 1 || !next.date.isActive()) return;
       logger.i("Day_completed: the day progress has changed");
       
       showDialog(

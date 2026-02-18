@@ -1,4 +1,5 @@
 extension HDateTime on DateTime {
+  static const int gracePeriodHour = 6; // 6 AM
 
   String get monthName => _getMonthName(month);
   DateTime get dateOnly => DateTime(year, month, day);
@@ -15,6 +16,12 @@ extension HDateTime on DateTime {
 
   bool isBeforeOrSame(DateTime dateTime){
     return !isAfter(dateTime);
+  }
+
+  bool isActive() {
+    Duration dif = difference(DateTime.now());
+    Duration threshold = Duration(hours: -1 * gracePeriodHour, days: -1);
+    return dif > threshold && dif < Duration.zero;
   }
 
   int countOfCheckPoints(DateTime end, {int checkpointHour = 6}) {
