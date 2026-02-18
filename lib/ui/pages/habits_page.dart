@@ -22,7 +22,7 @@ class HabitsPage extends ConsumerStatefulWidget {
 }
 
 class _HabitsPageState extends ConsumerState<HabitsPage> {
-  StreamSubscription<bool>? _habitCompletionSub;
+  StreamSubscription<int>? _habitCompletionSub;
   bool _showArchived = false;
 
   @override
@@ -31,12 +31,8 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
     UpdateChecker.check(context);
     final habitsNotifier = ref.read(habitsProvider.notifier);
     final userNotifier = ref.read(userInfoProvider.notifier);
-    _habitCompletionSub = habitsNotifier.completionEvents.listen((event) {
-      if (event) {
-        userNotifier.addXp(5);
-      } else {
-        userNotifier.addXp(-5);
-      }
+    _habitCompletionSub = habitsNotifier.completionEvents.listen((xpAmount) {
+        userNotifier.addXp(xpAmount);
     });
   }
 

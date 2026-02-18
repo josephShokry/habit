@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:habit/core/utils/date_utils.dart';
 import 'package:habit/core/utils/logger.dart';
 import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
-import 'package:habit/l10n/app_localizations.dart';
 import 'package:habit/ui/styles/habit_text_style.dart';
 import 'package:habit/ui/widgets/habit_widget.dart';
 
@@ -14,38 +14,19 @@ class ActiveHabitWidget extends AbstractHabitWidget {
     required super.index,
   });
 
-  void _handleCheckboxTap(BuildContext context, WidgetRef ref, DateTime selectedDate, bool isActive) {
-    if (isActive) {
-      ref.read(habitsProvider.notifier).toggleHabitCompletionState(
-        habit.key!,
-        selectedDate,
-      );
-      logger.i("Habit_toggle: a habbit is toggled!");
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Row(
-            children: [
-              Icon(Icons.lock_clock, color: Colors.white70, size: 20),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(AppLocalizations.of(context)!.snack_toggle_limit),
-              ),
-            ],
-          ),
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 4),
-          backgroundColor: Colors.grey[700],
-        ),
-      );
-    }
+  void _handleCheckboxTap(WidgetRef ref, DateTime selectedDate) {
+    ref.read(habitsProvider.notifier).toggleHabitCompletionState(
+      habit.key!,
+      selectedDate,
+    );
+    logger.i("Habit_toggle: a habbit is toggled!");
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedDate = ref.watch(calendarProvider.notifier).selectedDate;
     final isCompleted = habit.isCompletedForDate(selectedDate);
-    final isActive = ref.read(habitsProvider.notifier).isActiveForDate(selectedDate);
+    final isActive = selectedDate.isActive();
 
     final habitCard = Card(
       child: Padding(
@@ -54,7 +35,7 @@ class ActiveHabitWidget extends AbstractHabitWidget {
           children: [
             Expanded(
               child: Opacity(
-                opacity: isActive ? 1.0 : 0.4,
+                opacity: isActive ? 1.0 : 0.8,
                 child: Text(
                   habit.title,
                   style: Theme.of(context).textTheme.habitTitle(
@@ -66,12 +47,12 @@ class ActiveHabitWidget extends AbstractHabitWidget {
             ),
             const SizedBox(width: 12),
             Opacity(
-              opacity: isActive ? 1.0 : 0.4,
+              opacity: isActive ? 1.0 : 0.8,
               child: Transform.scale(
                 scale: 1.3,
                 child: Checkbox(
                   value: isCompleted,
-                  onChanged: (value) => _handleCheckboxTap(context, ref, selectedDate, isActive),
+                  onChanged: (value) => _handleCheckboxTap(ref, selectedDate),
                   shape: const CircleBorder(),
                 ),
               ),
