@@ -11,11 +11,10 @@ import 'package:habit/core/utils/date_utils.dart';
 
 class HabitsNotifier extends StateNotifier<List<Habit>> {
   // Configuration: Grace period hour (habits from yesterday are editable until this hour)
-  static const int gracePeriodHour = 6; // 6 AM
   final HabitsRepository _repository;
 
-  final _completionController = StreamController<bool>.broadcast();
-  Stream<bool> get completionEvents => _completionController.stream;
+  final _completionController = StreamController<int>.broadcast();
+  Stream<int> get completionEvents => _completionController.stream;
 
   HabitsNotifier(this._repository) : super([]) {
     _loadHabits();
@@ -41,20 +40,21 @@ class HabitsNotifier extends StateNotifier<List<Habit>> {
   }
 
   bool toggleHabitCompletionState(int key, DateTime date) {
-    if(!isActiveForDate(date)) return false;
-
     final habit = getHabitByKey(key);
-    bool state;
+    int xpAmount;
     if (habit.isCompletedForDate(date)) {
       habit.uncompleteHabitForDate(date);
-      state = false;
+      xpAmount = -5;
     } else {
       habit.completeHabitForDate(date);
-      state = true;
+      xpAmount = 5;
     }
     
     updateHabit(key, habit);
-    _completionController.add(state);
+    if(date.isActive()) {
+      _completionController.add(xpAmount);
+    }
+
     return true;
   }
 
@@ -74,12 +74,6 @@ class HabitsNotifier extends StateNotifier<List<Habit>> {
     final habit = getHabitByKey(key);
     habit.unarchive();
     updateHabit(key, habit);
-  }
-
-  bool isActiveForDate(DateTime date) {
-    Duration dif = date.difference(DateTime.now());
-    Duration threshold = Duration(hours: -1 * gracePeriodHour, days: -1);
-    return dif > threshold && dif < Duration.zero;
   }
 
   int countNumberOfMissedHabits(DateTime startDate, int numberOfPreviousDays){
