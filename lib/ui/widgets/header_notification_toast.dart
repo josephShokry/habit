@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 
-class CoinToast extends StatelessWidget {
-  final int coins;
+typedef NotificationToastData = ({
+  Icon icon,
+  int value,
+  String type,
+});
 
-  const CoinToast({super.key, required this.coins});
+class HeaderNotificationToast extends StatelessWidget {
+  final NotificationToastData notificationToastData;
+
+  const HeaderNotificationToast({super.key, required this.notificationToastData});
 
   @override
   Widget build(BuildContext context) {
@@ -48,15 +54,11 @@ class CoinToast extends StatelessWidget {
                     : Colors.white.withValues(alpha: 0.5),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                Icons.monetization_on_rounded,
-                color: Colors.amber.shade700,
-                size: 18,
-              ),
+              child: notificationToastData.icon
             ),
             const SizedBox(width: 8),
             Text(
-              coins > 0? "+$coins" : "$coins",
+              notificationToastData.value > 0? "+${notificationToastData.value}" : "${notificationToastData.value}",
               style: theme.textTheme.labelLarge?.copyWith(
                 color: colorScheme.onPrimaryContainer,
                 fontWeight: FontWeight.w900,
@@ -66,7 +68,7 @@ class CoinToast extends StatelessWidget {
             ),
             const SizedBox(width: 4),
             Text(
-              "coins",
+              notificationToastData.type,
               style: theme.textTheme.labelMedium?.copyWith(
                 color: colorScheme.onPrimaryContainer.withValues(alpha: 0.75),
                 fontWeight: FontWeight.w500,
@@ -77,4 +79,36 @@ class CoinToast extends StatelessWidget {
       ),
     );
   }
+}
+
+class CoinNotificationToast extends HeaderNotificationToast {
+  final int value;
+  CoinNotificationToast({super.key, required this.value})
+  :super(
+    notificationToastData: (
+      icon: Icon(
+        Icons.monetization_on_rounded,
+        color: Colors.amber.shade700,
+        size: 18,
+      ),
+      value: value,
+      type: "Coins",
+    )
+  );
+}
+
+class XpNotificationToast extends HeaderNotificationToast {
+  final int value;
+  XpNotificationToast({super.key, required this.value})
+  :super(
+    notificationToastData: (
+      icon: Icon(
+        Icons.stars_rounded,
+        color: Colors.amber.shade400, 
+        size: 18,
+      ),
+      value: value,
+      type: "XP",
+    )
+  );
 }
