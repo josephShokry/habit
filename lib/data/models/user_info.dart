@@ -43,7 +43,7 @@ class UserInfo extends HiveObject {
     _coins = coins;
 
   UserInfo addXp(int amount) {
-    int totalXp = _currentTotalXp() + amount;
+    int totalXp = currentTotalXp() + amount;
     var (newLevel, newXp) = _splitToLevelAndXp(totalXp);
 
     return copyWith(
@@ -82,6 +82,10 @@ class UserInfo extends HiveObject {
     return copyWith(maxHp: maxHp + amount);
   }
 
+  int currentTotalXp(){
+    return _totalXpToReachLevel(level) + xp;
+  }
+
   UserInfo copyWith({int? xp, int? level, int? hp, DateTime? lastUserLoginDate, int? coins, int? maxHp}) {
     return UserInfo(
       xp: xp ?? this.xp,
@@ -91,10 +95,6 @@ class UserInfo extends HiveObject {
       coins: coins ?? this.coins,
       maxHp: maxHp ?? this.maxHp,
     );
-  }
-
-  int _currentTotalXp(){
-    return _totalXpToReachLevel(level) + xp;
   }
 
   int _totalXpToReachLevel(int level){

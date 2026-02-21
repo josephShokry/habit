@@ -87,13 +87,11 @@ class HabitsNotifier extends StateNotifier<List<Habit>> {
   }
   
   int _countNumberOfMissedHabitsForDay(DateTime day) {
-    int count = 0;
-    for (final habit in state) {
-      if (!habit.createdAt.isAfter(day) && !habit.isCompletedForDate(day)) {
-        count++;
-      }
-    }
-    return count;
+    return state.where((habit) {
+      return !habit.createdAt.isAfter(day) && 
+             !habit.isCompletedForDate(day) && 
+             !habit.isArchived;
+    }).length;
   }
 
   @override
