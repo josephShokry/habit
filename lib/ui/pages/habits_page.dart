@@ -3,12 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:habit/data/riverdrop/listeners/celebration_listeners.dart';
+import 'package:habit/data/riverdrop/providers/calendar_provider.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/data/riverdrop/providers/user_info_provider.dart';
-import 'package:habit/ui/widgets/habit_day_selector_widget.dart';
 import 'package:habit/ui/widgets/progress_card_widget.dart';
 import 'package:habit/l10n/app_localizations.dart';
 import 'package:habit/ui/widgets/habit_list_widget.dart';
+import 'package:habit/core/utils/date_utils.dart';
 import 'package:habit/core/utils/update_checker.dart';
 import 'package:habit/ui/widgets/screens_header_widget.dart';
 
@@ -43,6 +44,9 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final date = ref.watch(calendarProvider);
+    String fullDate = "${date.day} ${date.monthName}, ${date.year}";
+
     CelebrationListeners.setupListeners(context, ref);
 
     return Scaffold(
@@ -53,7 +57,36 @@ class _HabitsPageState extends ConsumerState<HabitsPage> {
             ref: ref, 
             screenTitle: AppLocalizations.of(context)!.appTitle, 
             children: [ 
-              HabitDaySelectorWidget(ref: ref),   
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    icon: Icon(
+                      Icons.chevron_left_rounded,
+                      color: Colors.white70,
+                    ),
+                    onPressed: () => ref.read(calendarProvider.notifier).goToPreviousDay(),
+                  ),
+                  Text(
+                    fullDate,
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  Visibility(
+                    visible: ref.read(calendarProvider).isBefore(HDateTime.today),
+                    maintainSize: true,
+                    maintainAnimation: true,
+                    maintainState: true,
+                    child: IconButton(
+                      icon: const Icon(Icons.chevron_right_rounded, color: Colors.white70),
+                      onPressed: () => ref.read(calendarProvider.notifier).goToNextDay(),
+                    ),
+                  ),
+                ],
+              ),   
             ]     
           ),
           

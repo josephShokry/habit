@@ -25,10 +25,6 @@ class CalendarNotifier extends StateNotifier<DateTime> {
     final now = DateTime.now();
     return state.isSameDay(now);
   }
-
-  void goToToday() {
-    setSelectedDate(DateTime.now());
-  }
 }
 
 final calendarProvider = StateNotifierProvider<CalendarNotifier, DateTime>((ref) {

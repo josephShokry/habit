@@ -27,7 +27,7 @@ class ScreensHeaderWidgetState extends ConsumerState<ScreensHeaderWidget>
   static const _expandedHeight = 140.0;
   static const _animationDuration = Duration(milliseconds: 400);
   static const _toastDisplayDuration = Duration(seconds: 2);
-  static const _contentPadding = EdgeInsets.fromLTRB(24, 10, 24, 4);
+  static const _contentPadding = EdgeInsets.fromLTRB(24, 20, 24, 16);
 
   late final AnimationController _controller;
   late final Animation<double> _opacity;
