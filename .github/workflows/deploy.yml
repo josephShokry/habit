@@ -1,0 +1,44 @@
+name: Build Flutter APK and Deploy to habit-landing
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo X
+        uses: actions/checkout@v3
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.10.1'
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Rename APK
+        run: |
+          mv build/app/outputs/flutter-apk/app-release.apk habit.apk
+
+      - name: Clone habit-landing
+        run: |
+          git clone https://x-access-token:${{ secrets.HABIT_LANDING_REPO_TOKEN }}@github.com/josephShokry/habit-landing.git habit-landing
+
+      - name: Copy files to habit-landing
+        run: |
+          cp -f habit.apk habit-landing/public/
+          cp -f version.json habit-landing/public/
+
+      - name: Deploy habit-landing
+        run: |
+          cd habit-landing
+          npm install
+          npm run deploy
