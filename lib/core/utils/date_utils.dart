@@ -3,6 +3,7 @@ extension HDateTime on DateTime {
 
   String get monthName => _getMonthName(month);
   DateTime get dateOnly => DateTime(year, month, day);
+  DateTime get getDateOnlyWithGrace => subtract(Duration(hours: gracePeriodHour)).dateOnly;
   static DateTime get today => DateTime.now().dateOnly;
   
   String formateDateKey() {
