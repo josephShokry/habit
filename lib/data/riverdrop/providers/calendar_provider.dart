@@ -22,15 +22,14 @@ class CalendarNotifier extends StateNotifier<DateTime> {
   }
 
   bool isToday() {
-    final now = DateTime.now();
-    return state.isSameDay(now);
+    return state.isSameDay(HDateTime.nowWithGrace);
   }
 
   void goToToday() {
-    setSelectedDate(DateTime.now());
+    setSelectedDate(HDateTime.nowWithGrace);
   }
 }
 
 final calendarProvider = StateNotifierProvider<CalendarNotifier, DateTime>((ref) {
-  return CalendarNotifier(DateTime.now());
+  return CalendarNotifier(HDateTime.nowWithGrace);
 });

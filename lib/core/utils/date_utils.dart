@@ -5,6 +5,7 @@ extension HDateTime on DateTime {
   DateTime get dateOnly => DateTime(year, month, day);
   DateTime get getDateOnlyWithGrace => subtract(Duration(hours: gracePeriodHour)).dateOnly;
   static DateTime get today => DateTime.now().dateOnly;
+  static DateTime get nowWithGrace => DateTime.now().getDateOnlyWithGrace;
   
   String formateDateKey() {
     final normalized = DateTime(year, month, day);
