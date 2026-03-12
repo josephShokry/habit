@@ -30,7 +30,7 @@ void _checkForMissedPunishments(WidgetRef ref, DateTime lastCheck, DateTime now)
   final checkpointCount = lastCheck.countOfCheckPoints(now);
   
   final missedHabits = ref.read(habitsProvider.notifier).countNumberOfMissedHabits(
-    DateTime(now.year, now.month, now.day),
+    DateTime.now().getDateOnlyWithGrace,
     checkpointCount,
   );
   
