@@ -58,7 +58,7 @@ class HabitDaySelectorWidget extends StatelessWidget {
                     );
                   },
                 );
-                if (selectedDate != null && selectedDate != date) {
+                if (selectedDate != null && selectedDate != date && selectedDate.isBefore(HDateTime.today.add(Duration(days: 1)))) {
                   ref.read(calendarProvider.notifier).setSelectedDate(selectedDate);
                 }
               },
