@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:habit/ui/pages/groups_screen.dart';
 import 'package:habit/ui/pages/habits_page.dart';
 import 'package:habit/ui/pages/store_screen.dart';
 import 'package:habit/ui/widgets/add_habit_dialog.dart';
@@ -16,6 +17,7 @@ class _MainNavigatorState extends State<MainNavigator> {
   final List<Widget> _pages = const [
     HabitsPage(),
     StoreScreen(),
+    GroupsScreen(),
   ];
 
   void _showAddHabitDialog() {
@@ -116,12 +118,21 @@ class _ModernBottomNavBar extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 80), // Space for FAB
+              // Expanded(
+              //   child: _AnimatedNavBarItem(
+              //     icon: Icons.store_rounded,
+              //     label: 'Store',
+              //     isSelected: currentIndex == 1,
+              //     onTap: () => onTap(1),
+              //   ),
+              // ),
+              const SizedBox(width: 80), // Space for FAB
               Expanded(
                 child: _AnimatedNavBarItem(
-                  icon: Icons.store_rounded,
-                  label: 'Store',
-                  isSelected: currentIndex == 1,
-                  onTap: () => onTap(1),
+                  icon: Icons.group_rounded,
+                  label: 'Groups',
+                  isSelected: currentIndex == 2,
+                  onTap: () => onTap(2),
                 ),
               ),
             ],

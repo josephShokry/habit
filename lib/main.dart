@@ -4,6 +4,7 @@ import 'package:habit/core/themes/dark_theme.dart';
 import 'package:habit/core/themes/light_theme.dart';
 import 'package:habit/core/utils/logger.dart';
 import 'package:habit/core/utils/startup_utils.dart';
+import 'package:habit/data/models/habit/group_model.dart';
 import 'package:habit/data/models/user_settings.dart';
 import 'package:habit/data/riverdrop/providers/user_settings_provider.dart';
 import 'package:habit/services/notification_service.dart';
@@ -21,10 +22,12 @@ void main() async {
   Hive.registerAdapter(UserInfoAdapter());
   Hive.registerAdapter(HabitAdapter());
   Hive.registerAdapter(UserSettingsAdapter());
+  Hive.registerAdapter(GroupAdapter());
 
   await Hive.openBox<Habit>('tasks_box');
   await Hive.openBox<UserInfo>('user_info_box');
   await Hive.openBox<UserSettings>('user_settings_box');
+  await Hive.openBox<Group>('groups_box');
 
   await NotificationService.initNotifications();
   await NotificationService.scheduleDailyNotifications();
