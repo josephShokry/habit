@@ -24,6 +24,10 @@ class HabitsRepository {
     await _box.put(key, habit);
   }
 
+  int getHabitsCountByGroupId(String groupId) {
+    return _box.values.where((habit) => habit.groupId == groupId).length;
+  }
+
   Future<void> assignOrphanHabitsToGroup(String groupId) async {
     final orphanHabits = _box.values
         .where((habit) => habit.groupId == null)
