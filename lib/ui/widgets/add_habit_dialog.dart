@@ -42,7 +42,7 @@ class _AddHabitDialogState extends ConsumerState<HabitInfoDialog> {
       ref.read(habitsProvider.notifier).updateHabit(widget.habitToEdit!.key, updatedHabit);
     }
     else{
-      ref.read(habitsProvider.notifier).addHabit(Habit(_habitController.text.trim()));
+      ref.read(habitsProvider.notifier).addHabit(Habit(_habitController.text.trim(), null));
     }
       Navigator.of(context).pop();
   }

@@ -18,6 +18,7 @@ class HabitAdapter extends TypeAdapter<Habit> {
     };
     return Habit(
       fields[0] as String,
+      fields[4] as String?,
       completionDates: (fields[1] as List?)?.cast<DateTime>(),
       createdAt: fields[2] as DateTime?,
       isArchived: fields[3] == null ? false : fields[3] as bool?,
@@ -27,7 +28,7 @@ class HabitAdapter extends TypeAdapter<Habit> {
   @override
   void write(BinaryWriter writer, Habit obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.title)
       ..writeByte(1)
@@ -35,7 +36,9 @@ class HabitAdapter extends TypeAdapter<Habit> {
       ..writeByte(2)
       ..write(obj.createdAt)
       ..writeByte(3)
-      ..write(obj.isArchived);
+      ..write(obj.isArchived)
+      ..writeByte(4)
+      ..write(obj.groupId);
   }
 
   @override

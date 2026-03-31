@@ -4,7 +4,7 @@ import 'package:habit/data/models/habit_model.dart';
 
 class HabitsRepository {
   static const String _boxName = 'tasks_box';
-  
+
   Box<Habit> get _box => Hive.box<Habit>(_boxName);
 
   Future<void> addHabit(Habit habit) async {
@@ -22,5 +22,15 @@ class HabitsRepository {
 
   Future<void> updateHabit(int key, Habit habit) async {
     await _box.put(key, habit);
+  }
+
+  Future<void> assignOrphanHabitsToGroup(String groupId) async {
+    final orphanHabits = _box.values
+        .where((habit) => habit.groupId == null)
+        .toList();
+    for (final habit in orphanHabits) {
+      habit.groupId = groupId;
+      await habit.save();
+    }
   }
 }
