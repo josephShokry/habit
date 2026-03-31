@@ -23,13 +23,4 @@ class Group extends HiveObject{
     required this.ownerId,
     required this.isPrivate,
   });
-
-  static Group defaultGroup({required String ownerId}) {
-    return Group(
-      id: const Uuid().v4(),
-      name: "Default Group",
-      ownerId: ownerId,
-      isPrivate: true,
-    );
-  }
 }
