@@ -24,6 +24,11 @@ class GroupsNotifier extends StateNotifier<List<Group>> {
     await _repository.addGroup(group);
     _loadGroups();
   }
+
+  Future<String> getDefaultGroupId() async {
+    final defaultGroup = await _repository.getDefaultGroup();
+    return defaultGroup.id;
+  }
 }
 
 final groupsProvider = StateNotifierProvider<GroupsNotifier, List<Group>>((ref) {

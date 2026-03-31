@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:habit/data/models/habit_model.dart';
+import 'package:habit/data/riverdrop/providers/group_provider.dart';
 import 'package:habit/data/riverdrop/providers/habits_provider.dart';
 import 'package:habit/l10n/app_localizations.dart';
 
@@ -33,18 +34,21 @@ class _AddHabitDialogState extends ConsumerState<HabitInfoDialog> {
     super.dispose();
   }
 
-  void _handleSaveHabit() {
+  Future<void> _handleSaveHabit() async {
     if (_habitController.text.trim().isEmpty) {
       return;
     }
+    
     if(_isEditMode){
       final updatedHabit = widget.habitToEdit!.copyWith(title: _habitController.text.trim());
       ref.read(habitsProvider.notifier).updateHabit(widget.habitToEdit!.key, updatedHabit);
     }
     else{
-      ref.read(habitsProvider.notifier).addHabit(Habit(_habitController.text.trim(), null));
+      String defaultGroupId = await ref.read(groupsProvider.notifier).getDefaultGroupId();
+      ref.read(habitsProvider.notifier).addHabit(Habit(_habitController.text.trim(), defaultGroupId));
     }
-      Navigator.of(context).pop();
+
+    Navigator.of(context).pop();
   }
 
   @override
